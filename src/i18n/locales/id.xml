@@ -2,17 +2,17 @@
 <locale lang="id">
   <meta>
     <title>Axtra MP — pemutar musik lokal untuk Android</title>
-    <desc>Pemutar musik lokal untuk Android yang menuliskan jalur suaramu dari file sampai telinga, memeriksa keaslian file-mu, dan hanya menulis Bit-perfect kalau memang tidak ada sampel yang berubah.</desc>
-    <og>Jujur soal setiap sampel.</og>
+    <desc>Pemutar musik offline untuk Android. Langsung dari file di HP ke headset atau DAC, tanpa iklan dan tanpa akun.</desc>
+    <og>Pemutar musik lokal untuk Android, tanpa iklan dan tanpa akun.</og>
     <privacyTitle>Kebijakan privasi — Axtra MP</privacyTitle>
-    <privacyDesc>Apa yang Axtra MP simpan di HP, apa yang dikirim ke luar, dan kenapa.</privacyDesc>
+    <privacyDesc>Apa yang disimpan Axtra MP di HP dan apa yang dikirim keluar.</privacyDesc>
   </meta>
 
   <common>
-    <soon>Segera terbit di Android</soon>
-    <heroLine1>Jujur soal</heroLine1>
-    <heroLine2>setiap sampel.</heroLine2>
-    <body>Pemutar musik lokal untuk Android yang menuliskan jalur suaramu dari file sampai telinga, memeriksa keaslian file-mu, dan hanya menulis Bit-perfect kalau memang tidak ada satu sampel pun yang berubah.</body>
+    <soon>Segera · Android 9+</soon>
+    <heroLine1>Dengerin musik lokal</heroLine1>
+    <heroLine2>apa adanya.</heroLine2>
+    <body>Pemutar musik offline untuk Android. Langsung dari folder di HP ke headset atau DAC, tanpa iklan dan tanpa akun.</body>
     <timesLabel>Langit</timesLabel>
     <times>
       <item key="pagi">Pagi</item>
@@ -20,17 +20,16 @@
       <item key="sore">Sore</item>
       <item key="malam">Malam</item>
     </times>
-    <timesHint>Langit ini mengikuti jam di tempatmu, sama seperti di app.</timesHint>
-    <gist>Inti</gist>
+    <timesHint>Ikut jam di tempatmu, sama kayak di app.</timesHint>
+    <gist>Ringkasan</gist>
     <chapNav>Bagian</chapNav>
     <nav>
       <item id="path">Jalur</item>
-      <item id="proof">Keaslian</item>
-      <item id="dsp">Olahan</item>
-      <item id="more">Juga</item>
+      <item id="proof">Cek File</item>
+      <item id="dsp">DSP</item>
+      <item id="more">Lainnya</item>
       <item id="lab">Lab</item>
     </nav>
-    <note>Untuk Android 9 ke atas. Tanpa iklan, tanpa akun, dan library-mu tetap di HP-mu.</note>
     <privacy>Kebijakan privasi</privacy>
     <backHome>Kembali ke beranda</backHome>
     <font>Font Inter</font>
@@ -44,21 +43,21 @@
     <kicker>Rilis</kicker>
     <heading>Rilis terbaru di GitHub.</heading>
     <downloadApk>Unduh APK</downloadApk>
-    <viewReleases>Lihat halaman rilis GitHub</viewReleases>
+    <viewReleases>Lihat di GitHub</viewReleases>
     <allReleases>Semua rilis</allReleases>
     <followReleases>Pantau rilis di GitHub</followReleases>
     <prereleaseBadge>Pra-rilis</prereleaseBadge>
     <latestBadge>Terbaru</latestBadge>
-    <publishedPrefix>Terbit</publishedPrefix>
-    <packagesLabel>Paket tersedia</packagesLabel>
+    <publishedPrefix>Rilis</publishedPrefix>
+    <packagesLabel>File tersedia</packagesLabel>
     <notesLabel>Catatan rilis</notesLabel>
-    <noReleaseTitle>Belum ada paket rilis publik.</noReleaseTitle>
-    <noReleaseBody>Rilis APK akan muncul otomatis di sini begitu dipublikasikan di halaman Releases repositori GitHub.</noReleaseBody>
+    <noReleaseTitle>Belum ada APK publik.</noReleaseTitle>
+    <noReleaseBody>File APK bakal muncul otomatis di sini begitu rilis di GitHub.</noReleaseBody>
     <downloadsUnit>unduhan</downloadsUnit>
-    <interactiveHint>Ketuk untuk mengganti mode</interactiveHint>
+    <interactiveHint>Ketuk buat ganti mode</interactiveHint>
     <otherVersions>Versi lain</otherVersions>
     <previousVersions>Versi sebelumnya</previousVersions>
-    <noOlderVersions>Belum ada versi lain di bawah versi terbaru.</noOlderVersions>
+    <noOlderVersions>Belum ada versi sebelumnya.</noOlderVersions>
     <viewOnGithub>Lihat di GitHub</viewOnGithub>
   </release>
 
@@ -67,38 +66,38 @@
       <k>Jalur</k>
       <h>Direct · Bit-perfect</h>
       <fig>24-bit · rate asli</fig>
-      <p>Ke HAL lewat output DIRECT, atau ke DAC USB yang dipegang langsung.</p>
-      <proof>terukur, bukan ditebak</proof>
+      <p>Lewati mixer Android lewat DIRECT atau langsung ke USB DAC.</p>
+      <proof>dicek dari output aktif</proof>
     </pillar>
     <pillar id="proof">
-      <k>Keaslian</k>
-      <h>Lossless yang diperiksa</h>
-      <fig>48 cuplikan · ±1 dtk</fig>
-      <p>Spektrum dan bit yang benar-benar terisi. Pelat Hi-Res hanya untuk isi yang lolos.</p>
-      <proof>dari sampel, bukan header</proof>
+      <k>Cek File</k>
+      <h>Cek file lossless</h>
+      <fig>48 titik · ~1 dtk</fig>
+      <p>Cek spektrum sama bit depth aslinya, nggak cuma percaya label file.</p>
+      <proof>bukan dari metadata</proof>
     </pillar>
     <pillar id="dsp">
-      <k>Olahan</k>
-      <h>Yang diubah, terlihat</h>
-      <fig>lagu › perangkat › global</fig>
-      <p>EQ berlapis, Crossfeed bs2b, Loudness ISO 226, dan panggung suara yang menunjukkan tarikannya.</p>
-      <proof>tiap lapis bisa dimatikan</proof>
+      <k>DSP</k>
+      <h>EQ &amp; Crossfeed</h>
+      <fig>lagu › device › global</fig>
+      <p>Atur EQ berlapis, crossfeed bs2b, sama loudness kalau butuh.</p>
+      <proof>bisa dimatiin semua</proof>
     </pillar>
   </pillars>
 
   <path>
-    <k>01 · Jalur suara</k>
-    <h>Direct, Bit-perfect, dan jalur yang tertulis.</h>
-    <p>Satu baris di bawah waktu lagu menuliskan lewat mana suaramu keluar. Setiap label baru muncul setelah output yang diberikan Android atau DAC diperiksa.</p>
+    <k>01 · Jalur audio</k>
+    <h>Jalur suaranya kelihatan.</h>
+    <p>Di bawah seek bar ada info jalur output yang lagi kepakai, dicek langsung dari Android atau DAC.</p>
     <lead>
-      <h>Di dalam HP</h>
-      <p>Chip audio dibaca dari driver kernel, tanpa root. Terukur saat lagu diputar, terbaca dari driver.</p>
+      <h>Jalur di HP</h>
+      <p>Info chip audio diambil dari driver kernel tanpa root.</p>
       <measured>terukur</measured>
       <read>terbaca</read>
-      <now>Sekarang</now>
+      <now>Aktif</now>
       <nodes>
         <item>Android</item>
-        <item>Mixer dilewati</item>
+        <item>Tanpa mixer</item>
         <item>Prosesor</item>
         <item>DAC + amp ×2</item>
         <item>Speaker</item>
@@ -111,62 +110,62 @@
     </lead>
     <specs>
       <spec icon="usb" tag="Bit-perfect" kind="acc">
-        <name>DAC USB, dipegang langsung</name>
-        <body>Lewat usbfs, tanpa mixer Android. Rate asli lagu, pindah dari detik yang sama saat dicolok.</body>
+        <name>USB DAC</name>
+        <body>Langsung lewat usbfs tanpa mixer Android. Sample rate ikut file aslinya, otomatis pindah pas dicolok.</body>
       </spec>
       <spec icon="phone" tag="DIRECT" kind="">
         <name>Direct</name>
-        <body>AudioTrack privat dengan flag DIRECT, 24-bit packed. Output yang diberikan dicek saat dibuka dan setiap 5 dtk.</body>
+        <body>Pakai AudioTrack DIRECT (24-bit packed), dicek pas mulai dan tiap 5 detik.</body>
       </spec>
       <spec icon="speaker" tag="≥110 dB" kind="">
         <name>Direct by Axtra</name>
-        <body>HP tanpa jalur DIRECT: Axtra merapikan rate sendiri. Sinc polyphase Kaiser, rata sampai 20 kHz, stopband ≥110 dB, limiter −1 dBFS.</body>
+        <body>Buat HP yang nggak ada jalur DIRECT, Axtra resample sendiri (Kaiser sinc, flat sampai 20 kHz, stopband ≥110 dB).</body>
       </spec>
       <spec icon="tv" tag="Cast" kind="">
-        <name>Putar di TV</name>
-        <body>Chromecast. TV yang mendekode, jadi olahan diredupkan dan labelnya jujur soal itu.</body>
+        <name>Cast ke TV</name>
+        <body>Lewat Chromecast. Karena TV yang decode, DSP otomatis dimatiin.</body>
       </spec>
     </specs>
   </path>
 
   <proof>
-    <k>02 · Keaslian</k>
-    <h>Hi-Res yang benar-benar Hi-Res.</h>
-    <p>Axtra mengambil 48 cuplikan setengah detik di sepanjang lagu, membaca spektrumnya, lalu bit yang benar-benar terisi. Header hanya sebuah klaim; sampelnya yang memutuskan.</p>
+    <k>02 · Cek file</k>
+    <h>Biar tahu file-nya asli apa nggak.</h>
+    <p>Axtra ngecek 48 potongan kecil di sepanjang lagu buat lihat spektrum sama bit aslinya.</p>
     <steps>
-      <item>Cuplikan</item>
+      <item>Potongan</item>
       <item>Spektrum</item>
-      <item>Batas atas</item>
+      <item>Cut-off</item>
       <item>Bit terisi</item>
     </steps>
     <bits>Bit terisi</bits>
     <specs>
       <spec icon="check" tag="Hi-Res" kind="plate">
         <name>Lossless asli</name>
-        <body>Pita atas memudar sendiri sampai Nyquist, tanpa dinding.</body>
+        <body>Frekuensi tinggi turun wajar sampai Nyquist, nggak kepotong.</body>
       </spec>
       <spec icon="info" tag="~320 kbps" kind="">
         <name>Dari lossy</name>
-        <body>Terpotong rata di 16–20 kHz sepanjang lagu. Perkiraan bitrate asalnya ditulis.</body>
+        <body>Kepotong rata di 16–20 kHz. Perkiraan bitrate asalnya ikut ditampilin.</body>
       </spec>
       <spec icon="info" tag="44,1k" kind="">
-        <name>Di-upsample</name>
-        <body>Dinding curam di Nyquist rate asal. Dihitung pada rate itu, bukan header-nya.</body>
+        <name>Upsampled</name>
+        <body>Kepotong tajam di batas Nyquist rate asalnya, jadi dihitung sesuai rate itu.</body>
       </spec>
       <spec icon="clock" tag="16 ≠ 24" kind="">
-        <name>Diperiksa di latar</name>
-        <body>Lagu yang mengaku Hi-Res diperiksa sendiri, ±1 dtk per lagu. 24-bit yang hanya terisi 16 dihitung 16.</body>
+        <name>Cek di background</name>
+        <body>File Hi-Res dicek otomatis (~1 dtk/lagu). 24-bit yang isinya cuma 16-bit tetap ditulis 16-bit.</body>
       </spec>
     </specs>
   </proof>
 
   <dsp>
-    <k>03 · Olahan</k>
-    <h>Yang diubah, terlihat.</h>
-    <p>Setiap olahan punya angka, sakelar, dan gambarnya sendiri. Di DAC USB, kalau semuanya dimatikan, jalurnya kembali Bit-perfect.</p>
+    <k>03 · DSP</k>
+    <h>Atur suara seperlunya.</h>
+    <p>Semua efek bisa dinyalain atau dimatiin sendiri. Matiin semua di USB DAC biar balik bit-perfect.</p>
     <lead>
-      <h>Panggung suara</h>
-      <p>Posisi tiap pita frekuensi lagu yang diputar, kiri ke kanan, nada naik ke atas. Jejaknya surut ke belakang selama 3 dtk.</p>
+      <h>Soundstage</h>
+      <p>Visualisasi posisi stereo tiap frekuensi dengan jejak 3 detik.</p>
       <center>Tengah</center>
       <crossfeed>Crossfeed</crossfeed>
       <levels>
@@ -175,76 +174,76 @@
         <item>Kuat</item>
       </levels>
       <legendOriginal>asli</legendOriginal>
-      <legendHeard>terdengar</legendHeard>
+      <legendHeard>hasil</legendHeard>
     </lead>
     <specs>
       <spec icon="tune" tag="3 lapis" kind="">
         <name>EQ berlapis</name>
-        <body>Lagu menang atas perangkat, perangkat atas global. Lapis yang dimatikan menyerahkan ke bawahnya. Kurva yang datar tidak dijalankan sama sekali.</body>
+        <body>Urutan: lagu › device › global. Kalau dimatiin, turun ke lapis bawahnya. EQ rata nggak dijalankan.</body>
       </spec>
       <spec icon="headset" tag="Bauer" kind="">
         <name>Crossfeed (bs2b)</name>
-        <body>Ringan −9,5 dB di bawah 650 Hz, Sedang −6 dB dan Kuat −4,5 dB di bawah 700 Hz.</body>
+        <body>Ringan −9,5 dB (&lt;650 Hz), Sedang −6 dB dan Kuat −4,5 dB (&lt;700 Hz).</body>
       </spec>
       <spec icon="speaker" tag="ISO 226" kind="">
         <name>Loudness</name>
-        <body>Kontur sama-keras ISO 226:2003: bass dan treble dijaga di volume kecil.</body>
+        <body>Pakai kurva ISO 226:2003 biar bass sama treble tetap kerasa pas volume pelan.</body>
       </spec>
       <spec icon="usbPlug" tag="otomatis" kind="">
-        <name>Suara per perangkat</name>
-        <body>Profil untuk tiap DAC, jack, dan speaker, dipakai otomatis saat tersambung.</body>
+        <name>Per perangkat</name>
+        <body>Tiap DAC, jack, atau speaker punya profil sendiri, ganti otomatis pas dicolok.</body>
       </spec>
     </specs>
   </dsp>
 
   <more>
-    <k>Juga di Axtra</k>
-    <h>Untuk telinga, dan juga untuk mata.</h>
-    <p>Arahkan atau ketuk kartu untuk melihatnya bergerak.</p>
+    <k>Lainnya</k>
+    <h>Hal kecil lain di app.</h>
+    <p>Sentuh atau hover kartunya.</p>
     <lyrics>
-      <h>Lirik per huruf</h>
+      <h>Lirik sinkron</h>
       <items>
-        <item>Huruf Latin untuk lirik Korea dan Jepang</item>
-        <item>Cocokkan ke suara, sinkron per 0,1 dtk</item>
-        <item>Bagikan jadi kartu atau klip HD</item>
+        <item>Huruf Latin buat lirik Korea &amp; Jepang</item>
+        <item>Geser timing per 0,1 detik</item>
+        <item>Bisa share jadi gambar atau klip HD</item>
       </items>
     </lyrics>
     <library>
-      <h>Antrean senada</h>
+      <h>Antrean &amp; folder</h>
       <items>
-        <item>Mood dianalisis di HP, tidak dikirim</item>
-        <item>Library dari folder pilihanmu</item>
-        <item>Saringan Hi-Res dan Lossless</item>
+        <item>Deteksi mood jalan lokal di HP</item>
+        <item>Library cuma dari folder yang kamu pilih</item>
+        <item>Filter cepat buat Hi-Res &amp; Lossless</item>
       </items>
     </library>
     <sky>
-      <h>Langit yang hidup</h>
+      <h>Tema langit</h>
       <items>
-        <item>Langit mengikuti jam, cuaca mengikuti mood</item>
-        <item>Horizon bergelombang ikut musik</item>
-        <item>Enam tema, dua tanpa langit</item>
+        <item>Langit ikut jam, cuaca ikut mood lagu</item>
+        <item>Garis horizon gerak ikut musik</item>
+        <item>6 tema, 2 di antaranya polos</item>
       </items>
     </sky>
   </more>
 
   <lab>
     <k>Lab</k>
-    <h>Yang sedang dirancang.</h>
-    <p>Axtra dibuat pelan-pelan, satu bagian sampai benar-benar rapi. Ini yang sedang berjalan.</p>
+    <h>Lagi dikerjain.</h>
+    <p>Beberapa fitur yang lagi dicoba atau masih dibikin.</p>
     <road>
       <item state="done" icon="headset">
         <name>Hear-through</name>
-        <body>Suara sekitar ke IEM lewat DAC dalam ±17 ms, dibersihkan dari bising.</body>
-        <when>Sudah ada di Lab</when>
+        <body>Masukin suara sekitar ke IEM lewat DAC (~17 ms) biar nggak perlu lepas earphone.</body>
+        <when>Ada di Lab</when>
       </item>
       <item state="now" icon="speaker">
-        <name>Musik turun saat kamu bicara</name>
-        <body>Mic mendengar suaramu, musik merendah, lalu kembali saat kamu diam. Diproses di HP.</body>
-        <when>Sedang dirancang</when>
+        <name>Kecilkan pas ngomong</name>
+        <body>Musik otomatis mengecil pas kamu ngomong, balik normal pas udah diam. Jalan lokal.</body>
+        <when>Lagi dibikin</when>
       </item>
       <item state="" icon="globe">
         <name>Google Drive</name>
-        <body>Lagu di Drive-mu masuk library yang sama dengan lagu di HP.</body>
+        <body>Putar lagu dari Google Drive bareng koleksi lokalmu.</body>
         <when>Nanti</when>
       </item>
     </road>
@@ -255,71 +254,71 @@
       <state>
         <accent>Direct</accent>
         <rest> · 96 kHz · 24-bit, langsung ke HAL</rest>
-        <label>Mixer dilewati</label>
+        <label>Tanpa mixer</label>
       </state>
       <state>
         <accent>Direct by Axtra</accent>
-        <rest> · 96 kHz, dirapikan Axtra</rest>
+        <rest> · 96 kHz, di-resample Axtra</rest>
         <label>Mixer 48 kHz</label>
       </state>
       <state>
         <accent>Bit-perfect</accent>
-        <rest> · DAC USB 24/96, Android dilewati</rest>
+        <rest> · USB DAC 24/96, lewati Android</rest>
         <label>Langsung ke DAC</label>
       </state>
     </path>
-    <queueWaitTitle>menyusul…</queueWaitTitle>
-    <queueWaitSub>dipilih saat lagu berjalan</queueWaitSub>
-    <checking>Memeriksa…</checking>
+    <queueWaitTitle>berikutnya…</queueWaitTitle>
+    <queueWaitSub>dipilih otomatis pas diputar</queueWaitSub>
+    <checking>Ngecek…</checking>
     <moods>
-      <item>semangat dan gembira · cerah</item>
-      <item>membara dan tegang · badai</item>
-      <item>tenang dan damai · awan tipis</item>
-      <item>sendu dan murung · kabut dan gerimis</item>
+      <item>ceria · cerah</item>
+      <item>intens · badai</item>
+      <item>tenang · berawan</item>
+      <item>sendu · gerimis</item>
     </moods>
     <spec>
       <working>
-        <item>Mengambil 48 cuplikan × 0,5 dtk di sepanjang lagu…</item>
-        <item>Membaca spektrum dari 48 cuplikan…</item>
-        <item>Mencari di mana suara berhenti…</item>
-        <item>Membaca bit yang benar-benar terisi…</item>
+        <item>Ambil 48 potongan × 0,5 dtk…</item>
+        <item>Baca spektrum frekuensi…</item>
+        <item>Cari batas cut-off…</item>
+        <item>Cek bit yang kepakai…</item>
       </working>
       <decimal>,</decimal>
-      <wall>dinding di %s kHz</wall>
-      <fade>memudar sendiri sampai %s kHz</fade>
+      <wall>cut-off %s kHz</wall>
+      <fade>penuh sampai %s kHz</fade>
       <cases>
         <case short="Lossy">
           <fmt>FLAC · 48 kHz · 24-bit</fmt>
           <verdict>Dari lossy, ~320 kbps</verdict>
           <plate></plate>
-          <reason>Terpotong rata di 20,3 kHz di setiap cuplikan: jejak encoder lossy. Tanpa pelat.</reason>
+          <reason>Kepotong rata di 20,3 kHz di semua potongan (ciri file lossy). Nggak dapat badge.</reason>
         </case>
         <case short="Hi-Res 24/96">
           <fmt>FLAC · 96 kHz · 24-bit</fmt>
           <verdict>Lossless asli</verdict>
           <plate>24/96</plate>
-          <reason>Pita atas memudar sendiri sampai 48 kHz, tanpa dinding, dan 24 bit benar-benar terisi.</reason>
+          <reason>Penuh sampai 48 kHz tanpa cut-off, dan 24 bit terisi semua.</reason>
         </case>
         <case short="Upsampled">
           <fmt>FLAC · 96 kHz · 24-bit</fmt>
-          <verdict>Di-upsample dari 44,1 kHz</verdict>
+          <verdict>Upsample dari 44,1 kHz</verdict>
           <plate></plate>
-          <reason>Dinding curam di 22,05 kHz, Nyquist rate asalnya, dan hanya 16 bit terisi. Dihitung 16/44,1: tanpa pelat.</reason>
+          <reason>Kepotong tajam di 22,05 kHz (Nyquist 44,1 kHz) dan cuma 16 bit terisi. Dihitung 16/44,1.</reason>
         </case>
         <case short="16/96">
           <fmt>WAV · 96 kHz · 24-bit</fmt>
-          <verdict>Lossless, 24-bit terisi 16</verdict>
+          <verdict>Lossless, 24-bit isi 16-bit</verdict>
           <plate>16/96</plate>
-          <reason>Pita penuh sampai 48 kHz, tapi 8 bit terbawah selalu nol. Pelatnya jujur: 16/96, bukan 24/96.</reason>
+          <reason>Penuh sampai 48 kHz, tapi 8 bit terbawah kosong semua. Ditulis 16/96.</reason>
         </case>
       </cases>
     </spec>
     <stage>
       <below>di bawah 700 Hz</below>
       <notes>
-        <item>Mati: setiap titik tepat di cincinnya. Tidak ada yang diubah.</item>
-        <item>Ringan: bass di bawah 650 Hz ikut terdengar di telinga seberang, −9,5 dB. Titiknya bergeser ke tengah.</item>
-        <item>Kuat: bass di bawah 700 Hz, −4,5 dB dari sisi seberang. Tarikannya lebih jauh; nada tinggi tetap di tempatnya.</item>
+        <item>Mati: posisi stereo asli, nggak diubah.</item>
+        <item>Ringan: bass di bawah 650 Hz dicampur dikit ke telinga seberang (−9,5 dB).</item>
+        <item>Kuat: bass di bawah 700 Hz dicampur lebih kerasa (−4,5 dB), nada tinggi tetap.</item>
       </notes>
     </stage>
     <phone>
@@ -337,16 +336,16 @@
   <privacy>
     <title>Kebijakan privasi</title>
     <updated>Berlaku sejak 1 Desember 2026</updated>
-    <intro>Axtra MP adalah pemutar musik lokal. Musikmu, library-mu, dan semua yang dihitung dari lagumu tetap di HP-mu. Axtra tidak punya akun, iklan, atau analitik, dan tidak menjual data apa pun.</intro>
+    <intro>Axtra MP adalah pemutar musik lokal. Musik, library, dan hasil analisis lagu disimpan di HP. Tidak ada akun, iklan, analitik, atau penjualan data.</intro>
 
     <onDevice>
-      <heading>Yang disimpan di HP</heading>
-      <p1>Daftar lagu dari folder yang kamu pilih, playlist dan favorit, jumlah putar, pengaturan suara per lagu dan per perangkat, lirik yang sudah ditemukan, serta hasil analisis lagu (mood, deteksi vokal, cek keaslian). Semuanya ada di penyimpanan app dan terhapus saat app di-uninstall atau datanya dihapus.</p1>
-      <p2>Mood lagu, mix mood, deteksi vokal, huruf Latin untuk lirik Korea dan Jepang, cek lossless, dan bentuk gelombang dihitung langsung di HP, tanpa model atau layanan luar.</p2>
+      <heading>Data yang disimpan di HP</heading>
+      <p1>Daftar lagu dari folder pilihanmu, playlist, favorit, jumlah putar, setelan audio per lagu/perangkat, cache lirik, dan hasil analisis lagu (mood, deteksi vokal, cek lossless). Semua disimpan di penyimpanan aplikasi dan ikut terhapus saat aplikasi di-uninstall atau datanya dibersihkan.</p1>
+      <p2>Analisis mood, mix otomatis, deteksi vokal, romanisasi lirik Korea/Jepang, cek lossless, dan waveform diproses langsung di HP tanpa server luar.</p2>
     </onDevice>
 
     <sentOut>
-      <heading>Yang dikirim ke luar, dan kapan</heading>
+      <heading>Data yang dikirim ke luar</heading>
       <colService>Layanan</colService>
       <colData>Yang dikirim</colData>
       <colWhen>Kapan</colWhen>
@@ -354,45 +353,45 @@
         <row>
           <service>LRCLIB</service>
           <serviceNote> (lrclib.net)</serviceNote>
-          <data>Judul dan artis lagu, serta nama dan versi app.</data>
-          <when>Saat lagu tanpa lirik diputar dan "Lirik online" menyala. Bisa dimatikan di menu lirik.</when>
+          <data>Judul dan artis lagu, serta nama dan versi aplikasi.</data>
+          <when>Saat lagu tanpa lirik diputar dan fitur "Lirik online" aktif. Bisa dimatikan di menu lirik.</when>
         </row>
         <row>
           <service>Google Translate</service>
           <serviceNote></serviceNote>
-          <data>Baris-baris lirik lagu itu dan bahasa tujuan.</data>
-          <when>Hanya setelah kamu menyalakan Terjemahan. Mati secara bawaan.</when>
+          <data>Teks lirik lagu dan bahasa tujuan.</data>
+          <when>Hanya jika kamu mengaktifkan Terjemahan (nonaktif secara bawaan).</when>
         </row>
         <row>
           <service>Maven Central</service>
           <serviceNote></serviceNote>
-          <data>Permintaan unduhan file kamus biasa. Tidak ada data tentangmu atau lagumu.</data>
-          <when>Hanya saat kamu mengetuk unduh kamus kanji.</when>
+          <data>Permintaan unduhan file kamus biasa, tanpa data pribadi atau lagu.</data>
+          <when>Hanya saat kamu mengunduh kamus kanji.</when>
         </row>
         <row>
           <service>Google Cast</service>
           <serviceNote> (Google Play services)</serviceNote>
-          <data>Ke TV atau speaker di jaringanmu: file lagu (lewat tautan acak di jaringan lokal), judul, artis, album, dan sampul.</data>
-          <when>Hanya saat kamu memilih memutar di TV.</when>
+          <data>Ke TV atau speaker di jaringan lokal: file lagu (lewat URL acak lokal), judul, artis, album, dan cover.</data>
+          <when>Hanya saat kamu memutar ke TV.</when>
         </row>
       </rows>
-      <googleNoteBefore>Hasil dari LRCLIB dan Google Translate disimpan di HP supaya setiap lagu cukup ditanyakan sekali. Apa yang dilakukan Google dengan data yang diterima Google Translate, Google Cast, dan Google Play services diatur oleh </googleNoteBefore>
+      <googleNoteBefore>Hasil dari LRCLIB dan Google Translate disimpan di HP agar tidak diunduh berulang kali. Pemrosesan data oleh Google Translate, Google Cast, dan Google Play services mengikuti </googleNoteBefore>
       <googleLinkText>kebijakan privasi Google</googleLinkText>
       <googleNoteAfter>.</googleNoteAfter>
     </sentOut>
 
     <permissions>
-      <heading>Izin yang diminta</heading>
+      <heading>Izin aplikasi</heading>
       <colPermission>Izin</colPermission>
-      <colPurpose>Untuk apa</colPurpose>
+      <colPurpose>Fungsi</colPurpose>
       <rows>
         <row>
           <name>Musik dan audio</name>
-          <purpose>Membaca lagu di folder yang kamu pilih.</purpose>
+          <purpose>Membaca file lagu di folder yang kamu pilih.</purpose>
         </row>
         <row>
           <name>Mikrofon</name>
-          <purpose>Hear-through di Lab: suara sekitar diteruskan langsung ke IEM-mu dan tidak direkam atau disimpan. Juga dibutuhkan Android agar izin DAC USB yang punya mic bisa diingat.</purpose>
+          <purpose>Untuk Hear-through di Lab (suara diteruskan langsung ke IEM tanpa direkam) dan agar Android bisa mengingat izin USB DAC yang punya mic.</purpose>
         </row>
         <row>
           <name>Notifikasi</name>
@@ -400,11 +399,11 @@
         </row>
         <row>
           <name>Internet dan status jaringan</name>
-          <purpose>Layanan di tabel di atas, dan mencari TV di jaringanmu.</purpose>
+          <purpose>Untuk layanan pada tabel di atas dan mencari perangkat Cast di jaringan lokal.</purpose>
         </row>
         <row>
           <name>Perangkat USB</name>
-          <purpose>Memutar langsung ke DAC USB yang kamu colok, setelah kamu izinkan.</purpose>
+          <purpose>Akses langsung ke USB DAC yang dicolok setelah kamu izinkan.</purpose>
         </row>
       </rows>
     </permissions>
@@ -412,7 +411,7 @@
     <sections>
       <section>
         <heading>Berbagi</heading>
-        <body>Kartu dan klip lirik dibuat di HP. Kartu dan klip itu hanya keluar dari HP lewat menu berbagi Android, ke app yang kamu pilih sendiri.</body>
+        <body>Kartu dan klip lirik dibuat lokal di HP dan hanya dibagikan lewat menu share Android ke aplikasi yang kamu pilih.</body>
       </section>
       <section>
         <heading>Anak-anak</heading>
@@ -420,11 +419,11 @@
       </section>
       <section>
         <heading>Perubahan</heading>
-        <body>Kalau ada layanan atau izin baru, halaman ini diperbarui dan tanggal di atas ikut berubah.</body>
+        <body>Jika ada layanan atau izin baru, halaman ini dan tanggal berlakunya akan diperbarui.</body>
       </section>
       <section>
         <heading>Kontak</heading>
-        <body>Kontak pengembang akan dicantumkan di sini sebelum rilis.</body>
+        <body>Kontak pengembang akan dicantumkan di sini sebelum rilis publik.</body>
       </section>
     </sections>
   </privacy>

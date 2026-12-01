@@ -65,7 +65,6 @@ export interface LocaleData {
     gist: string;
     chapNav: string;
     nav: { id: SectionId; label: string }[];
-    note: string;
     privacy: string;
     backHome: string;
     font: string;

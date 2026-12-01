@@ -42,7 +42,7 @@ export function PathDemo() {
 
     const loop = (now: number) => {
       if (!visible) return;
-      const elapsed = (now - t0) / 1000;
+      const elapsed = Math.max(0, (now - t0) / 1000);
       // Smooth 60fps pulse along the 4 links
       const step = (elapsed / 0.45) % 6;
       linkRefs.current.forEach((s, i) => {

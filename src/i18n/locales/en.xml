@@ -2,17 +2,17 @@
 <locale lang="en">
   <meta>
     <title>Axtra MP — local music player for Android</title>
-    <desc>A local music player for Android that writes out your sound path from file to ears, checks your files are what they claim, and only says Bit-perfect when not a single sample has changed.</desc>
-    <og>Honest about every sample.</og>
+    <desc>An offline music player for Android. Plays straight from your folders to your headphones or DAC, with no ads or accounts.</desc>
+    <og>Offline music player for Android, no ads or accounts.</og>
     <privacyTitle>Privacy policy — Axtra MP</privacyTitle>
-    <privacyDesc>What Axtra MP keeps on your phone, what it sends out, and why.</privacyDesc>
+    <privacyDesc>What Axtra MP stores on your phone and what it sends out.</privacyDesc>
   </meta>
 
   <common>
-    <soon>Rising soon on Android</soon>
-    <heroLine1>Honest about</heroLine1>
-    <heroLine2>every sample.</heroLine2>
-    <body>A local music player for Android that writes out your sound path from file to ears, checks your files are what they claim, and only says Bit-perfect when not a single sample has changed.</body>
+    <soon>Coming soon · Android 9+</soon>
+    <heroLine1>Play your local music</heroLine1>
+    <heroLine2>as it is.</heroLine2>
+    <body>An offline music player for Android. Plays straight from your folders to your headphones or DAC, with no ads or accounts.</body>
     <timesLabel>Sky</timesLabel>
     <times>
       <item key="pagi">Morning</item>
@@ -20,17 +20,16 @@
       <item key="sore">Evening</item>
       <item key="malam">Night</item>
     </times>
-    <timesHint>This sky follows the time where you are, just like in the app.</timesHint>
-    <gist>In short</gist>
+    <timesHint>Matches your local time, same as the app.</timesHint>
+    <gist>Overview</gist>
     <chapNav>Sections</chapNav>
     <nav>
       <item id="path">Path</item>
-      <item id="proof">Proof</item>
+      <item id="proof">Check</item>
       <item id="dsp">DSP</item>
       <item id="more">More</item>
       <item id="lab">Lab</item>
     </nav>
-    <note>For Android 9 and up. No ads, no account, and your library stays on your phone.</note>
     <privacy>Privacy policy</privacy>
     <backHome>Back to home</backHome>
     <font>Inter typeface</font>
@@ -44,21 +43,21 @@
     <kicker>Releases</kicker>
     <heading>Latest release on GitHub.</heading>
     <downloadApk>Download APK</downloadApk>
-    <viewReleases>View GitHub Releases</viewReleases>
+    <viewReleases>View on GitHub</viewReleases>
     <allReleases>All releases</allReleases>
     <followReleases>Follow releases on GitHub</followReleases>
     <prereleaseBadge>Pre-release</prereleaseBadge>
     <latestBadge>Latest</latestBadge>
     <publishedPrefix>Published</publishedPrefix>
-    <packagesLabel>Available packages</packagesLabel>
+    <packagesLabel>Available files</packagesLabel>
     <notesLabel>Release notes</notesLabel>
-    <noReleaseTitle>No public release package yet.</noReleaseTitle>
-    <noReleaseBody>APK builds will appear here automatically as soon as they are published on the GitHub repository Releases page.</noReleaseBody>
+    <noReleaseTitle>No public APK yet.</noReleaseTitle>
+    <noReleaseBody>APK builds will show up here once published on GitHub Releases.</noReleaseBody>
     <downloadsUnit>downloads</downloadsUnit>
     <interactiveHint>Tap to switch mode</interactiveHint>
     <otherVersions>Other versions</otherVersions>
     <previousVersions>Previous versions</previousVersions>
-    <noOlderVersions>No earlier versions below the latest release yet.</noOlderVersions>
+    <noOlderVersions>No older versions yet.</noOlderVersions>
     <viewOnGithub>View on GitHub</viewOnGithub>
   </release>
 
@@ -67,38 +66,38 @@
       <k>Path</k>
       <h>Direct · Bit-perfect</h>
       <fig>24-bit · native rate</fig>
-      <p>To the HAL through a DIRECT output, or to a USB DAC held directly.</p>
-      <proof>measured, never guessed</proof>
+      <p>Skip Android's mixer with DIRECT output, or go straight to a USB DAC.</p>
+      <proof>checked from live output</proof>
     </pillar>
     <pillar id="proof">
-      <k>Proof</k>
-      <h>Lossless, checked</h>
-      <fig>48 glimpses · ~1 s</fig>
-      <p>The spectrum and the bits really filled. The Hi-Res plate only for content that passes.</p>
-      <proof>from the samples, not the header</proof>
+      <k>Check</k>
+      <h>Lossless check</h>
+      <fig>48 slices · ~1 s</fig>
+      <p>Checks real spectrum and bit depth instead of trusting file tags.</p>
+      <proof>not from metadata</proof>
     </pillar>
     <pillar id="dsp">
       <k>DSP</k>
-      <h>What changes, shown</h>
+      <h>EQ &amp; Crossfeed</h>
       <fig>song › device › global</fig>
-      <p>EQ in layers, bs2b Crossfeed, ISO 226 Loudness, and a sound stage that shows the pull.</p>
-      <proof>every layer can be turned off</proof>
+      <p>Layered EQ, bs2b Crossfeed, and loudness when you want them.</p>
+      <proof>turn any of them off</proof>
     </pillar>
   </pillars>
 
   <path>
-    <k>01 · Sound path</k>
-    <h>Direct, Bit-perfect, and the path written out.</h>
-    <p>One line under the song's time writes out how your sound gets out. Every label shows only once the output Android or the DAC granted has been checked.</p>
+    <k>01 · Audio path</k>
+    <h>See where your audio goes.</h>
+    <p>Right under the seek bar, you can see the active output path straight from Android or your DAC.</p>
     <lead>
-      <h>Inside the phone</h>
-      <p>Audio chips read from their kernel drivers, no root. Measured while a song plays, read from the drivers.</p>
+      <h>On the phone</h>
+      <p>Audio chip info comes from kernel drivers, no root needed.</p>
       <measured>measured</measured>
       <read>read</read>
-      <now>Now</now>
+      <now>Active</now>
       <nodes>
         <item>Android</item>
-        <item>Mixer passed by</item>
+        <item>Mixer bypassed</item>
         <item>Processor</item>
         <item>DAC + amp ×2</item>
         <item>Speaker</item>
@@ -111,62 +110,62 @@
     </lead>
     <specs>
       <spec icon="usb" tag="Bit-perfect" kind="acc">
-        <name>USB DAC, held directly</name>
-        <body>Through usbfs, no Android mixer. The song's own rate, moving over from the same second when plugged in.</body>
+        <name>USB DAC</name>
+        <body>Talks to your DAC via usbfs, skipping Android's mixer. Matches the file's sample rate when plugged in.</body>
       </spec>
       <spec icon="phone" tag="DIRECT" kind="">
         <name>Direct</name>
-        <body>A private AudioTrack with the DIRECT flag, 24-bit packed. The output granted is checked on opening and every 5 s.</body>
+        <body>Uses a private DIRECT AudioTrack (24-bit packed), checked on start and every 5 s.</body>
       </spec>
       <spec icon="speaker" tag="≥110 dB" kind="">
         <name>Direct by Axtra</name>
-        <body>A phone with no DIRECT path: Axtra converts the rate itself. Polyphase Kaiser sinc, flat to 20 kHz, ≥110 dB stopband, −1 dBFS limiter.</body>
+        <body>On phones without DIRECT, Axtra resamples it itself (Kaiser sinc, flat to 20 kHz, ≥110 dB stopband).</body>
       </spec>
       <spec icon="tv" tag="Cast" kind="">
-        <name>Play on TV</name>
-        <body>Chromecast. The TV decodes, so processing is dimmed and the label says so.</body>
+        <name>Cast to TV</name>
+        <body>Over Chromecast. The TV handles decoding, so DSP turns off automatically.</body>
       </spec>
     </specs>
   </path>
 
   <proof>
-    <k>02 · Proof</k>
-    <h>Hi-Res that really is Hi-Res.</h>
-    <p>Axtra takes 48 half-second glimpses across the song, reads their spectrum, then the bits really filled. A header is only a claim; the samples decide.</p>
+    <k>02 · File check</k>
+    <h>Know if your files are actually lossless.</h>
+    <p>Axtra checks 48 short slices across a track to see its real spectrum and bit depth.</p>
     <steps>
-      <item>Glimpses</item>
+      <item>Slices</item>
       <item>Spectrum</item>
-      <item>Top edge</item>
-      <item>Bits filled</item>
+      <item>Cut-off</item>
+      <item>Bit depth</item>
     </steps>
-    <bits>Bits filled</bits>
+    <bits>Bit depth</bits>
     <specs>
       <spec icon="check" tag="Hi-Res" kind="plate">
-        <name>True lossless</name>
-        <body>The top fades on its own up to Nyquist, no wall.</body>
+        <name>Real lossless</name>
+        <body>High frequencies roll off naturally to Nyquist.</body>
       </spec>
       <spec icon="info" tag="~320 kbps" kind="">
         <name>From lossy</name>
-        <body>Cut flat at 16–20 kHz through the whole song. Its source bitrate is estimated.</body>
+        <body>Cut flat around 16–20 kHz. Shows the estimated source bitrate.</body>
       </spec>
       <spec icon="info" tag="44.1k" kind="">
         <name>Upsampled</name>
-        <body>A steep wall at the source rate's Nyquist. Counted at that rate, not its header.</body>
+        <body>Sharp drop at the original rate's Nyquist limit, so it's counted at that rate.</body>
       </spec>
       <spec icon="clock" tag="16 ≠ 24" kind="">
-        <name>Checked in the background</name>
-        <body>Songs claiming Hi-Res are checked on their own, about 1 s each. 24 bits filling only 16 count as 16.</body>
+        <name>Runs in background</name>
+        <body>Hi-Res files get checked automatically (~1 s each). Padded 24-bit files still show as 16-bit.</body>
       </spec>
     </specs>
   </proof>
 
   <dsp>
     <k>03 · DSP</k>
-    <h>What changes, shown.</h>
-    <p>Every stage has its figures, its switch, and its picture. On a USB DAC, with all of them off, the path is Bit-perfect again.</p>
+    <h>Tweak the sound if you want.</h>
+    <p>Turn any effect on or off. Leave everything off on a USB DAC to stay bit-perfect.</p>
     <lead>
-      <h>Sound stage</h>
-      <p>Where each frequency band of the playing song sits, left to right, pitch upward. Its trail recedes for 3 s.</p>
+      <h>Soundstage</h>
+      <p>Live stereo position for each frequency band with a 3 s trail.</p>
       <center>Center</center>
       <crossfeed>Crossfeed</crossfeed>
       <levels>
@@ -175,76 +174,76 @@
         <item>Strong</item>
       </levels>
       <legendOriginal>original</legendOriginal>
-      <legendHeard>heard</legendHeard>
+      <legendHeard>output</legendHeard>
     </lead>
     <specs>
       <spec icon="tune" tag="3 layers" kind="">
-        <name>EQ in layers</name>
-        <body>This song wins over the device, the device over global. A layer switched off hands over to the one below. A flat curve is not run at all.</body>
+        <name>Layered EQ</name>
+        <body>Order: song › device › global. Turn one off and it falls back to the next. Flat curves are skipped.</body>
       </spec>
       <spec icon="headset" tag="Bauer" kind="">
         <name>Crossfeed (bs2b)</name>
-        <body>Light −9.5 dB below 650 Hz, Medium −6 dB and Strong −4.5 dB below 700 Hz.</body>
+        <body>Light −9.5 dB (&lt;650 Hz), Medium −6 dB and Strong −4.5 dB (&lt;700 Hz).</body>
       </spec>
       <spec icon="speaker" tag="ISO 226" kind="">
         <name>Loudness</name>
-        <body>ISO 226:2003 equal-loudness contours: bass and treble kept at low volume.</body>
+        <body>Uses ISO 226:2003 contours so bass and treble still hold up at low volume.</body>
       </spec>
       <spec icon="usbPlug" tag="automatic" kind="">
-        <name>Sound per device</name>
-        <body>A profile for each DAC, jack and speaker, used on its own when it connects.</body>
+        <name>Per-device</name>
+        <body>Each DAC, jack, or speaker keeps its own settings and switches when connected.</body>
       </spec>
     </specs>
   </dsp>
 
   <more>
-    <k>Also in Axtra</k>
-    <h>For the ears, and for the eyes.</h>
-    <p>Hover or tap a card to see it move.</p>
+    <k>Also inside</k>
+    <h>A few other things.</h>
+    <p>Tap or hover a card.</p>
     <lyrics>
-      <h>Lyrics letter by letter</h>
+      <h>Synced lyrics</h>
       <items>
-        <item>Latin letters for Korean and Japanese lyrics</item>
-        <item>Match to the voice, Sync in 0.1 s steps</item>
-        <item>Share as a card or an HD clip</item>
+        <item>Romanization for Korean &amp; Japanese</item>
+        <item>Nudge sync in 0.1 s steps</item>
+        <item>Share as an image or HD clip</item>
       </items>
     </lyrics>
     <library>
-      <h>A queue in tune</h>
+      <h>Queue &amp; folders</h>
       <items>
-        <item>Mood worked out on the phone, never sent</item>
-        <item>A library from the folders you pick</item>
-        <item>Hi-Res and Lossless filters</item>
+        <item>Mood detection runs on your phone</item>
+        <item>Only scans folders you pick</item>
+        <item>Quick filters for Hi-Res &amp; Lossless</item>
       </items>
     </library>
     <sky>
-      <h>A living sky</h>
+      <h>Sky themes</h>
       <items>
-        <item>The sky follows the hour, the weather the mood</item>
-        <item>A horizon that sways with the music</item>
-        <item>Six themes, two of them skyless</item>
+        <item>Sky follows the clock, weather follows the mood</item>
+        <item>Horizon moves with the track</item>
+        <item>6 themes, 2 without the sky</item>
       </items>
     </sky>
   </more>
 
   <lab>
     <k>Lab</k>
-    <h>Being made.</h>
-    <p>Axtra is made slowly, one part at a time until it is truly right. Here is what is underway.</p>
+    <h>Work in progress.</h>
+    <p>Stuff you can try in Lab or that's still being built.</p>
     <road>
       <item state="done" icon="headset">
         <name>Hear-through</name>
-        <body>The sound around you to your IEMs through a DAC in about 17 ms, cleaned of noise.</body>
-        <when>In Lab now</when>
+        <body>Pipes outside sound into your IEMs through a DAC (~17 ms) so you don't have to pull them out.</body>
+        <when>In Lab</when>
       </item>
       <item state="now" icon="speaker">
-        <name>Music that dips when you speak</name>
-        <body>The mic hears your voice, the music steps back, and returns when you stop. Worked out on the phone.</body>
-        <when>Being designed</when>
+        <name>Duck when you talk</name>
+        <body>Dips the music when you talk, brings it back when you stop. Runs on-device.</body>
+        <when>Building</when>
       </item>
       <item state="" icon="globe">
         <name>Google Drive</name>
-        <body>Songs in your Drive join the same library as the ones on your phone.</body>
+        <body>Play tracks from Google Drive right next to your local files.</body>
         <when>Later</when>
       </item>
     </road>
@@ -254,72 +253,72 @@
     <path>
       <state>
         <accent>Direct</accent>
-        <rest> · 96 kHz · 24-bit, straight to the HAL</rest>
-        <label>Mixer passed by</label>
+        <rest> · 96 kHz · 24-bit, direct to HAL</rest>
+        <label>Mixer bypassed</label>
       </state>
       <state>
         <accent>Direct by Axtra</accent>
-        <rest> · 96 kHz, converted cleanly by Axtra</rest>
-        <label>Mixer 48 kHz</label>
+        <rest> · 96 kHz, resampled by Axtra</rest>
+        <label>48 kHz mixer</label>
       </state>
       <state>
         <accent>Bit-perfect</accent>
-        <rest> · USB DAC 24/96, Android passed by</rest>
-        <label>Straight to the DAC</label>
+        <rest> · USB DAC 24/96, Android bypassed</rest>
+        <label>Direct to DAC</label>
       </state>
     </path>
-    <queueWaitTitle>coming up…</queueWaitTitle>
-    <queueWaitSub>picked while the song plays</queueWaitSub>
+    <queueWaitTitle>up next…</queueWaitTitle>
+    <queueWaitSub>picked while playing</queueWaitSub>
     <checking>Checking…</checking>
     <moods>
-      <item>spirited and joyful · clear</item>
-      <item>fiery and tense · storm</item>
-      <item>calm and at peace · thin clouds</item>
-      <item>wistful and low · fog and drizzle</item>
+      <item>upbeat · clear</item>
+      <item>intense · storm</item>
+      <item>calm · light clouds</item>
+      <item>mellow · mist &amp; drizzle</item>
     </moods>
     <spec>
       <working>
-        <item>Taking 48 glimpses × 0.5 s across the song…</item>
-        <item>Reading the spectrum across 48 glimpses…</item>
-        <item>Finding where the sound stops…</item>
-        <item>Reading the bits really filled…</item>
+        <item>Sampling 48 × 0.5 s slices…</item>
+        <item>Reading spectrum…</item>
+        <item>Checking cut-off…</item>
+        <item>Checking active bits…</item>
       </working>
       <decimal>.</decimal>
-      <wall>wall at %s kHz</wall>
-      <fade>fades on its own to %s kHz</fade>
+      <wall>cut-off at %s kHz</wall>
+      <fade>full band to %s kHz</fade>
       <cases>
         <case short="Lossy">
           <fmt>FLAC · 48 kHz · 24-bit</fmt>
           <verdict>From lossy, ~320 kbps</verdict>
           <plate></plate>
-          <reason>Cut flat at 20.3 kHz in every glimpse: a lossy encoder's mark. No plate.</reason>
+          <reason>Cut flat at 20.3 kHz in every slice (typical lossy cut-off). No badge.</reason>
         </case>
         <case short="Hi-Res 24/96">
           <fmt>FLAC · 96 kHz · 24-bit</fmt>
-          <verdict>True lossless</verdict>
+          <verdict>Real lossless</verdict>
           <plate>24/96</plate>
-          <reason>The top fades on its own up to 48 kHz, no wall, and all 24 bits are filled.</reason>
+          <reason>Full band up to 48 kHz with no cut-off, and all 24 bits are active.</reason>
         </case>
         <case short="Upsampled">
           <fmt>FLAC · 96 kHz · 24-bit</fmt>
           <verdict>Upsampled from 44.1 kHz</verdict>
           <plate></plate>
-          <reason>A steep wall at 22.05 kHz, its source rate's Nyquist, and only 16 bits filled. Counted as 16/44.1: no plate.</reason>
+          <reason>Sharp drop at 22.05 kHz (44.1 kHz Nyquist) and only 16 bits active. Counted as 16/44.1.</reason>
         </case>
         <case short="16/96">
           <fmt>WAV · 96 kHz · 24-bit</fmt>
-          <verdict>Lossless, 24-bit filling 16</verdict>
+          <verdict>Lossless, 24-bit with 16 active</verdict>
           <plate>16/96</plate>
-          <reason>Full band up to 48 kHz, but the lowest 8 bits are always zero. The plate says so: 16/96, not 24/96.</reason>
+          <reason>Full band to 48 kHz, but the bottom 8 bits are empty. Shown as 16/96.</reason>
         </case>
       </cases>
     </spec>
     <stage>
       <below>below 700 Hz</below>
       <notes>
-        <item>Off: every dot sits on its ring. Nothing is changed.</item>
-        <item>Light: bass below 650 Hz also reaches the far ear, −9.5 dB. The dots move toward the centre.</item>
-        <item>Strong: bass below 700 Hz, −4.5 dB from the far side. A longer pull; the highs stay where they were.</item>
+        <item>Off: original stereo positions, unchanged.</item>
+        <item>Light: bass below 650 Hz blended slightly to the other ear (−9.5 dB).</item>
+        <item>Strong: bass below 700 Hz blended more (−4.5 dB), highs stay put.</item>
       </notes>
     </stage>
     <phone>
@@ -337,16 +336,16 @@
   <privacy>
     <title>Privacy policy</title>
     <updated>Effective 1 December 2026</updated>
-    <intro>Axtra MP is a local music player. Your music, your library and everything worked out from your songs stay on your phone. Axtra has no account, no ads and no analytics, and sells no data.</intro>
+    <intro>Axtra MP is a local music player. Your music, library, and track analysis stay on your phone. No accounts, no ads, no analytics, and no data selling.</intro>
 
     <onDevice>
-      <heading>What stays on the phone</heading>
-      <p1>The songs from the folders you pick, playlists and favourites, play counts, sound settings per song and per device, lyrics already found, and what is worked out from each song (mood, voice detection, the authenticity check). All of it lives in the app's storage and goes when the app is uninstalled or its data cleared.</p1>
-      <p2>Song mood, the mood mix, voice detection, Latin letters for Korean and Japanese lyrics, the lossless check and the waveform are worked out on the phone, with no outside model or service.</p2>
+      <heading>Stored on your phone</heading>
+      <p1>Songs from your chosen folders, playlists, favorites, play counts, per-song and per-device audio settings, cached lyrics, and track analysis (mood, vocal detection, lossless check). All data stays in app storage and is deleted when you uninstall the app or clear its data.</p1>
+      <p2>Mood analysis, auto-mix, vocal detection, Korean/Japanese romanization, lossless verification, and waveforms all run locally on your device without external servers.</p2>
     </onDevice>
 
     <sentOut>
-      <heading>What is sent out, and when</heading>
+      <heading>Sent over the network</heading>
       <colService>Service</colService>
       <colData>What is sent</colData>
       <colWhen>When</colWhen>
@@ -354,29 +353,29 @@
         <row>
           <service>LRCLIB</service>
           <serviceNote> (lrclib.net)</serviceNote>
-          <data>The song's title and artist, and the app's name and version.</data>
-          <when>When a song without lyrics plays and "Online lyrics" is on. It can be turned off in the lyrics menu.</when>
+          <data>Track title, artist, and app name/version.</data>
+          <when>When a track has no local lyrics and "Online lyrics" is enabled. Can be turned off in the lyrics menu.</when>
         </row>
         <row>
           <service>Google Translate</service>
           <serviceNote></serviceNote>
-          <data>That song's lyric lines and the target language.</data>
-          <when>Only after you turn Translation on. Off by default.</when>
+          <data>The track's lyrics and target language.</data>
+          <when>Only when you turn on Translation (off by default).</when>
         </row>
         <row>
           <service>Maven Central</service>
           <serviceNote></serviceNote>
-          <data>A plain file download request. Nothing about you or your songs.</data>
+          <data>A standard dictionary file download request. No personal or library data.</data>
           <when>Only when you tap to download the kanji dictionary.</when>
         </row>
         <row>
           <service>Google Cast</service>
           <serviceNote> (Google Play services)</serviceNote>
-          <data>To a TV or speaker on your network: the song file (through a random link on the local network), title, artist, album and cover.</data>
-          <when>Only when you choose to play on a TV.</when>
+          <data>To a TV or speaker on your local network: audio file (via a random local URL), title, artist, album, and cover art.</data>
+          <when>Only when you cast to a TV.</when>
         </row>
       </rows>
-      <googleNoteBefore>Answers from LRCLIB and Google Translate are kept on the phone, so each song is asked about once. What Google does with data Google Translate, Google Cast and Google Play services receive is set by </googleNoteBefore>
+      <googleNoteBefore>Results from LRCLIB and Google Translate are cached locally so each track is only fetched once. Data handled by Google Translate, Google Cast, and Google Play services is covered by </googleNoteBefore>
       <googleLinkText>Google's privacy policy</googleLinkText>
       <googleNoteAfter>.</googleNoteAfter>
     </sentOut>
@@ -384,27 +383,27 @@
     <permissions>
       <heading>Permissions</heading>
       <colPermission>Permission</colPermission>
-      <colPurpose>What for</colPurpose>
+      <colPurpose>Purpose</colPurpose>
       <rows>
         <row>
           <name>Music and audio</name>
-          <purpose>Reading songs in the folders you pick.</purpose>
+          <purpose>Read audio files from your chosen folders.</purpose>
         </row>
         <row>
           <name>Microphone</name>
-          <purpose>Hear-through in Lab: the sound around you goes straight to your IEMs and is not recorded or kept. Android also needs it to remember access to a USB DAC that has a mic.</purpose>
+          <purpose>Used for Hear-through in Lab (audio passes straight to your IEMs and is never recorded) and required by Android to remember USB DAC permissions when a DAC has a mic.</purpose>
         </row>
         <row>
           <name>Notifications</name>
-          <purpose>Playback controls in the notification and on the lock screen.</purpose>
+          <purpose>Playback controls in the notification shade and lock screen.</purpose>
         </row>
         <row>
           <name>Internet and network state</name>
-          <purpose>The services in the table above, and finding TVs on your network.</purpose>
+          <purpose>Used for the services listed above and discovering Cast devices on your local network.</purpose>
         </row>
         <row>
           <name>USB devices</name>
-          <purpose>Playing straight to a USB DAC you plug in, once you allow it.</purpose>
+          <purpose>Direct playback to a plugged-in USB DAC after you grant permission.</purpose>
         </row>
       </rows>
     </permissions>
@@ -412,19 +411,19 @@
     <sections>
       <section>
         <heading>Sharing</heading>
-        <body>Lyric cards and clips are made on the phone. They only leave it through Android's share menu, to the app you pick.</body>
+        <body>Lyric cards and clips are generated on your phone and only shared through Android's share sheet to the app you choose.</body>
       </section>
       <section>
         <heading>Children</heading>
-        <body>Axtra is not directed at children and collects no one's personal data.</body>
+        <body>Axtra is not directed at children and does not collect personal data from anyone.</body>
       </section>
       <section>
         <heading>Changes</heading>
-        <body>When a service or permission is added, this page is updated and the date above changes with it.</body>
+        <body>If a new service or permission is added, this page and its effective date will be updated.</body>
       </section>
       <section>
         <heading>Contact</heading>
-        <body>The developer's contact will be listed here before release.</body>
+        <body>Developer contact details will be added here before public release.</body>
       </section>
     </sections>
   </privacy>

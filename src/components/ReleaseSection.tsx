@@ -284,6 +284,7 @@ export function ReleaseSection({ release }: { release: GitHubReleaseInfo }) {
               {release.prerelease ? R.prereleaseBadge : R.latestBadge}
             </span>
             {release.tagName && <span className="tag">{release.tagName}</span>}
+            <span className="tag">Android 9+</span>
             {published && (
               <span className="release-date">
                 {R.publishedPrefix} {published}

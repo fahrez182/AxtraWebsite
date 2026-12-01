@@ -109,7 +109,7 @@ function LyricsCard() {
     let activeIdx = -1;
     const t0 = performance.now();
     const loop = (now: number) => {
-      const pos = ((now - t0) / 1000) % LOOP;
+      const pos = Math.max(0, (now - t0) / 1000) % LOOP;
       let i = plan.findIndex((w) => pos < w.end + 0.5);
       if (i < 0) i = rows.length - 1;
       if (i !== activeIdx) {
@@ -176,7 +176,7 @@ function QueueCard() {
     const t0 = performance.now();
     let raf = 0;
     const loop = (now: number) => {
-      const elapsed = (now - t0) / 1000;
+      const elapsed = Math.max(0, (now - t0) / 1000);
       const n = 1 + Math.min(3, Math.floor((elapsed % 8.4) / 1.5));
       setShownCount((prev) => (prev === n ? prev : n));
       raf = requestAnimationFrame(loop);
@@ -254,7 +254,8 @@ function WeatherCard() {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
       new URLSearchParams(window.location.search).has('still');
 
-    const draw = (elapsed: number, stillMode: boolean) => {
+    const draw = (rawElapsed: number, stillMode: boolean) => {
+      const elapsed = Math.max(0, rawElapsed);
       const k = stillMode ? 0 : Math.floor(elapsed / SPAN) % MOOD_DEFS.length;
       const local = elapsed % SPAN;
       const kind = MOOD_DEFS[k].kind;
@@ -407,7 +408,7 @@ function WeatherCard() {
     let raf = 0;
     const t0 = performance.now();
     const loop = (now: number) => {
-      draw((now - t0) / 1000, false);
+      draw(Math.max(0, (now - t0) / 1000), false);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);

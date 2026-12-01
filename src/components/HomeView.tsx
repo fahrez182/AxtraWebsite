@@ -44,7 +44,7 @@ export function HomeView({ release }: HomeViewProps) {
               <Rising
                 text={
                   release.hasRelease && release.tagName
-                    ? `${release.tagName} · Android`
+                    ? `${release.tagName} · Android 9+`
                     : t.common.soon
                 }
               />
@@ -184,10 +184,6 @@ export function HomeView({ release }: HomeViewProps) {
         </section>
 
         <ReleaseSection release={release} />
-
-        <section className="note">
-          <p>{t.common.note}</p>
-        </section>
       </main>
 
       <footer>

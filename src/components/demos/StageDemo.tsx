@@ -253,9 +253,9 @@ export function StageDemo() {
 
     const loop = (now: number) => {
       if (!visible) return;
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
       lastTime = now;
-      const elapsed = (now - t0) / 1000;
+      const elapsed = Math.max(0, (now - t0) / 1000);
 
       if (now > ctrlRef.current.manualUntil) {
         const autoLv = Math.floor(elapsed / 3.8) % PULL.length;

@@ -146,7 +146,6 @@ function parseLocaleFile(lang: Lang): LocaleData {
       gist: str(root.common.gist),
       chapNav: str(root.common.chapNav),
       nav,
-      note: str(root.common.note),
       privacy: str(root.common.privacy),
       backHome: str(root.common.backHome),
       font: str(root.common.font),

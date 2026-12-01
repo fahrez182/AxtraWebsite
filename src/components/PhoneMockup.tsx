@@ -117,7 +117,7 @@ export function PhoneMockup() {
 
     const loop = (now: number) => {
       if (!visible) return;
-      const s = (now - t0) / 1000;
+      const s = Math.max(0, (now - t0) / 1000);
       const pos = s % LOOP;
       let i = plan.findIndex((p) => pos < p.end);
       if (i < 0) i = plan.length - 1;
