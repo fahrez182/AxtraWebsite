@@ -244,7 +244,7 @@ h1 {
   right: 0;
   left: auto;
   z-index: 30;
-  width: min(272px, calc(100vw - 32px));
+  width: min(272px, calc(100vw - 44px));
   padding: 5px;
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--base) 95%, transparent);
@@ -1232,7 +1232,7 @@ footer a:hover { color: var(--text); }
 /* ---------- Mobile (<= 860px) ---------- */
 @media (max-width: 860px) {
   body { font-size: 15.5px; }
-  .w { width: calc(100% - 32px); }
+  .w { width: calc(100% - 44px); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 20px; }
   .hero-grid > * { min-width: 0; }
   h1 { font-size: 38px; }
