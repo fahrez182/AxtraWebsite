@@ -207,6 +207,7 @@ h1 {
   background: var(--acc);
   color: #fff;
   border: 1px solid var(--acc);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .18);
 }
 .btn-primary small {
   font-size: 12px;
@@ -751,9 +752,10 @@ h2 { font-size: 34px; line-height: 1.12; font-weight: 600; letter-spacing: -0.02
 
 .verdict { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
 .verdict b { font-size: 18.5px; font-weight: 600; }
-.verdict span { font-size: 12.5px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.verdict > span { font-size: 12.5px; color: var(--sub); font-variant-numeric: tabular-nums; }
 canvas.spec { width: 100%; height: 240px; border-radius: 6px; display: block; border: 1px solid var(--hair); }
-.plate {
+.plate,
+.verdict b .plate.sm {
   display: inline-flex;
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -775,7 +777,7 @@ canvas.spec { width: 100%; height: 240px; border-radius: 6px; display: block; bo
   outline-offset: -1px;
 }
 .bits .val { min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
-.lead .reason { margin-top: 10px; font-size: 14px; color: var(--text); min-height: 42px; }
+.lead-grid .t.lead p.reason { margin-top: 10px; font-size: 14px; color: var(--text); min-height: 42px; }
 
 /* ---------- 03: Sound stage demo ---------- */
 canvas.stage { width: 100%; height: 256px; margin-top: 12px; }
@@ -803,7 +805,7 @@ canvas.stage { width: 100%; height: 256px; margin-top: 12px; }
 .xf .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .xf .legend i.ring { border: 1.3px solid color-mix(in srgb, var(--text) 70%, transparent); }
 .xf .legend i.dot { background: var(--acc); margin-left: 8px; }
-.lead .xf-note { margin-top: 10px; font-size: 14px; color: var(--text); min-height: 42px; animation: softIn .26s var(--ease-fluid); }
+.lead-grid .t.lead p.xf-note { margin-top: 10px; font-size: 14px; color: var(--text); min-height: 42px; animation: softIn .26s var(--ease-fluid); }
 
 /* ---------- Second layer trio (crisp architectural frame) ---------- */
 .chap.more .chap-head p { font-size: 14px; }
