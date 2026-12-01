@@ -1,0 +1,203 @@
+export const LANGS = ['id', 'en'] as const;
+export type Lang = (typeof LANGS)[number];
+
+export const SECTION_IDS = ['path', 'proof', 'dsp', 'more', 'lab'] as const;
+export type SectionId = (typeof SECTION_IDS)[number];
+
+export type TimeKey = 'pagi' | 'siang' | 'sore' | 'malam';
+
+export interface SpecItem {
+  icon: string;
+  name: string;
+  body: string;
+  tag: string;
+  kind: '' | 'acc' | 'plate';
+}
+
+export interface PillarItem {
+  id: SectionId;
+  k: string;
+  h: string;
+  fig: string;
+  p: string;
+  proof: string;
+}
+
+export interface RoadItem {
+  state: '' | 'done' | 'now';
+  icon: string;
+  name: string;
+  body: string;
+  when: string;
+}
+
+export interface PathDemoState {
+  accent: string;
+  rest: string;
+  label: string;
+}
+
+export interface SpecCase {
+  short: string;
+  fmt: string;
+  verdict: string;
+  plate: string;
+  reason: string;
+}
+
+export interface LocaleData {
+  lang: Lang;
+  meta: {
+    title: string;
+    desc: string;
+    og: string;
+    privacyTitle: string;
+    privacyDesc: string;
+  };
+  common: {
+    soon: string;
+    heroLine1: string;
+    heroLine2: string;
+    body: string;
+    timesLabel: string;
+    times: Record<TimeKey, string>;
+    timesHint: string;
+    gist: string;
+    chapNav: string;
+    nav: { id: SectionId; label: string }[];
+    note: string;
+    privacy: string;
+    backHome: string;
+    font: string;
+    webBy: string;
+    langLabel: string;
+    lyricsCreditName: string;
+    lyricsCreditRest: string;
+  };
+  release: {
+    kicker: string;
+    heading: string;
+    downloadApk: string;
+    viewReleases: string;
+    allReleases: string;
+    followReleases: string;
+    prereleaseBadge: string;
+    latestBadge: string;
+    publishedPrefix: string;
+    packagesLabel: string;
+    notesLabel: string;
+    noReleaseTitle: string;
+    noReleaseBody: string;
+    downloadsUnit: string;
+    interactiveHint: string;
+    otherVersions: string;
+    previousVersions: string;
+    noOlderVersions: string;
+    viewOnGithub: string;
+  };
+  pillars: PillarItem[];
+  path: {
+    k: string;
+    h: string;
+    p: string;
+    lead: {
+      h: string;
+      p: string;
+      measured: string;
+      read: string;
+      now: string;
+      nodes: string[];
+      modes: string[];
+    };
+    specs: SpecItem[];
+  };
+  proof: {
+    k: string;
+    h: string;
+    p: string;
+    steps: string[];
+    bits: string;
+    specs: SpecItem[];
+  };
+  dsp: {
+    k: string;
+    h: string;
+    p: string;
+    lead: {
+      h: string;
+      p: string;
+      center: string;
+      crossfeed: string;
+      levels: string[];
+      legendOriginal: string;
+      legendHeard: string;
+    };
+    specs: SpecItem[];
+  };
+  more: {
+    k: string;
+    h: string;
+    p: string;
+    lyrics: { h: string; items: string[] };
+    library: { h: string; items: string[] };
+    sky: { h: string; items: string[] };
+  };
+  lab: {
+    k: string;
+    h: string;
+    p: string;
+    road: RoadItem[];
+  };
+  demo: {
+    path: PathDemoState[];
+    queueWaitTitle: string;
+    queueWaitSub: string;
+    checking: string;
+    moods: string[];
+    spec: {
+      working: string[];
+      decimal: string;
+      wall: string;
+      fade: string;
+      cases: SpecCase[];
+    };
+    stage: {
+      below: string;
+      notes: string[];
+    };
+    phone: {
+      title: string;
+      artist: string;
+      lines: string[];
+    };
+  };
+  privacy: {
+    title: string;
+    updated: string;
+    intro: string;
+    onDevice: {
+      heading: string;
+      p1: string;
+      p2: string;
+    };
+    sentOut: {
+      heading: string;
+      colService: string;
+      colData: string;
+      colWhen: string;
+      rows: { service: string; serviceNote: string; data: string; when: string }[];
+      googleNoteBefore: string;
+      googleLinkText: string;
+      googleNoteAfter: string;
+    };
+    permissions: {
+      heading: string;
+      colPermission: string;
+      colPurpose: string;
+      rows: { name: string; purpose: string }[];
+    };
+    sections: { heading: string; body: string }[];
+  };
+}
+
+export type LocaleBundle = Record<Lang, LocaleData>;

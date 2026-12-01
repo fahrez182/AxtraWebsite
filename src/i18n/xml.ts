@@ -1,0 +1,304 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { XMLParser } from 'fast-xml-parser';
+import {
+  LANGS,
+  type Lang,
+  type LocaleBundle,
+  type LocaleData,
+  type PillarItem,
+  type RoadItem,
+  type SectionId,
+  type SpecCase,
+  type SpecItem,
+  type TimeKey,
+} from './types';
+
+const parser = new XMLParser({
+  ignoreAttributes: false,
+  attributeNamePrefix: '@_',
+  trimValues: false,
+  parseTagValue: false,
+  isArray: (tagName) =>
+    ['item', 'pillar', 'state', 'case', 'row', 'section'].includes(tagName),
+});
+
+function str(val: unknown): string {
+  if (val == null) return '';
+  if (typeof val === 'string') return val;
+  if (typeof val === 'number' || typeof val === 'boolean') return String(val);
+  if (typeof val === 'object' && '#text' in (val as Record<string, unknown>)) {
+    return String((val as Record<string, unknown>)['#text'] ?? '');
+  }
+  return '';
+}
+
+function asArray<T>(val: unknown): T[] {
+  if (Array.isArray(val)) return val as T[];
+  if (val == null) return [];
+  return [val as T];
+}
+
+function parseSpecs(raw: unknown): SpecItem[] {
+  const container = raw as { spec?: unknown };
+  return asArray<Record<string, unknown>>(container?.spec).map((s) => ({
+    icon: str(s['@_icon']),
+    tag: str(s['@_tag']),
+    kind: (str(s['@_kind']) as SpecItem['kind']) || '',
+    name: str(s.name),
+    body: str(s.body),
+  }));
+}
+
+function parseItems(raw: unknown): string[] {
+  const container = raw as { item?: unknown };
+  return asArray<unknown>(container?.item).map((item) => str(item));
+}
+
+function parseLocaleFile(lang: Lang): LocaleData {
+  const filePath = path.join(process.cwd(), 'src', 'i18n', 'locales', `${lang}.xml`);
+  const xmlText = fs.readFileSync(filePath, 'utf-8');
+  const parsed = parser.parse(xmlText);
+  const root = parsed.locale;
+
+  const timesRaw = asArray<Record<string, unknown>>(root.common.times.item);
+  const times = {} as Record<TimeKey, string>;
+  for (const item of timesRaw) {
+    times[str(item['@_key']) as TimeKey] = str(item);
+  }
+
+  const nav = asArray<Record<string, unknown>>(root.common.nav.item).map((item) => ({
+    id: str(item['@_id']) as SectionId,
+    label: str(item),
+  }));
+
+  const pillars: PillarItem[] = asArray<Record<string, unknown>>(root.pillars.pillar).map((p) => ({
+    id: str(p['@_id']) as SectionId,
+    k: str(p.k),
+    h: str(p.h),
+    fig: str(p.fig),
+    p: str(p.p),
+    proof: str(p.proof),
+  }));
+
+  const road: RoadItem[] = asArray<Record<string, unknown>>(root.lab.road.item).map((item) => ({
+    state: (str(item['@_state']) as RoadItem['state']) || '',
+    icon: str(item['@_icon']),
+    name: str(item.name),
+    body: str(item.body),
+    when: str(item.when),
+  }));
+
+  const pathStates = asArray<Record<string, unknown>>(root.demo.path.state).map((s) => ({
+    accent: str(s.accent),
+    rest: str(s.rest),
+    label: str(s.label),
+  }));
+
+  const specCases: SpecCase[] = asArray<Record<string, unknown>>(root.demo.spec.cases.case).map(
+    (c) => ({
+      short: str(c['@_short']),
+      fmt: str(c.fmt),
+      verdict: str(c.verdict),
+      plate: str(c.plate),
+      reason: str(c.reason),
+    })
+  );
+
+  const sentOutRows = asArray<Record<string, unknown>>(root.privacy.sentOut.rows.row).map((r) => ({
+    service: str(r.service),
+    serviceNote: str(r.serviceNote),
+    data: str(r.data),
+    when: str(r.when),
+  }));
+
+  const permissionRows = asArray<Record<string, unknown>>(root.privacy.permissions.rows.row).map(
+    (r) => ({
+      name: str(r.name),
+      purpose: str(r.purpose),
+    })
+  );
+
+  const privacySections = asArray<Record<string, unknown>>(root.privacy.sections.section).map(
+    (s) => ({
+      heading: str(s.heading),
+      body: str(s.body),
+    })
+  );
+
+  return {
+    lang,
+    meta: {
+      title: str(root.meta.title),
+      desc: str(root.meta.desc),
+      og: str(root.meta.og),
+      privacyTitle: str(root.meta.privacyTitle),
+      privacyDesc: str(root.meta.privacyDesc),
+    },
+    common: {
+      soon: str(root.common.soon),
+      heroLine1: str(root.common.heroLine1),
+      heroLine2: str(root.common.heroLine2),
+      body: str(root.common.body),
+      timesLabel: str(root.common.timesLabel),
+      times,
+      timesHint: str(root.common.timesHint),
+      gist: str(root.common.gist),
+      chapNav: str(root.common.chapNav),
+      nav,
+      note: str(root.common.note),
+      privacy: str(root.common.privacy),
+      backHome: str(root.common.backHome),
+      font: str(root.common.font),
+      webBy: str(root.common.webBy),
+      langLabel: str(root.common.langLabel),
+      lyricsCreditName: str(root.common.lyricsCreditName),
+      lyricsCreditRest: str(root.common.lyricsCreditRest),
+    },
+    release: {
+      kicker: str(root.release.kicker),
+      heading: str(root.release.heading),
+      downloadApk: str(root.release.downloadApk),
+      viewReleases: str(root.release.viewReleases),
+      allReleases: str(root.release.allReleases),
+      followReleases: str(root.release.followReleases),
+      prereleaseBadge: str(root.release.prereleaseBadge),
+      latestBadge: str(root.release.latestBadge),
+      publishedPrefix: str(root.release.publishedPrefix),
+      packagesLabel: str(root.release.packagesLabel),
+      notesLabel: str(root.release.notesLabel),
+      noReleaseTitle: str(root.release.noReleaseTitle),
+      noReleaseBody: str(root.release.noReleaseBody),
+      downloadsUnit: str(root.release.downloadsUnit),
+      interactiveHint: str(root.release.interactiveHint),
+      otherVersions: str(root.release.otherVersions),
+      previousVersions: str(root.release.previousVersions),
+      noOlderVersions: str(root.release.noOlderVersions),
+      viewOnGithub: str(root.release.viewOnGithub),
+    },
+    pillars,
+    path: {
+      k: str(root.path.k),
+      h: str(root.path.h),
+      p: str(root.path.p),
+      lead: {
+        h: str(root.path.lead.h),
+        p: str(root.path.lead.p),
+        measured: str(root.path.lead.measured),
+        read: str(root.path.lead.read),
+        now: str(root.path.lead.now),
+        nodes: parseItems(root.path.lead.nodes),
+        modes: parseItems(root.path.lead.modes),
+      },
+      specs: parseSpecs(root.path.specs),
+    },
+    proof: {
+      k: str(root.proof.k),
+      h: str(root.proof.h),
+      p: str(root.proof.p),
+      steps: parseItems(root.proof.steps),
+      bits: str(root.proof.bits),
+      specs: parseSpecs(root.proof.specs),
+    },
+    dsp: {
+      k: str(root.dsp.k),
+      h: str(root.dsp.h),
+      p: str(root.dsp.p),
+      lead: {
+        h: str(root.dsp.lead.h),
+        p: str(root.dsp.lead.p),
+        center: str(root.dsp.lead.center),
+        crossfeed: str(root.dsp.lead.crossfeed),
+        levels: parseItems(root.dsp.lead.levels),
+        legendOriginal: str(root.dsp.lead.legendOriginal),
+        legendHeard: str(root.dsp.lead.legendHeard),
+      },
+      specs: parseSpecs(root.dsp.specs),
+    },
+    more: {
+      k: str(root.more.k),
+      h: str(root.more.h),
+      p: str(root.more.p),
+      lyrics: { h: str(root.more.lyrics.h), items: parseItems(root.more.lyrics.items) },
+      library: { h: str(root.more.library.h), items: parseItems(root.more.library.items) },
+      sky: { h: str(root.more.sky.h), items: parseItems(root.more.sky.items) },
+    },
+    lab: {
+      k: str(root.lab.k),
+      h: str(root.lab.h),
+      p: str(root.lab.p),
+      road,
+    },
+    demo: {
+      path: pathStates,
+      queueWaitTitle: str(root.demo.queueWaitTitle),
+      queueWaitSub: str(root.demo.queueWaitSub),
+      checking: str(root.demo.checking),
+      moods: parseItems(root.demo.moods),
+      spec: {
+        working: parseItems(root.demo.spec.working),
+        decimal: str(root.demo.spec.decimal),
+        wall: str(root.demo.spec.wall),
+        fade: str(root.demo.spec.fade),
+        cases: specCases,
+      },
+      stage: {
+        below: str(root.demo.stage.below),
+        notes: parseItems(root.demo.stage.notes),
+      },
+      phone: {
+        title: str(root.demo.phone.title),
+        artist: str(root.demo.phone.artist),
+        lines: parseItems(root.demo.phone.lines),
+      },
+    },
+    privacy: {
+      title: str(root.privacy.title),
+      updated: str(root.privacy.updated),
+      intro: str(root.privacy.intro),
+      onDevice: {
+        heading: str(root.privacy.onDevice.heading),
+        p1: str(root.privacy.onDevice.p1),
+        p2: str(root.privacy.onDevice.p2),
+      },
+      sentOut: {
+        heading: str(root.privacy.sentOut.heading),
+        colService: str(root.privacy.sentOut.colService),
+        colData: str(root.privacy.sentOut.colData),
+        colWhen: str(root.privacy.sentOut.colWhen),
+        rows: sentOutRows,
+        googleNoteBefore: str(root.privacy.sentOut.googleNoteBefore),
+        googleLinkText: str(root.privacy.sentOut.googleLinkText),
+        googleNoteAfter: str(root.privacy.sentOut.googleNoteAfter),
+      },
+      permissions: {
+        heading: str(root.privacy.permissions.heading),
+        colPermission: str(root.privacy.permissions.colPermission),
+        colPurpose: str(root.privacy.permissions.colPurpose),
+        rows: permissionRows,
+      },
+      sections: privacySections,
+    },
+  };
+}
+
+let cachedBundle: LocaleBundle | null = null;
+
+export function getLocaleBundle(): LocaleBundle {
+  if (process.env.NODE_ENV === 'production' && cachedBundle) {
+    return cachedBundle;
+  }
+  const bundle = Object.fromEntries(LANGS.map((l) => [l, parseLocaleFile(l)])) as LocaleBundle;
+  if (process.env.NODE_ENV === 'production') {
+    cachedBundle = bundle;
+  }
+  return bundle;
+}
+
+export function getLocale(lang: Lang): LocaleData {
+  return getLocaleBundle()[lang];
+}
+
+export function normalizeLang(value?: string | null): Lang {
+  return value === 'en' ? 'en' : 'id';
+}
