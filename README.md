@@ -5,7 +5,7 @@
 <h1 align="center">Axtra MP</h1>
 
 <p align="center">
-  Offline music player for Android 9+. Direct audio output, real lossless checks, and zero ads.
+  Offline music player for Android 9+. Plays straight from your folders to your headphones or USB DAC.
 </p>
 
 <p align="center">
@@ -31,4 +31,4 @@
 
 ## License
 
-Inter typeface is included under the [SIL Open Font License](./public/licenses/Inter-OFL.txt).
+Inter typeface is included under the [SIL Open Font License](./public/licenses/Inter-OFL.txt). Website by [ShirokamiRyzen](https://github.com/ShirokamiRyzen).
