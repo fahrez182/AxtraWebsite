@@ -53,6 +53,10 @@ export interface LocaleData {
     og: string;
     privacyTitle: string;
     privacyDesc: string;
+    termsTitle: string;
+    termsDesc: string;
+    contactTitle: string;
+    contactDesc: string;
   };
   common: {
     soon: string;
@@ -66,6 +70,8 @@ export interface LocaleData {
     chapNav: string;
     nav: { id: SectionId; label: string }[];
     privacy: string;
+    terms: string;
+    contact: string;
     backHome: string;
     font: string;
     webBy: string;
@@ -196,6 +202,27 @@ export interface LocaleData {
       rows: { name: string; purpose: string }[];
     };
     sections: { heading: string; body: string }[];
+  };
+  terms: {
+    title: string;
+    updated: string;
+    intro: string;
+    sections: { heading: string; body: string }[];
+  };
+  contact: {
+    title: string;
+    intro: string;
+    topicLabel: string;
+    topics: { key: string; label: string }[];
+    emailLabel: string;
+    emailHint: string;
+    messageLabel: string;
+    messageHint: string;
+    send: string;
+    sending: string;
+    sent: string;
+    failed: string;
+    invalid: string;
   };
 }
 

@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function PrivacyPage() {
   const bundle = getLocaleBundle();
   return (
-    <LanguageProvider bundle={bundle} initialLang="id" isPrivacy>
+    <LanguageProvider bundle={bundle} initialLang="id" page="privacy">
       <PrivacyView />
     </LanguageProvider>
   );

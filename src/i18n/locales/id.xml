@@ -6,6 +6,10 @@
     <og>Pemutar musik lokal untuk Android, tanpa iklan dan tanpa akun.</og>
     <privacyTitle>Kebijakan privasi — Axtra MP</privacyTitle>
     <privacyDesc>Apa yang disimpan Axtra MP di HP dan apa yang dikirim keluar.</privacyDesc>
+    <termsTitle>Persyaratan layanan — Axtra MP</termsTitle>
+    <termsDesc>Syarat memakai Axtra MP, edisi gratis dan Google Play.</termsDesc>
+    <contactTitle>Kontak — Axtra MP</contactTitle>
+    <contactDesc>Kirim pertanyaan atau laporan bug, dapat nomor tiket.</contactDesc>
   </meta>
 
   <common>
@@ -31,6 +35,8 @@
       <item id="lab">Lab</item>
     </nav>
     <privacy>Kebijakan privasi</privacy>
+    <terms>Persyaratan layanan</terms>
+    <contact>Kontak</contact>
     <backHome>Kembali ke beranda</backHome>
     <font>Font Inter</font>
     <webBy>Web oleh</webBy>
@@ -335,13 +341,13 @@
 
   <privacy>
     <title>Kebijakan privasi</title>
-    <updated>Berlaku sejak 1 Desember 2026</updated>
-    <intro>Axtra MP adalah pemutar musik lokal. Musik, library, dan hasil analisis lagu disimpan di HP. Tidak ada akun, iklan, analitik, atau penjualan data.</intro>
+    <updated>Berlaku sejak 3 Desember 2026 · Pengembang: fahrezone</updated>
+    <intro>Axtra MP adalah pemutar musik untuk file audio di HP-mu. Tidak ada akun, iklan, analitik, pelacak, atau pelapor crash, dan tidak ada data tentangmu atau musikmu yang dikirim kepada kami. Halaman ini menjelaskan sedikit hal yang keluar dari HP, kapan itu terjadi, dan cara mematikannya.</intro>
 
     <onDevice>
       <heading>Data yang disimpan di HP</heading>
-      <p1>Daftar lagu dari folder pilihanmu, playlist, favorit, jumlah putar, setelan audio per lagu/perangkat, cache lirik, dan hasil analisis lagu (mood, deteksi vokal, cek lossless). Semua disimpan di penyimpanan aplikasi dan ikut terhapus saat aplikasi di-uninstall atau datanya dibersihkan.</p1>
-      <p2>Analisis mood, mix otomatis, deteksi vokal, romanisasi lirik Korea/Jepang, cek lossless, dan waveform diproses langsung di HP tanpa server luar.</p2>
+      <p1>Daftar lagu dari folder pilihanmu, playlist, favorit, antrean, jumlah putar, setelan audio per lagu dan perangkat, cache lirik dan terjemahan, serta hasil analisis lagu (mood, deteksi vokal, cek lossless). Semua disimpan di penyimpanan aplikasi dan ikut terhapus saat aplikasi di-uninstall atau datanya dibersihkan.</p1>
+      <p2>Analisis mood, mix otomatis, deteksi vokal, romanisasi lirik, cek lossless, dan waveform diproses langsung di HP tanpa server luar.</p2>
     </onDevice>
 
     <sentOut>
@@ -353,29 +359,35 @@
         <row>
           <service>LRCLIB</service>
           <serviceNote> (lrclib.net)</serviceNote>
-          <data>Judul dan artis lagu, serta nama dan versi aplikasi.</data>
-          <when>Saat lagu tanpa lirik diputar dan fitur "Lirik online" aktif. Bisa dimatikan di menu lirik.</when>
+          <data>Judul, artis, dan durasi lagu, serta nama dan versi aplikasi.</data>
+          <when>Saat lagu tanpa lirik diputar. Menyala secara bawaan, bisa dimatikan lewat "Lirik online" di menu lirik.</when>
         </row>
         <row>
-          <service>Google Translate</service>
-          <serviceNote></serviceNote>
-          <data>Teks lirik lagu dan bahasa tujuan.</data>
-          <when>Hanya jika kamu mengaktifkan Terjemahan (nonaktif secara bawaan).</when>
+          <service>Terjemahan lirik</service>
+          <serviceNote> (penyedia pilihanmu: DeepL, Google Cloud Translation, Microsoft Translator, LibreTranslate, atau Google (web))</serviceNote>
+          <data>Teks lirik lagu yang diputar dan bahasa tujuan, beserta key milikmu bila penyedia memintanya. Google Cloud juga menerima nama paket dan sidik sertifikat aplikasi; Google (web) menerima identitas browser HP (user agent WebView: versi Android, model HP, versi browser). Judul, artis, file lagu, dan isi library tidak dikirim.</data>
+          <when>Hanya jika kamu memilih penyedia dan menyalakan Terjemahan (mati secara bawaan).</when>
+        </row>
+        <row>
+          <service>Cek versi</service>
+          <serviceNote> (axtramp.app)</serviceNote>
+          <data>Permintaan file nomor versi terbaru, dengan nama dan versi aplikasi. Tidak ada data tentangmu atau musikmu.</data>
+          <when>Hanya edisi yang diunduh dari situs ini, paling sering sekali sehari. Edisi Google Play tidak pernah melakukannya.</when>
         </row>
         <row>
           <service>Maven Central</service>
-          <serviceNote></serviceNote>
+          <serviceNote> (repo1.maven.org)</serviceNote>
           <data>Permintaan unduhan file kamus biasa, tanpa data pribadi atau lagu.</data>
           <when>Hanya saat kamu mengunduh kamus kanji.</when>
         </row>
         <row>
           <service>Google Cast</service>
           <serviceNote> (Google Play services)</serviceNote>
-          <data>Ke TV atau speaker di jaringan lokal: file lagu (lewat URL acak lokal), judul, artis, album, dan cover.</data>
-          <when>Hanya saat kamu memutar ke TV.</when>
+          <data>Ke TV atau speaker di jaringan lokal: file lagu (lewat alamat acak lokal), judul, artis, album, dan cover. File lagu tidak dikirim ke internet.</data>
+          <when>Hanya saat kamu memutar ke TV atau speaker Cast.</when>
         </row>
       </rows>
-      <googleNoteBefore>Hasil dari LRCLIB dan Google Translate disimpan di HP agar tidak diunduh berulang kali. Pemrosesan data oleh Google Translate, Google Cast, dan Google Play services mengikuti </googleNoteBefore>
+      <googleNoteBefore>Setiap koneksi juga memperlihatkan alamat IP-mu ke layanan tujuan. Hasil lirik dan terjemahan disimpan di HP agar tidak diminta berulang kali. Penyedia terjemahan memproses teks sesuai ketentuan dan kebijakan privasinya sendiri, di bawah akun yang kamu buat di sana; Google Cast dan Google Play services mengikuti </googleNoteBefore>
       <googleLinkText>kebijakan privasi Google</googleLinkText>
       <googleNoteAfter>.</googleNoteAfter>
     </sentOut>
@@ -387,11 +399,11 @@
       <rows>
         <row>
           <name>Musik dan audio</name>
-          <purpose>Membaca file lagu di folder yang kamu pilih.</purpose>
+          <purpose>Membaca file lagu di HP untuk library.</purpose>
         </row>
         <row>
           <name>Mikrofon</name>
-          <purpose>Untuk Hear-through di Lab (suara diteruskan langsung ke IEM tanpa direkam) dan agar Android bisa mengingat izin USB DAC yang punya mic.</purpose>
+          <purpose>Hanya untuk tes jeda suara: aplikasi memutar bunyi klik ke earbud atau speaker, lalu mikrofon HP mendengarnya untuk mengukur jeda. Suara diolah di memori lalu dibuang; tidak direkam ke file, tidak disimpan, dan tidak dikirim. Mikrofon aktif hanya selama tes yang kamu jalankan.</purpose>
         </row>
         <row>
           <name>Notifikasi</name>
@@ -402,29 +414,126 @@
           <purpose>Untuk layanan pada tabel di atas dan mencari perangkat Cast di jaringan lokal.</purpose>
         </row>
         <row>
+          <name>Layanan latar depan</name>
+          <purpose>Supaya musik tetap jalan saat layar mati atau aplikasi ditutup.</purpose>
+        </row>
+        <row>
           <name>Perangkat USB</name>
-          <purpose>Akses langsung ke USB DAC yang dicolok setelah kamu izinkan.</purpose>
+          <purpose>Mengirim audio langsung ke USB DAC yang dicolok, setelah kamu izinkan.</purpose>
         </row>
       </rows>
     </permissions>
 
     <sections>
       <section>
+        <heading>Key terjemahan</heading>
+        <body>Key yang kamu masukkan disimpan terenkripsi di HP (Android Keystore), tidak ikut dicadangkan, dan hanya dikirim ke penyedia yang kamu pilih. Kami tidak pernah menerimanya.</body>
+      </section>
+      <section>
+        <heading>Pembelian</heading>
+        <body>Edisi Google Play dibeli lewat Google Play, dan pembayarannya sepenuhnya diproses Google: kami tidak pernah melihat kartu atau metode pembayaranmu. Sebagai penjual, kami menerima laporan pesanan dari Google (misalnya ID pesanan, negara, dan nama pembeli) dan hanya memakainya untuk urusan pesanan, refund, dan pajak. Edisi mana yang kamu pakai dibaca di HP dari toko yang memasangnya, dan tidak dikirim ke mana pun.</body>
+      </section>
+      <section>
+        <heading>Cadangan</heading>
+        <body>Android dapat mencadangkan data aplikasi (library, playlist, setelan, cache lirik; kecuali key terjemahan) ke akun Google Drive-mu lewat fitur cadangan sistem, lalu memulihkannya saat kamu pindah HP. Cadangan ini ada di akun Google-mu sendiri, bukan di server kami, dan bisa dimatikan dari setelan cadangan Android.</body>
+      </section>
+      <section>
         <heading>Berbagi</heading>
-        <body>Kartu dan klip lirik dibuat lokal di HP dan hanya dibagikan lewat menu share Android ke aplikasi yang kamu pilih.</body>
+        <body>Kartu dan klip lirik dibuat di HP dan hanya dibagikan lewat menu share Android ke aplikasi yang kamu pilih. Setelah itu berlaku kebijakan aplikasi tujuan.</body>
+      </section>
+      <section>
+        <heading>Formulir kontak</heading>
+        <body>Jika kamu menghubungi kami lewat formulir di situs ini, kami menerima topik, pesan, dan alamat email yang kamu isi untuk membalas. Data ini hanya dipakai untuk menangani tiketmu, tidak dijual, dan tidak dihubungkan dengan pemakaian aplikasi.</body>
       </section>
       <section>
         <heading>Anak-anak</heading>
-        <body>Axtra tidak ditujukan khusus untuk anak-anak dan tidak mengumpulkan data pribadi siapa pun.</body>
+        <body>Axtra tidak ditujukan khusus untuk anak-anak dan tidak dengan sengaja mengumpulkan data pribadi siapa pun, termasuk anak-anak.</body>
+      </section>
+      <section>
+        <heading>Hakmu</heading>
+        <body>Semua data aplikasi ada di HP-mu dan bisa dihapus kapan saja lewat Setelan → Aplikasi → Axtra MP → Hapus data, atau dengan meng-uninstall aplikasi. Untuk data pesanan Google Play atau pesan yang pernah kamu kirim lewat formulir, hubungi kami lewat halaman Kontak.</body>
       </section>
       <section>
         <heading>Perubahan</heading>
-        <body>Jika ada layanan atau izin baru, halaman ini dan tanggal berlakunya akan diperbarui.</body>
+        <body>Jika ada fitur baru yang mengubah data yang keluar dari HP, halaman ini diperbarui sebelum fitur itu dirilis, dan tanggal di atas ikut berubah.</body>
       </section>
       <section>
         <heading>Kontak</heading>
-        <body>Kontak pengembang akan dicantumkan di sini sebelum rilis publik.</body>
+        <body>Pertanyaan soal privasi: gunakan halaman Kontak di axtramp.app/contact. Setiap pesan mendapat nomor tiket.</body>
       </section>
     </sections>
   </privacy>
+
+  <terms>
+    <title>Persyaratan layanan</title>
+    <updated>Berlaku sejak 3 Desember 2026 · Pengembang: fahrezone</updated>
+    <intro>Dengan memasang atau memakai Axtra MP, kamu menyetujui persyaratan ini. Bahasanya sengaja dibuat sederhana; bila ada yang kurang jelas, tanyakan lewat halaman Kontak.</intro>
+    <sections>
+      <section>
+        <heading>Lisensi pemakaian</heading>
+        <body>Kamu boleh memakai Axtra untuk keperluan pribadi di perangkatmu sendiri. Kamu tidak boleh menjual, mendistribusikan ulang, atau mengaku sebagai pembuat aplikasi ini, termasuk versi yang dimodifikasi dengan nama Axtra. Unduh Axtra hanya dari sumber resmi: Google Play, axtramp.app, atau halaman rilis GitHub resmi.</body>
+      </section>
+      <section>
+        <heading>Edisi gratis dan edisi Google Play</heading>
+        <body>Edisi dari situs ini gratis dan utuh. Edisi Google Play berbayar sebagai cara mendukung pengembangan, dengan fitur yang sama. Edisi gratis sesekali menampilkan ajakan untuk mendukung, yang boleh kamu abaikan.</body>
+      </section>
+      <section>
+        <heading>Pembelian dan refund</heading>
+        <body>Pembelian edisi Google Play diproses Google dan tunduk pada ketentuan serta kebijakan refund Google Play. Permintaan refund diajukan lewat Google Play.</body>
+      </section>
+      <section>
+        <heading>Musik dan konten milikmu</heading>
+        <body>Axtra tidak menyediakan musik. Kamu bertanggung jawab atas file yang kamu putar dan bagikan, termasuk hak cipta lagu, lirik, dan cover. Lirik dari LRCLIB adalah kiriman komunitas dan bisa keliru; terjemahan dibuat mesin oleh penyedia pihak ketiga dan bisa tidak akurat.</body>
+      </section>
+      <section>
+        <heading>Layanan pihak ketiga</heading>
+        <body>Beberapa fitur memakai layanan pihak ketiga (LRCLIB, penyedia terjemahan, Google Cast, Maven Central) yang punya ketentuannya sendiri. Untuk penyedia terjemahan yang memakai key, akun, kuota, dan biayanya adalah tanggunganmu. Google (web) bukan API resmi dan bisa berhenti kapan saja. Kami tidak menjamin ketersediaan layanan-layanan ini.</body>
+      </section>
+      <section>
+        <heading>Fitur Lab dan keamanan pendengaran</heading>
+        <body>Fitur Lab (antara lain jalur Direct, output USB DAC langsung, EQ, dan tes jeda suara) bersifat eksperimental dan bisa berubah. Mulailah dari volume rendah setiap kali memakai DAC, IEM, atau setelan baru, dan jangan mendengarkan dengan volume tinggi dalam waktu lama.</body>
+      </section>
+      <section>
+        <heading>Tanpa jaminan</heading>
+        <body>Axtra disediakan "apa adanya". Sejauh diizinkan hukum, kami tidak menjamin aplikasi bebas dari kesalahan, selalu tersedia, atau cocok untuk keperluan tertentu.</body>
+      </section>
+      <section>
+        <heading>Batas tanggung jawab</heading>
+        <body>Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian tidak langsung, kehilangan data, atau kerusakan perangkat yang timbul dari pemakaian Axtra. Tanggung jawab kami secara keseluruhan tidak melebihi jumlah yang kamu bayarkan untuk aplikasi ini.</body>
+      </section>
+      <section>
+        <heading>Pembaruan dan penghentian</heading>
+        <body>Fitur bisa ditambah, diubah, atau dihapus lewat pembaruan. Kami dapat menghentikan edisi atau layanan tertentu, dan akan mengumumkannya di situs ini bila memungkinkan.</body>
+      </section>
+      <section>
+        <heading>Perubahan</heading>
+        <body>Persyaratan ini bisa diperbarui. Versi terbaru selalu ada di halaman ini beserta tanggal berlakunya; memakai Axtra setelah perubahan berarti menyetujui versi baru.</body>
+      </section>
+      <section>
+        <heading>Kontak</heading>
+        <body>Gunakan halaman Kontak di axtramp.app/contact. Setiap pesan mendapat nomor tiket.</body>
+      </section>
+    </sections>
+  </terms>
+
+  <contact>
+    <title>Kontak</title>
+    <intro>Pertanyaan, laporan bug, urusan pembelian, atau soal privasi: tulis di sini. Setiap pesan mendapat nomor tiket.</intro>
+    <topicLabel>Topik</topicLabel>
+    <topics>
+      <item key="bug">Laporan bug</item>
+      <item key="privacy">Privasi dan data</item>
+      <item key="purchase">Pembelian</item>
+      <item key="other">Lainnya</item>
+    </topics>
+    <emailLabel>Email untuk balasan</emailLabel>
+    <emailHint>Hanya dipakai untuk membalas tiket ini.</emailHint>
+    <messageLabel>Pesan</messageLabel>
+    <messageHint>Untuk bug: model HP, versi Android, versi Axtra, dan langkah yang membuatnya terjadi.</messageHint>
+    <send>Kirim</send>
+    <sending>Mengirim…</sending>
+    <sent>Terkirim. Nomor tiketmu:</sent>
+    <failed>Gagal mengirim. Coba lagi sebentar lagi.</failed>
+    <invalid>Periksa lagi email dan pesanmu (minimal 10 karakter).</invalid>
+  </contact>
 </locale>

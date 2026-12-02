@@ -15,11 +15,12 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 interface Props {
   bundle: LocaleBundle;
   initialLang?: Lang;
-  isPrivacy?: boolean;
+  /** Which page sets the document title; the legal pages and Contact have their own. */
+  page?: 'home' | 'privacy' | 'terms' | 'contact';
   children: React.ReactNode;
 }
 
-export function LanguageProvider({ bundle, initialLang = 'id', isPrivacy = false, children }: Props) {
+export function LanguageProvider({ bundle, initialLang = 'id', page = 'home', children }: Props) {
   const [lang, setLangState] = useState<Lang>(initialLang);
   const [isSwitching, setIsSwitching] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -62,8 +63,14 @@ export function LanguageProvider({ bundle, initialLang = 'id', isPrivacy = false
   useEffect(() => {
     const data = bundle[lang];
     document.documentElement.lang = lang;
-    document.title = isPrivacy ? data.meta.privacyTitle : data.meta.title;
-  }, [bundle, isPrivacy, lang]);
+    const titles = {
+      home: data.meta.title,
+      privacy: data.meta.privacyTitle,
+      terms: data.meta.termsTitle,
+      contact: data.meta.contactTitle,
+    };
+    document.title = titles[page];
+  }, [bundle, page, lang]);
 
   useEffect(() => {
     return () => {

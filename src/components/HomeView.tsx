@@ -7,6 +7,7 @@ import { ChapterNav } from './ChapterNav';
 import { Icon } from './Icon';
 import { useLanguage } from './LanguageProvider';
 import { LangToggle } from './LangToggle';
+import { LegalLinks } from './DocShell';
 import { PhoneMockup } from './PhoneMockup';
 import { HeroReleaseBar, ReleaseSection } from './ReleaseSection';
 import { Rising } from './Rising';
@@ -198,10 +199,7 @@ export function HomeView({ release }: HomeViewProps) {
               ShirokamiRyzen
             </a>
           </span>
-          <span>
-            <Link href={`/${lang}/privacy`}>{t.common.privacy}</Link> · {t.common.font} (
-            <a href="/licenses/Inter-OFL.txt">SIL OFL</a>)
-          </span>
+          <LegalLinks />
         </div>
       </footer>
     </>

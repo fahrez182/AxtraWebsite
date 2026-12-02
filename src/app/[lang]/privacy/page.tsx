@@ -36,7 +36,7 @@ export default async function LangPrivacyPage({
 
   const bundle = getLocaleBundle();
   return (
-    <LanguageProvider bundle={bundle} initialLang={lang as Lang} isPrivacy>
+    <LanguageProvider bundle={bundle} initialLang={lang as Lang} page="privacy">
       <PrivacyView />
     </LanguageProvider>
   );

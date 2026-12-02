@@ -6,6 +6,10 @@
     <og>Offline music player for Android, no ads or accounts.</og>
     <privacyTitle>Privacy policy — Axtra MP</privacyTitle>
     <privacyDesc>What Axtra MP stores on your phone and what it sends out.</privacyDesc>
+    <termsTitle>Terms of service — Axtra MP</termsTitle>
+    <termsDesc>The terms for using Axtra MP, free and Google Play editions.</termsDesc>
+    <contactTitle>Contact — Axtra MP</contactTitle>
+    <contactDesc>Send a question or bug report and get a ticket number.</contactDesc>
   </meta>
 
   <common>
@@ -31,6 +35,8 @@
       <item id="lab">Lab</item>
     </nav>
     <privacy>Privacy policy</privacy>
+    <terms>Terms of service</terms>
+    <contact>Contact</contact>
     <backHome>Back to home</backHome>
     <font>Inter typeface</font>
     <webBy>Web by</webBy>
@@ -335,17 +341,17 @@
 
   <privacy>
     <title>Privacy policy</title>
-    <updated>Effective 1 December 2026</updated>
-    <intro>Axtra MP is a local music player. Your music, library, and track analysis stay on your phone. No accounts, no ads, no analytics, and no data selling.</intro>
+    <updated>Effective 3 December 2026 · Developer: fahrezone</updated>
+    <intro>Axtra MP is a music player for the audio files on your phone. It has no accounts, ads, analytics, trackers or crash reporters, and sends nothing about you or your music to us. This page explains the few things that leave your phone, when they do, and how to turn them off.</intro>
 
     <onDevice>
-      <heading>Stored on your phone</heading>
-      <p1>Songs from your chosen folders, playlists, favorites, play counts, per-song and per-device audio settings, cached lyrics, and track analysis (mood, vocal detection, lossless check). All data stays in app storage and is deleted when you uninstall the app or clear its data.</p1>
-      <p2>Mood analysis, auto-mix, vocal detection, Korean/Japanese romanization, lossless verification, and waveforms all run locally on your device without external servers.</p2>
+      <heading>What stays on your phone</heading>
+      <p1>Your song list from the folders you pick, playlists, favorites, the queue, play counts, per-song and per-device sound settings, the lyrics and translation cache, and song analysis results (mood, vocal detection, the lossless check). All of it lives in the app's storage and is deleted when you uninstall the app or clear its data.</p1>
+      <p2>Mood analysis, auto mix, vocal detection, lyric romanization, the lossless check and waveforms are computed on the phone, with no outside server.</p2>
     </onDevice>
 
     <sentOut>
-      <heading>Sent over the network</heading>
+      <heading>What leaves your phone</heading>
       <colService>Service</colService>
       <colData>What is sent</colData>
       <colWhen>When</colWhen>
@@ -353,78 +359,181 @@
         <row>
           <service>LRCLIB</service>
           <serviceNote> (lrclib.net)</serviceNote>
-          <data>Track title, artist, and app name/version.</data>
-          <when>When a track has no local lyrics and "Online lyrics" is enabled. Can be turned off in the lyrics menu.</when>
+          <data>The song's title, artist and duration, plus the app's name and version.</data>
+          <when>When a song without lyrics plays. On by default; turn it off with "Online lyrics" in the lyrics menu.</when>
         </row>
         <row>
-          <service>Google Translate</service>
-          <serviceNote></serviceNote>
-          <data>The track's lyrics and target language.</data>
-          <when>Only when you turn on Translation (off by default).</when>
+          <service>Lyrics translation</service>
+          <serviceNote> (the service you pick: DeepL, Google Cloud Translation, Microsoft Translator, LibreTranslate or Google (web))</serviceNote>
+          <data>The playing song's lyrics and the target language, with your own key when the service needs one. Google Cloud also receives the app's package name and certificate fingerprint; Google (web) receives the phone's browser identity (WebView user agent: Android version, phone model, browser version). Titles, artists, song files and your library are not sent.</data>
+          <when>Only if you pick a service and turn on Translation (off by default).</when>
+        </row>
+        <row>
+          <service>Version check</service>
+          <serviceNote> (axtramp.app)</serviceNote>
+          <data>A request for the latest version numbers, with the app's name and version. Nothing about you or your music.</data>
+          <when>Only in the edition downloaded from this site, at most once a day. The Google Play edition never makes it.</when>
         </row>
         <row>
           <service>Maven Central</service>
-          <serviceNote></serviceNote>
-          <data>A standard dictionary file download request. No personal or library data.</data>
-          <when>Only when you tap to download the kanji dictionary.</when>
+          <serviceNote> (repo1.maven.org)</serviceNote>
+          <data>A plain file download request for the dictionary, with no personal or music data.</data>
+          <when>Only when you download the kanji dictionary.</when>
         </row>
         <row>
           <service>Google Cast</service>
           <serviceNote> (Google Play services)</serviceNote>
-          <data>To a TV or speaker on your local network: audio file (via a random local URL), title, artist, album, and cover art.</data>
-          <when>Only when you cast to a TV.</when>
+          <data>To a TV or speaker on your local network: the song file (through a random local address), title, artist, album and cover. Song files are not sent over the internet.</data>
+          <when>Only while you play to a TV or Cast speaker.</when>
         </row>
       </rows>
-      <googleNoteBefore>Results from LRCLIB and Google Translate are cached locally so each track is only fetched once. Data handled by Google Translate, Google Cast, and Google Play services is covered by </googleNoteBefore>
-      <googleLinkText>Google's privacy policy</googleLinkText>
+      <googleNoteBefore>Every connection also shows your IP address to the service it reaches. Lyrics and translations are kept on the phone so they are not requested again. Translation services handle the text under their own terms and privacy policies, under the account you created there; Google Cast and Google Play services follow the </googleNoteBefore>
+      <googleLinkText>Google Privacy Policy</googleLinkText>
       <googleNoteAfter>.</googleNoteAfter>
     </sentOut>
 
     <permissions>
-      <heading>Permissions</heading>
+      <heading>App permissions</heading>
       <colPermission>Permission</colPermission>
-      <colPurpose>Purpose</colPurpose>
+      <colPurpose>Why</colPurpose>
       <rows>
         <row>
           <name>Music and audio</name>
-          <purpose>Read audio files from your chosen folders.</purpose>
+          <purpose>To read the song files on your phone for the library.</purpose>
         </row>
         <row>
           <name>Microphone</name>
-          <purpose>Used for Hear-through in Lab (audio passes straight to your IEMs and is never recorded) and required by Android to remember USB DAC permissions when a DAC has a mic.</purpose>
+          <purpose>Only for the audio delay test: the app plays a click through your earbuds or speaker and the phone's microphone listens for it to measure the delay. Sound is processed in memory and discarded; it is never recorded to a file, stored or sent. The microphone is on only during a test you start.</purpose>
         </row>
         <row>
           <name>Notifications</name>
-          <purpose>Playback controls in the notification shade and lock screen.</purpose>
+          <purpose>Playback controls in the notification and on the lock screen.</purpose>
         </row>
         <row>
           <name>Internet and network state</name>
-          <purpose>Used for the services listed above and discovering Cast devices on your local network.</purpose>
+          <purpose>For the services in the table above and to find Cast devices on your local network.</purpose>
         </row>
         <row>
-          <name>USB devices</name>
-          <purpose>Direct playback to a plugged-in USB DAC after you grant permission.</purpose>
+          <name>Foreground service</name>
+          <purpose>To keep music playing with the screen off or the app closed.</purpose>
+        </row>
+        <row>
+          <name>USB device</name>
+          <purpose>To send audio straight to a USB DAC you plug in, after you allow it.</purpose>
         </row>
       </rows>
     </permissions>
 
     <sections>
       <section>
+        <heading>Translation keys</heading>
+        <body>Keys you enter are stored encrypted on the phone (Android Keystore), left out of backups, and sent only to the service you picked. We never receive them.</body>
+      </section>
+      <section>
+        <heading>Purchases</heading>
+        <body>The Google Play edition is bought through Google Play, and payment is processed entirely by Google: we never see your card or payment method. As the seller, we receive order reports from Google (such as the order ID, country and buyer name) and use them only for orders, refunds and taxes. Which edition you have is read on the phone from the store that installed it, and is not sent anywhere.</body>
+      </section>
+      <section>
+        <heading>Backup</heading>
+        <body>Android may back up the app's data (library, playlists, settings, lyrics cache; never your translation keys) to your Google Drive through the system backup, and restore it when you move to a new phone. This backup lives in your own Google account, not on our servers, and can be turned off in Android's backup settings.</body>
+      </section>
+      <section>
         <heading>Sharing</heading>
-        <body>Lyric cards and clips are generated on your phone and only shared through Android's share sheet to the app you choose.</body>
+        <body>Lyric cards and clips are made on the phone and shared only through Android's share menu to the app you choose. From there, that app's policy applies.</body>
+      </section>
+      <section>
+        <heading>Contact form</heading>
+        <body>If you reach us through the form on this site, we receive the topic, your message and the email address you give for the reply. It is used only to handle your ticket, never sold, and never linked to how you use the app.</body>
       </section>
       <section>
         <heading>Children</heading>
-        <body>Axtra is not directed at children and does not collect personal data from anyone.</body>
+        <body>Axtra is not directed at children and does not knowingly collect personal data from anyone, including children.</body>
+      </section>
+      <section>
+        <heading>Your rights</heading>
+        <body>All app data is on your phone and can be removed at any time in Settings → Apps → Axtra MP → Clear data, or by uninstalling the app. For Google Play order data or messages you sent through the form, reach us on the Contact page.</body>
       </section>
       <section>
         <heading>Changes</heading>
-        <body>If a new service or permission is added, this page and its effective date will be updated.</body>
+        <body>If a new feature changes what leaves your phone, this page is updated before that feature ships, and the date above changes.</body>
       </section>
       <section>
         <heading>Contact</heading>
-        <body>Developer contact details will be added here before public release.</body>
+        <body>Privacy questions: use the Contact page at axtramp.app/contact. Every message gets a ticket number.</body>
       </section>
     </sections>
   </privacy>
+
+  <terms>
+    <title>Terms of service</title>
+    <updated>Effective 3 December 2026 · Developer: fahrezone</updated>
+    <intro>By installing or using Axtra MP you agree to these terms. They are kept plain on purpose; if anything is unclear, ask on the Contact page.</intro>
+    <sections>
+      <section>
+        <heading>License to use</heading>
+        <body>You may use Axtra for personal use on your own devices. You may not sell, redistribute or claim authorship of the app, including modified builds under the Axtra name. Get Axtra only from official sources: Google Play, axtramp.app, or the official GitHub releases page.</body>
+      </section>
+      <section>
+        <heading>Free and Google Play editions</heading>
+        <body>The edition from this site is free and complete. The Google Play edition is paid as a way to support development, with the same features. The free edition now and then shows an invitation to support it, which you may ignore.</body>
+      </section>
+      <section>
+        <heading>Purchases and refunds</heading>
+        <body>Purchases of the Google Play edition are processed by Google and governed by Google Play's terms and refund policies. Refund requests go through Google Play.</body>
+      </section>
+      <section>
+        <heading>Your music and content</heading>
+        <body>Axtra does not provide music. You are responsible for the files you play and share, including the rights to songs, lyrics and covers. Lyrics from LRCLIB are community submissions and may be wrong; translations are machine-made by third-party services and may be inaccurate.</body>
+      </section>
+      <section>
+        <heading>Third-party services</heading>
+        <body>Some features use third-party services (LRCLIB, translation services, Google Cast, Maven Central) with their own terms. For translation services that use a key, the account, quota and costs are yours. Google (web) is not an official API and may stop at any time. We do not guarantee the availability of these services.</body>
+      </section>
+      <section>
+        <heading>Lab features and hearing safety</heading>
+        <body>Lab features (including the Direct path, direct USB DAC output, EQ and the audio delay test) are experimental and may change. Start at a low volume whenever you use a new DAC, IEM or setting, and avoid listening at high volume for long periods.</body>
+      </section>
+      <section>
+        <heading>No warranty</heading>
+        <body>Axtra is provided "as is". To the extent the law allows, we do not guarantee that it is free of errors, always available, or fit for a particular purpose.</body>
+      </section>
+      <section>
+        <heading>Limitation of liability</heading>
+        <body>To the extent the law allows, we are not liable for indirect losses, data loss, or device damage arising from the use of Axtra. Our total liability does not exceed the amount you paid for the app.</body>
+      </section>
+      <section>
+        <heading>Updates and discontinuation</heading>
+        <body>Features may be added, changed or removed through updates. We may discontinue an edition or a service, and will announce it on this site where possible.</body>
+      </section>
+      <section>
+        <heading>Changes</heading>
+        <body>These terms may be updated. The latest version is always on this page with its effective date; using Axtra after a change means you accept the new version.</body>
+      </section>
+      <section>
+        <heading>Contact</heading>
+        <body>Use the Contact page at axtramp.app/contact. Every message gets a ticket number.</body>
+      </section>
+    </sections>
+  </terms>
+
+  <contact>
+    <title>Contact</title>
+    <intro>Questions, bug reports, purchases or privacy: write here. Every message gets a ticket number.</intro>
+    <topicLabel>Topic</topicLabel>
+    <topics>
+      <item key="bug">Bug report</item>
+      <item key="privacy">Privacy and data</item>
+      <item key="purchase">Purchase</item>
+      <item key="other">Other</item>
+    </topics>
+    <emailLabel>Email for the reply</emailLabel>
+    <emailHint>Used only to answer this ticket.</emailHint>
+    <messageLabel>Message</messageLabel>
+    <messageHint>For bugs: phone model, Android version, Axtra version, and the steps that cause it.</messageHint>
+    <send>Send</send>
+    <sending>Sending…</sending>
+    <sent>Sent. Your ticket number:</sent>
+    <failed>Could not send. Please try again in a moment.</failed>
+    <invalid>Check your email and message (at least 10 characters).</invalid>
+  </contact>
 </locale>

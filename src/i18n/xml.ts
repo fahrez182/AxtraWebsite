@@ -134,6 +134,10 @@ function parseLocaleFile(lang: Lang): LocaleData {
       og: str(root.meta.og),
       privacyTitle: str(root.meta.privacyTitle),
       privacyDesc: str(root.meta.privacyDesc),
+      termsTitle: str(root.meta.termsTitle),
+      termsDesc: str(root.meta.termsDesc),
+      contactTitle: str(root.meta.contactTitle),
+      contactDesc: str(root.meta.contactDesc),
     },
     common: {
       soon: str(root.common.soon),
@@ -147,6 +151,8 @@ function parseLocaleFile(lang: Lang): LocaleData {
       chapNav: str(root.common.chapNav),
       nav,
       privacy: str(root.common.privacy),
+      terms: str(root.common.terms),
+      contact: str(root.common.contact),
       backHome: str(root.common.backHome),
       font: str(root.common.font),
       webBy: str(root.common.webBy),
@@ -277,6 +283,33 @@ function parseLocaleFile(lang: Lang): LocaleData {
         rows: permissionRows,
       },
       sections: privacySections,
+    },
+    terms: {
+      title: str(root.terms.title),
+      updated: str(root.terms.updated),
+      intro: str(root.terms.intro),
+      sections: asArray<Record<string, unknown>>(root.terms.sections.section).map((s) => ({
+        heading: str(s.heading),
+        body: str(s.body),
+      })),
+    },
+    contact: {
+      title: str(root.contact.title),
+      intro: str(root.contact.intro),
+      topicLabel: str(root.contact.topicLabel),
+      topics: asArray<Record<string, unknown>>(root.contact.topics.item).map((i) => ({
+        key: str(i['@_key']),
+        label: str(i),
+      })),
+      emailLabel: str(root.contact.emailLabel),
+      emailHint: str(root.contact.emailHint),
+      messageLabel: str(root.contact.messageLabel),
+      messageHint: str(root.contact.messageHint),
+      send: str(root.contact.send),
+      sending: str(root.contact.sending),
+      sent: str(root.contact.sent),
+      failed: str(root.contact.failed),
+      invalid: str(root.contact.invalid),
     },
   };
 }
