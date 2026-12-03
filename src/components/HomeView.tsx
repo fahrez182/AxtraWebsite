@@ -11,6 +11,7 @@ import { LegalLinks } from './DocShell';
 import { PhoneMockup } from './PhoneMockup';
 import { HeroReleaseBar, ReleaseSection } from './ReleaseSection';
 import { Rising } from './Rising';
+import { ScrollReveal } from './ScrollReveal';
 import { SkyCanvas } from './SkyCanvas';
 import { TimePicker } from './TimePicker';
 import { MoreDemos } from './demos/MoreDemos';
@@ -64,7 +65,8 @@ export function HomeView({ release }: HomeViewProps) {
       </header>
 
       <main className="w">
-        <section className="pillars" aria-label={t.common.gist}>
+        <ScrollReveal />
+        <section className="pillars" aria-label={t.common.gist} data-reveal="">
           {t.pillars.map((p) => (
             <a className="pillar" key={p.id} href={`#${p.id}`}>
               <span className="k">{p.k}</span>
@@ -78,7 +80,7 @@ export function HomeView({ release }: HomeViewProps) {
 
         <ChapterNav />
 
-        <section className="chap primary" id="path">
+        <section className="chap primary" id="path" data-reveal="">
           <header className="chap-head">
             <div>
               <div className="k">{P.k}</div>
@@ -103,7 +105,7 @@ export function HomeView({ release }: HomeViewProps) {
           </div>
         </section>
 
-        <section className="chap primary" id="proof">
+        <section className="chap primary" id="proof" data-reveal="">
           <header className="chap-head">
             <div>
               <div className="k">{Q.k}</div>
@@ -128,7 +130,7 @@ export function HomeView({ release }: HomeViewProps) {
           </div>
         </section>
 
-        <section className="chap primary" id="dsp">
+        <section className="chap primary" id="dsp" data-reveal="">
           <header className="chap-head">
             <div>
               <div className="k">{D.k}</div>
@@ -153,7 +155,7 @@ export function HomeView({ release }: HomeViewProps) {
           </div>
         </section>
 
-        <section className="chap more" id="more">
+        <section className="chap more" id="more" data-reveal="">
           <header className="chap-head">
             <div>
               <div className="k">{M.k}</div>
@@ -164,7 +166,7 @@ export function HomeView({ release }: HomeViewProps) {
           <MoreDemos />
         </section>
 
-        <section className="chap lab" id="lab">
+        <section className="chap lab" id="lab" data-reveal="">
           <header className="chap-head">
             <div>
               <div className="k">{lab.k}</div>

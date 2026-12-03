@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { DocShell } from './DocShell';
+import { Icon } from './Icon';
 import { useLanguage } from './LanguageProvider';
 
 type Status =
@@ -21,6 +22,28 @@ export function ContactView() {
   // Left empty by people; bots that fill every field give themselves away.
   const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const [topicOpen, setTopicOpen] = useState(false);
+  const selectWrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!topicOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (selectWrapRef.current && !selectWrapRef.current.contains(e.target as Node)) {
+        setTopicOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setTopicOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [topicOpen]);
+
+  const activeTopic = C.topics.find((tp) => tp.key === topic) ?? C.topics[0];
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -58,16 +81,47 @@ export function ContactView() {
           </p>
         ) : (
           <form className="contact-form" onSubmit={submit} noValidate>
-            <label>
-              <span>{C.topicLabel}</span>
-              <select value={topic} onChange={(e) => setTopic(e.target.value)}>
-                {C.topics.map((tp) => (
-                  <option key={tp.key} value={tp.key}>
-                    {tp.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <div className="contact-field">
+              <span className="contact-label">{C.topicLabel}</span>
+              <div className="select-wrap" ref={selectWrapRef}>
+                <button
+                  type="button"
+                  className={topicOpen ? 'select-trigger open' : 'select-trigger'}
+                  aria-haspopup="listbox"
+                  aria-expanded={topicOpen}
+                  onClick={() => setTopicOpen((v) => !v)}
+                >
+                  <span>{activeTopic?.label}</span>
+                  <Icon name="chevronDown" size={16} className={topicOpen ? 'chev rot' : 'chev'} />
+                </button>
+                <div
+                  className={topicOpen ? 'select-menu open' : 'select-menu'}
+                  role="listbox"
+                  aria-label={C.topicLabel}
+                >
+                  {C.topics.map((tp, idx) => {
+                    const selected = tp.key === topic;
+                    return (
+                      <button
+                        key={tp.key}
+                        type="button"
+                        role="option"
+                        aria-selected={selected}
+                        className={selected ? 'select-option on' : 'select-option'}
+                        style={{ '--stagger': idx } as React.CSSProperties}
+                        onClick={() => {
+                          setTopic(tp.key);
+                          setTopicOpen(false);
+                        }}
+                      >
+                        <span>{tp.label}</span>
+                        {selected && <Icon name="check" size={15} />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
             <label>
               <span>{C.emailLabel}</span>
               <input

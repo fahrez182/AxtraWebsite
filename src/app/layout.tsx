@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import React from 'react';
+import { SeasonalEffect } from '@/components/SeasonalEffect';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { getLocale } from '@/i18n/xml';
 import { PALETTE } from '@/lib/palette';
@@ -87,7 +88,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: prePaintScript }} />
       </head>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SeasonalEffect />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

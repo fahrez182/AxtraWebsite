@@ -188,11 +188,11 @@ export function HeroReleaseBar({ release }: { release: GitHubReleaseInfo }) {
         <div className={open ? 'ver-popover open' : 'ver-popover'} role="menu">
           {release.olderReleases.length > 0 ? (
             <ul className="ver-popover-list">
-              {release.olderReleases.map((entry) => {
+              {release.olderReleases.map((entry, idx) => {
                 const href = entry.primaryApk?.downloadUrl ?? entry.htmlUrl;
                 const dt = formatDate(entry.publishedAt, lang);
                 return (
-                  <li key={entry.id}>
+                  <li key={entry.id} style={{ '--stagger': idx } as React.CSSProperties}>
                     <a
                       href={href}
                       role="menuitem"
@@ -241,7 +241,7 @@ export function ReleaseSection({ release }: { release: GitHubReleaseInfo }) {
   const latestHref = release.primaryApk?.downloadUrl ?? release.htmlUrl ?? release.releasesPageUrl;
 
   return (
-    <section className="release-strip" aria-label={R.kicker}>
+    <section className="release-strip" aria-label={R.kicker} data-reveal="">
       <div className="release-head">
         <div>
           <div className="k">{R.kicker}</div>
