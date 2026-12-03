@@ -10,13 +10,15 @@
     <termsDesc>The terms for using Axtra MP, free and Google Play editions.</termsDesc>
     <contactTitle>Contact — Axtra MP</contactTitle>
     <contactDesc>Send a question or bug report and get a ticket number.</contactDesc>
+    <licensesTitle>Licenses — Axtra MP</licensesTitle>
+    <licensesDesc>Open-source libraries, fonts, and components used by the Axtra MP website.</licensesDesc>
   </meta>
 
   <common>
     <soon>Coming soon · Android 9+</soon>
     <heroLine1>Play your local music</heroLine1>
     <heroLine2>as it is.</heroLine2>
-    <body>An offline music player for Android. Plays straight from your folders to your headphones or DAC, with no ads or accounts.</body>
+    <body>Offline music player for Android. Straight to your headphones or DAC — no ads, no accounts.</body>
     <timesLabel>Sky</timesLabel>
     <times>
       <item key="pagi">Morning</item>
@@ -37,8 +39,8 @@
     <privacy>Privacy policy</privacy>
     <terms>Terms of service</terms>
     <contact>Contact</contact>
+    <licenses>Licenses</licenses>
     <backHome>Back to home</backHome>
-    <font>Inter typeface</font>
     <webBy>Web by</webBy>
     <langLabel>Language</langLabel>
     <lyricsCreditName>윤동주</lyricsCreditName>
@@ -72,21 +74,21 @@
       <k>Path</k>
       <h>Direct · Bit-perfect</h>
       <fig>24-bit · native rate</fig>
-      <p>Skip Android's mixer with DIRECT output, or go straight to a USB DAC.</p>
+      <p>Skip Android's mixer via DIRECT or straight to a USB DAC.</p>
       <proof>checked from live output</proof>
     </pillar>
     <pillar id="proof">
       <k>Check</k>
       <h>Lossless check</h>
       <fig>48 slices · ~1 s</fig>
-      <p>Checks real spectrum and bit depth instead of trusting file tags.</p>
+      <p>Checks real spectrum and bit depth, not file tags.</p>
       <proof>not from metadata</proof>
     </pillar>
     <pillar id="dsp">
       <k>DSP</k>
       <h>EQ &amp; Crossfeed</h>
       <fig>song › device › global</fig>
-      <p>Layered EQ, bs2b Crossfeed, and loudness when you want them.</p>
+      <p>Layered EQ, bs2b crossfeed, and optional loudness.</p>
       <proof>turn any of them off</proof>
     </pillar>
   </pillars>
@@ -94,10 +96,10 @@
   <path>
     <k>01 · Audio path</k>
     <h>See where your audio goes.</h>
-    <p>Right under the seek bar, you can see the active output path straight from Android or your DAC.</p>
+    <p>Active output path shown right under the seek bar.</p>
     <lead>
       <h>On the phone</h>
-      <p>Audio chip info comes from kernel drivers, no root needed.</p>
+      <p>Audio chip read from kernel drivers, no root.</p>
       <measured>measured</measured>
       <read>read</read>
       <now>Active</now>
@@ -117,27 +119,27 @@
     <specs>
       <spec icon="usb" tag="Bit-perfect" kind="acc">
         <name>USB DAC</name>
-        <body>Talks to your DAC via usbfs, skipping Android's mixer. Matches the file's sample rate when plugged in.</body>
+        <body>Direct via usbfs, skipping Android's mixer at native sample rate.</body>
       </spec>
       <spec icon="phone" tag="DIRECT" kind="">
         <name>Direct</name>
-        <body>Uses a private DIRECT AudioTrack (24-bit packed), checked on start and every 5 s.</body>
+        <body>24-bit DIRECT AudioTrack, verified continuously.</body>
       </spec>
       <spec icon="speaker" tag="≥110 dB" kind="">
         <name>Direct by Axtra</name>
-        <body>On phones without DIRECT, Axtra resamples it itself (Kaiser sinc, flat to 20 kHz, ≥110 dB stopband).</body>
+        <body>Built-in Kaiser sinc resampler for phones without DIRECT.</body>
       </spec>
       <spec icon="tv" tag="Cast" kind="">
         <name>Cast to TV</name>
-        <body>Over Chromecast. The TV handles decoding, so DSP turns off automatically.</body>
+        <body>Over Chromecast with DSP bypassed automatically.</body>
       </spec>
     </specs>
   </path>
 
   <proof>
     <k>02 · File check</k>
-    <h>Know if your files are actually lossless.</h>
-    <p>Axtra checks 48 short slices across a track to see its real spectrum and bit depth.</p>
+    <h>Verify real lossless files.</h>
+    <p>Scans 48 slices per track for real spectrum and bit depth.</p>
     <steps>
       <item>Slices</item>
       <item>Spectrum</item>
@@ -148,19 +150,19 @@
     <specs>
       <spec icon="check" tag="Hi-Res" kind="plate">
         <name>Real lossless</name>
-        <body>High frequencies roll off naturally to Nyquist.</body>
+        <body>Full spectrum up to Nyquist with no cut-off.</body>
       </spec>
       <spec icon="info" tag="~320 kbps" kind="">
         <name>From lossy</name>
-        <body>Cut flat around 16–20 kHz. Shows the estimated source bitrate.</body>
+        <body>Flat cut-off at 16–20 kHz with estimated bitrate.</body>
       </spec>
       <spec icon="info" tag="44.1k" kind="">
         <name>Upsampled</name>
-        <body>Sharp drop at the original rate's Nyquist limit, so it's counted at that rate.</body>
+        <body>Drops at the source Nyquist limit and labeled accordingly.</body>
       </spec>
       <spec icon="clock" tag="16 ≠ 24" kind="">
         <name>Runs in background</name>
-        <body>Hi-Res files get checked automatically (~1 s each). Padded 24-bit files still show as 16-bit.</body>
+        <body>Automatic (~1 s/track). Padded 24-bit shows as 16-bit.</body>
       </spec>
     </specs>
   </proof>
@@ -168,10 +170,10 @@
   <dsp>
     <k>03 · DSP</k>
     <h>Tweak the sound if you want.</h>
-    <p>Turn any effect on or off. Leave everything off on a USB DAC to stay bit-perfect.</p>
+    <p>Toggle any effect freely. Turn all off for bit-perfect USB DAC output.</p>
     <lead>
       <h>Soundstage</h>
-      <p>Live stereo position for each frequency band with a 3 s trail.</p>
+      <p>Live stereo position per frequency band.</p>
       <center>Center</center>
       <crossfeed>Crossfeed</crossfeed>
       <levels>
@@ -185,19 +187,19 @@
     <specs>
       <spec icon="tune" tag="3 layers" kind="">
         <name>Layered EQ</name>
-        <body>Order: song › device › global. Turn one off and it falls back to the next. Flat curves are skipped.</body>
+        <body>Priority: song › device › global. Flat curves are bypassed.</body>
       </spec>
       <spec icon="headset" tag="Bauer" kind="">
         <name>Crossfeed (bs2b)</name>
-        <body>Light −9.5 dB (&lt;650 Hz), Medium −6 dB and Strong −4.5 dB (&lt;700 Hz).</body>
+        <body>Light −9.5 dB, Medium −6 dB, Strong −4.5 dB.</body>
       </spec>
       <spec icon="speaker" tag="ISO 226" kind="">
         <name>Loudness</name>
-        <body>Uses ISO 226:2003 contours so bass and treble still hold up at low volume.</body>
+        <body>ISO 226:2003 contour to keep balance at low volume.</body>
       </spec>
       <spec icon="usbPlug" tag="automatic" kind="">
         <name>Per-device</name>
-        <body>Each DAC, jack, or speaker keeps its own settings and switches when connected.</body>
+        <body>Saved per DAC, jack, or speaker — switches automatically.</body>
       </spec>
     </specs>
   </dsp>
@@ -209,25 +211,25 @@
     <lyrics>
       <h>Synced lyrics</h>
       <items>
-        <item>Romanization for Korean &amp; Japanese</item>
-        <item>Nudge sync in 0.1 s steps</item>
-        <item>Share as an image or HD clip</item>
+        <item>Korean &amp; Japanese romanization</item>
+        <item>0.1 s sync offset nudge</item>
+        <item>Share as image or HD clip</item>
       </items>
     </lyrics>
     <library>
       <h>Queue &amp; folders</h>
       <items>
-        <item>Mood detection runs on your phone</item>
-        <item>Only scans folders you pick</item>
-        <item>Quick filters for Hi-Res &amp; Lossless</item>
+        <item>On-device mood detection</item>
+        <item>Scans chosen folders only</item>
+        <item>Quick Hi-Res &amp; Lossless filters</item>
       </items>
     </library>
     <sky>
       <h>Sky themes</h>
       <items>
-        <item>Sky follows the clock, weather follows the mood</item>
+        <item>Clock-driven sky &amp; mood weather</item>
         <item>Horizon moves with the track</item>
-        <item>6 themes, 2 without the sky</item>
+        <item>6 themes, including 2 minimal</item>
       </items>
     </sky>
   </more>
@@ -235,21 +237,21 @@
   <lab>
     <k>Lab</k>
     <h>Work in progress.</h>
-    <p>Stuff you can try in Lab or that's still being built.</p>
+    <p>Experimental features and what's next.</p>
     <road>
       <item state="done" icon="headset">
         <name>Hear-through</name>
-        <body>Pipes outside sound into your IEMs through a DAC (~17 ms) so you don't have to pull them out.</body>
+        <body>Ambient sound through your IEMs (~17 ms) without taking them off.</body>
         <when>In Lab</when>
       </item>
       <item state="now" icon="speaker">
         <name>Duck when you talk</name>
-        <body>Dips the music when you talk, brings it back when you stop. Runs on-device.</body>
+        <body>Lowers volume when you speak. Runs on-device.</body>
         <when>Building</when>
       </item>
       <item state="" icon="globe">
         <name>Google Drive</name>
-        <body>Play tracks from Google Drive right next to your local files.</body>
+        <body>Stream from Google Drive alongside local folders.</body>
         <when>Later</when>
       </item>
     </road>
@@ -297,34 +299,34 @@
           <fmt>FLAC · 48 kHz · 24-bit</fmt>
           <verdict>From lossy, ~320 kbps</verdict>
           <plate></plate>
-          <reason>Cut flat at 20.3 kHz in every slice (typical lossy cut-off). No badge.</reason>
+          <reason>Flat cut-off at 20.3 kHz (lossy source). No badge.</reason>
         </case>
         <case short="Hi-Res 24/96">
           <fmt>FLAC · 96 kHz · 24-bit</fmt>
           <verdict>Real lossless</verdict>
           <plate>24/96</plate>
-          <reason>Full band up to 48 kHz with no cut-off, and all 24 bits are active.</reason>
+          <reason>Full band to 48 kHz with all 24 bits active.</reason>
         </case>
         <case short="Upsampled">
           <fmt>FLAC · 96 kHz · 24-bit</fmt>
           <verdict>Upsampled from 44.1 kHz</verdict>
           <plate></plate>
-          <reason>Sharp drop at 22.05 kHz (44.1 kHz Nyquist) and only 16 bits active. Counted as 16/44.1.</reason>
+          <reason>Drops at 22.05 kHz with 16 bits active. Counted as 16/44.1.</reason>
         </case>
         <case short="16/96">
           <fmt>WAV · 96 kHz · 24-bit</fmt>
           <verdict>Lossless, 24-bit with 16 active</verdict>
           <plate>16/96</plate>
-          <reason>Full band to 48 kHz, but the bottom 8 bits are empty. Shown as 16/96.</reason>
+          <reason>Full band to 48 kHz, bottom 8 bits empty. Shown as 16/96.</reason>
         </case>
       </cases>
     </spec>
     <stage>
       <below>below 700 Hz</below>
       <notes>
-        <item>Off: original stereo positions, unchanged.</item>
-        <item>Light: bass below 650 Hz blended slightly to the other ear (−9.5 dB).</item>
-        <item>Strong: bass below 700 Hz blended more (−4.5 dB), highs stay put.</item>
+        <item>Off: original stereo, untouched.</item>
+        <item>Light: bass &lt;650 Hz blended subtly (−9.5 dB).</item>
+        <item>Strong: bass &lt;700 Hz blended more (−4.5 dB).</item>
       </notes>
     </stage>
     <phone>
@@ -536,4 +538,107 @@
     <failed>Could not send. Please try again in a moment.</failed>
     <invalid>Check your email and message (at least 10 characters).</invalid>
   </contact>
+
+  <licenses>
+    <title>Licenses</title>
+    <updated>Open-source components, fonts, and assets used on this website</updated>
+    <intro>The Axtra MP website is built with the open-source libraries, build tools, fonts, and public-domain works listed below. Each component remains subject to its respective license.</intro>
+    <colComponent>Component</colComponent>
+    <colLicense>License</colLicense>
+    <colPurpose>Role</colPurpose>
+
+    <runtime>
+      <heading>Runtime &amp; framework</heading>
+      <rows>
+        <row>
+          <name>Next.js</name>
+          <version>16.x</version>
+          <license>MIT</license>
+          <author>Vercel, Inc.</author>
+          <purpose>React framework for routing, server rendering, static generation, and API routes.</purpose>
+          <url>https://nextjs.org</url>
+        </row>
+        <row>
+          <name>React</name>
+          <version>19.x</version>
+          <license>MIT</license>
+          <author>Meta Platforms, Inc.</author>
+          <purpose>UI component library powering the interactive pages and demos.</purpose>
+          <url>https://react.dev</url>
+        </row>
+        <row>
+          <name>React DOM</name>
+          <version>19.x</version>
+          <license>MIT</license>
+          <author>Meta Platforms, Inc.</author>
+          <purpose>Browser DOM renderer for React components.</purpose>
+          <url>https://react.dev</url>
+        </row>
+        <row>
+          <name>fast-xml-parser</name>
+          <version>5.x</version>
+          <license>MIT</license>
+          <author>Amit Kumar Gupta</author>
+          <purpose>Parses XML localization files (id.xml and en.xml) on the server.</purpose>
+          <url>https://github.com/NaturalIntelligence/fast-xml-parser</url>
+        </row>
+      </rows>
+    </runtime>
+
+    <tooling>
+      <heading>Build &amp; type tooling</heading>
+      <rows>
+        <row>
+          <name>TypeScript</name>
+          <version>5.x</version>
+          <license>Apache-2.0</license>
+          <author>Microsoft Corporation</author>
+          <purpose>Static type checking and compilation for the codebase.</purpose>
+          <url>https://www.typescriptlang.org</url>
+        </row>
+        <row>
+          <name>DefinitelyTyped</name>
+          <version>@types/node, @types/react, @types/react-dom</version>
+          <license>MIT</license>
+          <author>DefinitelyTyped Contributors</author>
+          <purpose>TypeScript type definitions for Node.js, React, and React DOM.</purpose>
+          <url>https://github.com/DefinitelyTyped/DefinitelyTyped</url>
+        </row>
+      </rows>
+    </tooling>
+
+    <assets>
+      <heading>Typography, icons &amp; content</heading>
+      <rows>
+        <row>
+          <name>Inter</name>
+          <version>Variable WOFF</version>
+          <license>SIL OFL 1.1</license>
+          <author>The Inter Project Authors</author>
+          <purpose>Primary UI typeface bundled locally across all pages.</purpose>
+          <url>https://rsms.me/inter/</url>
+        </row>
+        <row>
+          <name>AxtraIcons</name>
+          <version>Custom SVG</version>
+          <license>First-party</license>
+          <author>Axtra MP</author>
+          <purpose>Inline 24px stroke icon set designed for the Axtra MP interface.</purpose>
+          <url></url>
+        </row>
+        <row>
+          <name>Demo literary excerpts</name>
+          <version>Seosi (1941), Sonnet 18 (1609), Aku (1943)</version>
+          <license>Public Domain</license>
+          <author>Yun Dong-ju, William Shakespeare, Chairil Anwar</author>
+          <purpose>Poems displayed in the interactive synced lyrics demonstrations.</purpose>
+          <url></url>
+        </row>
+      </rows>
+    </assets>
+
+    <textsHeading>License texts</textsHeading>
+    <textsNote>Expand any license below to read its full terms.</textsNote>
+    <rawOflLink>View raw Inter-OFL.txt</rawOflLink>
+  </licenses>
 </locale>

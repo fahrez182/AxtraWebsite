@@ -45,6 +45,15 @@ export interface SpecCase {
   reason: string;
 }
 
+export interface LicenseComponentRow {
+  name: string;
+  version: string;
+  license: string;
+  author: string;
+  purpose: string;
+  url: string;
+}
+
 export interface LocaleData {
   lang: Lang;
   meta: {
@@ -57,6 +66,8 @@ export interface LocaleData {
     termsDesc: string;
     contactTitle: string;
     contactDesc: string;
+    licensesTitle: string;
+    licensesDesc: string;
   };
   common: {
     soon: string;
@@ -72,8 +83,8 @@ export interface LocaleData {
     privacy: string;
     terms: string;
     contact: string;
+    licenses: string;
     backHome: string;
-    font: string;
     webBy: string;
     langLabel: string;
     lyricsCreditName: string;
@@ -223,6 +234,29 @@ export interface LocaleData {
     sent: string;
     failed: string;
     invalid: string;
+  };
+  licenses: {
+    title: string;
+    updated: string;
+    intro: string;
+    colComponent: string;
+    colLicense: string;
+    colPurpose: string;
+    runtime: {
+      heading: string;
+      rows: LicenseComponentRow[];
+    };
+    tooling: {
+      heading: string;
+      rows: LicenseComponentRow[];
+    };
+    assets: {
+      heading: string;
+      rows: LicenseComponentRow[];
+    };
+    textsHeading: string;
+    textsNote: string;
+    rawOflLink: string;
   };
 }
 

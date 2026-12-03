@@ -10,13 +10,15 @@
     <termsDesc>Syarat memakai Axtra MP, edisi gratis dan Google Play.</termsDesc>
     <contactTitle>Kontak — Axtra MP</contactTitle>
     <contactDesc>Kirim pertanyaan atau laporan bug, dapat nomor tiket.</contactDesc>
+    <licensesTitle>Lisensi — Axtra MP</licensesTitle>
+    <licensesDesc>Pustaka sumber terbuka, font, dan komponen yang digunakan oleh situs Axtra MP.</licensesDesc>
   </meta>
 
   <common>
     <soon>Segera · Android 9+</soon>
     <heroLine1>Dengerin musik lokal</heroLine1>
     <heroLine2>apa adanya.</heroLine2>
-    <body>Pemutar musik offline untuk Android. Langsung dari folder di HP ke headset atau DAC, tanpa iklan dan tanpa akun.</body>
+    <body>Pemutar musik offline untuk Android. Langsung ke headset atau DAC — tanpa iklan, tanpa akun.</body>
     <timesLabel>Langit</timesLabel>
     <times>
       <item key="pagi">Pagi</item>
@@ -37,8 +39,8 @@
     <privacy>Kebijakan privasi</privacy>
     <terms>Persyaratan layanan</terms>
     <contact>Kontak</contact>
+    <licenses>Lisensi</licenses>
     <backHome>Kembali ke beranda</backHome>
-    <font>Font Inter</font>
     <webBy>Web oleh</webBy>
     <langLabel>Bahasa</langLabel>
     <lyricsCreditName>윤동주, 「서시」</lyricsCreditName>
@@ -79,14 +81,14 @@
       <k>Cek File</k>
       <h>Cek file lossless</h>
       <fig>48 titik · ~1 dtk</fig>
-      <p>Cek spektrum sama bit depth aslinya, nggak cuma percaya label file.</p>
+      <p>Cek spektrum dan bit asli, bukan cuma label file.</p>
       <proof>bukan dari metadata</proof>
     </pillar>
     <pillar id="dsp">
       <k>DSP</k>
       <h>EQ &amp; Crossfeed</h>
       <fig>lagu › device › global</fig>
-      <p>Atur EQ berlapis, crossfeed bs2b, sama loudness kalau butuh.</p>
+      <p>EQ berlapis, crossfeed bs2b, dan loudness opsional.</p>
       <proof>bisa dimatiin semua</proof>
     </pillar>
   </pillars>
@@ -94,10 +96,10 @@
   <path>
     <k>01 · Jalur audio</k>
     <h>Jalur suaranya kelihatan.</h>
-    <p>Di bawah seek bar ada info jalur output yang lagi kepakai, dicek langsung dari Android atau DAC.</p>
+    <p>Jalur output aktif tampil langsung di bawah seek bar.</p>
     <lead>
       <h>Jalur di HP</h>
-      <p>Info chip audio diambil dari driver kernel tanpa root.</p>
+      <p>Chip audio dibaca dari driver kernel, tanpa root.</p>
       <measured>terukur</measured>
       <read>terbaca</read>
       <now>Aktif</now>
@@ -117,27 +119,27 @@
     <specs>
       <spec icon="usb" tag="Bit-perfect" kind="acc">
         <name>USB DAC</name>
-        <body>Langsung lewat usbfs tanpa mixer Android. Sample rate ikut file aslinya, otomatis pindah pas dicolok.</body>
+        <body>Langsung via usbfs tanpa mixer Android, sample rate ikut file.</body>
       </spec>
       <spec icon="phone" tag="DIRECT" kind="">
         <name>Direct</name>
-        <body>Pakai AudioTrack DIRECT (24-bit packed), dicek pas mulai dan tiap 5 detik.</body>
+        <body>AudioTrack DIRECT 24-bit, diverifikasi berkala.</body>
       </spec>
       <spec icon="speaker" tag="≥110 dB" kind="">
         <name>Direct by Axtra</name>
-        <body>Buat HP yang nggak ada jalur DIRECT, Axtra resample sendiri (Kaiser sinc, flat sampai 20 kHz, stopband ≥110 dB).</body>
+        <body>Resampling mandiri (Kaiser sinc) untuk HP tanpa jalur DIRECT.</body>
       </spec>
       <spec icon="tv" tag="Cast" kind="">
         <name>Cast ke TV</name>
-        <body>Lewat Chromecast. Karena TV yang decode, DSP otomatis dimatiin.</body>
+        <body>Lewat Chromecast dengan DSP mati otomatis.</body>
       </spec>
     </specs>
   </path>
 
   <proof>
     <k>02 · Cek file</k>
-    <h>Biar tahu file-nya asli apa nggak.</h>
-    <p>Axtra ngecek 48 potongan kecil di sepanjang lagu buat lihat spektrum sama bit aslinya.</p>
+    <h>Cek keaslian lossless.</h>
+    <p>Scan 48 titik lagu untuk membaca spektrum dan bit asli.</p>
     <steps>
       <item>Potongan</item>
       <item>Spektrum</item>
@@ -148,19 +150,19 @@
     <specs>
       <spec icon="check" tag="Hi-Res" kind="plate">
         <name>Lossless asli</name>
-        <body>Frekuensi tinggi turun wajar sampai Nyquist, nggak kepotong.</body>
+        <body>Spektrum penuh sampai batas Nyquist, tanpa terpotong.</body>
       </spec>
       <spec icon="info" tag="~320 kbps" kind="">
         <name>Dari lossy</name>
-        <body>Kepotong rata di 16–20 kHz. Perkiraan bitrate asalnya ikut ditampilin.</body>
+        <body>Terpotong di 16–20 kHz, lengkap dengan estimasi bitrate.</body>
       </spec>
       <spec icon="info" tag="44,1k" kind="">
         <name>Upsampled</name>
-        <body>Kepotong tajam di batas Nyquist rate asalnya, jadi dihitung sesuai rate itu.</body>
+        <body>Terpotong di batas rate asal dan dilabeli sesuai aslinya.</body>
       </spec>
       <spec icon="clock" tag="16 ≠ 24" kind="">
         <name>Cek di background</name>
-        <body>File Hi-Res dicek otomatis (~1 dtk/lagu). 24-bit yang isinya cuma 16-bit tetap ditulis 16-bit.</body>
+        <body>Otomatis (~1 dtk/lagu). 24-bit palsu tetap tercatat 16-bit.</body>
       </spec>
     </specs>
   </proof>
@@ -168,10 +170,10 @@
   <dsp>
     <k>03 · DSP</k>
     <h>Atur suara seperlunya.</h>
-    <p>Semua efek bisa dinyalain atau dimatiin sendiri. Matiin semua di USB DAC biar balik bit-perfect.</p>
+    <p>Bebas nyalakan atau matikan. Matikan semua agar USB DAC tetap bit-perfect.</p>
     <lead>
       <h>Soundstage</h>
-      <p>Visualisasi posisi stereo tiap frekuensi dengan jejak 3 detik.</p>
+      <p>Posisi stereo tiap frekuensi secara live.</p>
       <center>Tengah</center>
       <crossfeed>Crossfeed</crossfeed>
       <levels>
@@ -185,19 +187,19 @@
     <specs>
       <spec icon="tune" tag="3 lapis" kind="">
         <name>EQ berlapis</name>
-        <body>Urutan: lagu › device › global. Kalau dimatiin, turun ke lapis bawahnya. EQ rata nggak dijalankan.</body>
+        <body>Prioritas lagu › device › global. Kurva rata dilewati otomatis.</body>
       </spec>
       <spec icon="headset" tag="Bauer" kind="">
         <name>Crossfeed (bs2b)</name>
-        <body>Ringan −9,5 dB (&lt;650 Hz), Sedang −6 dB dan Kuat −4,5 dB (&lt;700 Hz).</body>
+        <body>Ringan −9,5 dB, Sedang −6 dB, Kuat −4,5 dB.</body>
       </spec>
       <spec icon="speaker" tag="ISO 226" kind="">
         <name>Loudness</name>
-        <body>Pakai kurva ISO 226:2003 biar bass sama treble tetap kerasa pas volume pelan.</body>
+        <body>Kurva ISO 226:2003 agar detail tetap utuh di volume pelan.</body>
       </spec>
       <spec icon="usbPlug" tag="otomatis" kind="">
         <name>Per perangkat</name>
-        <body>Tiap DAC, jack, atau speaker punya profil sendiri, ganti otomatis pas dicolok.</body>
+        <body>Profil tersimpan per DAC, jack, atau speaker — berganti otomatis.</body>
       </spec>
     </specs>
   </dsp>
@@ -209,25 +211,25 @@
     <lyrics>
       <h>Lirik sinkron</h>
       <items>
-        <item>Huruf Latin buat lirik Korea &amp; Jepang</item>
+        <item>Romanisasi Korea &amp; Jepang</item>
         <item>Geser timing per 0,1 detik</item>
-        <item>Bisa share jadi gambar atau klip HD</item>
+        <item>Share jadi gambar atau klip HD</item>
       </items>
     </lyrics>
     <library>
       <h>Antrean &amp; folder</h>
       <items>
-        <item>Deteksi mood jalan lokal di HP</item>
-        <item>Library cuma dari folder yang kamu pilih</item>
-        <item>Filter cepat buat Hi-Res &amp; Lossless</item>
+        <item>Deteksi mood lokal di HP</item>
+        <item>Hanya scan folder pilihan</item>
+        <item>Filter cepat Hi-Res &amp; Lossless</item>
       </items>
     </library>
     <sky>
       <h>Tema langit</h>
       <items>
-        <item>Langit ikut jam, cuaca ikut mood lagu</item>
-        <item>Garis horizon gerak ikut musik</item>
-        <item>6 tema, 2 di antaranya polos</item>
+        <item>Langit ikut jam, cuaca ikut mood</item>
+        <item>Horizon bergerak ikut musik</item>
+        <item>6 tema, termasuk 2 tema polos</item>
       </items>
     </sky>
   </more>
@@ -235,21 +237,21 @@
   <lab>
     <k>Lab</k>
     <h>Lagi dikerjain.</h>
-    <p>Beberapa fitur yang lagi dicoba atau masih dibikin.</p>
+    <p>Fitur eksperimental dan rencana berikutnya.</p>
     <road>
       <item state="done" icon="headset">
         <name>Hear-through</name>
-        <body>Masukin suara sekitar ke IEM lewat DAC (~17 ms) biar nggak perlu lepas earphone.</body>
+        <body>Dengar suara sekitar lewat IEM (~17 ms) tanpa lepas earphone.</body>
         <when>Ada di Lab</when>
       </item>
       <item state="now" icon="speaker">
         <name>Kecilkan pas ngomong</name>
-        <body>Musik otomatis mengecil pas kamu ngomong, balik normal pas udah diam. Jalan lokal.</body>
+        <body>Volume mengecil otomatis saat kamu bicara. Diproses lokal.</body>
         <when>Lagi dibikin</when>
       </item>
       <item state="" icon="globe">
         <name>Google Drive</name>
-        <body>Putar lagu dari Google Drive bareng koleksi lokalmu.</body>
+        <body>Putar musik dari Google Drive bersama koleksi lokal.</body>
         <when>Nanti</when>
       </item>
     </road>
@@ -297,34 +299,34 @@
           <fmt>FLAC · 48 kHz · 24-bit</fmt>
           <verdict>Dari lossy, ~320 kbps</verdict>
           <plate></plate>
-          <reason>Kepotong rata di 20,3 kHz di semua potongan (ciri file lossy). Nggak dapat badge.</reason>
+          <reason>Terpotong rata di 20,3 kHz (ciri lossy). Tanpa badge.</reason>
         </case>
         <case short="Hi-Res 24/96">
           <fmt>FLAC · 96 kHz · 24-bit</fmt>
           <verdict>Lossless asli</verdict>
           <plate>24/96</plate>
-          <reason>Penuh sampai 48 kHz tanpa cut-off, dan 24 bit terisi semua.</reason>
+          <reason>Spektrum penuh hingga 48 kHz, seluruh 24 bit aktif.</reason>
         </case>
         <case short="Upsampled">
           <fmt>FLAC · 96 kHz · 24-bit</fmt>
           <verdict>Upsample dari 44,1 kHz</verdict>
           <plate></plate>
-          <reason>Kepotong tajam di 22,05 kHz (Nyquist 44,1 kHz) dan cuma 16 bit terisi. Dihitung 16/44,1.</reason>
+          <reason>Terpotong di 22,05 kHz dan cuma 16 bit aktif. Tercatat 16/44,1.</reason>
         </case>
         <case short="16/96">
           <fmt>WAV · 96 kHz · 24-bit</fmt>
           <verdict>Lossless, 24-bit isi 16-bit</verdict>
           <plate>16/96</plate>
-          <reason>Penuh sampai 48 kHz, tapi 8 bit terbawah kosong semua. Ditulis 16/96.</reason>
+          <reason>Penuh hingga 48 kHz, tapi 8 bit bawah kosong. Tercatat 16/96.</reason>
         </case>
       </cases>
     </spec>
     <stage>
       <below>di bawah 700 Hz</below>
       <notes>
-        <item>Mati: posisi stereo asli, nggak diubah.</item>
-        <item>Ringan: bass di bawah 650 Hz dicampur dikit ke telinga seberang (−9,5 dB).</item>
-        <item>Kuat: bass di bawah 700 Hz dicampur lebih kerasa (−4,5 dB), nada tinggi tetap.</item>
+        <item>Mati: stereo asli tanpa ubahan.</item>
+        <item>Ringan: bass &lt;650 Hz dicampur halus (−9,5 dB).</item>
+        <item>Kuat: bass &lt;700 Hz dicampur lebih terasa (−4,5 dB).</item>
       </notes>
     </stage>
     <phone>
@@ -536,4 +538,107 @@
     <failed>Gagal mengirim. Coba lagi sebentar lagi.</failed>
     <invalid>Periksa lagi email dan pesanmu (minimal 10 karakter).</invalid>
   </contact>
+
+  <licenses>
+    <title>Lisensi</title>
+    <updated>Komponen sumber terbuka, font, dan aset yang dipakai di situs ini</updated>
+    <intro>Situs Axtra MP dibangun menggunakan pustaka sumber terbuka, perkakas build, font, dan karya domain publik di bawah ini. Setiap komponen tetap tunduk pada lisensinya masing-masing.</intro>
+    <colComponent>Komponen</colComponent>
+    <colLicense>Lisensi</colLicense>
+    <colPurpose>Fungsi</colPurpose>
+
+    <runtime>
+      <heading>Runtime &amp; framework</heading>
+      <rows>
+        <row>
+          <name>Next.js</name>
+          <version>16.x</version>
+          <license>MIT</license>
+          <author>Vercel, Inc.</author>
+          <purpose>Framework React untuk routing, rendering server, pembuatan halaman statis, dan rute API.</purpose>
+          <url>https://nextjs.org</url>
+        </row>
+        <row>
+          <name>React</name>
+          <version>19.x</version>
+          <license>MIT</license>
+          <author>Meta Platforms, Inc.</author>
+          <purpose>Pustaka komponen UI yang menjalankan halaman dan demo interaktif.</purpose>
+          <url>https://react.dev</url>
+        </row>
+        <row>
+          <name>React DOM</name>
+          <version>19.x</version>
+          <license>MIT</license>
+          <author>Meta Platforms, Inc.</author>
+          <purpose>Renderer DOM browser untuk komponen React.</purpose>
+          <url>https://react.dev</url>
+        </row>
+        <row>
+          <name>fast-xml-parser</name>
+          <version>5.x</version>
+          <license>MIT</license>
+          <author>Amit Kumar Gupta</author>
+          <purpose>Membaca berkas lokalisasi XML (id.xml dan en.xml) di sisi server.</purpose>
+          <url>https://github.com/NaturalIntelligence/fast-xml-parser</url>
+        </row>
+      </rows>
+    </runtime>
+
+    <tooling>
+      <heading>Perkakas build &amp; tipe</heading>
+      <rows>
+        <row>
+          <name>TypeScript</name>
+          <version>5.x</version>
+          <license>Apache-2.0</license>
+          <author>Microsoft Corporation</author>
+          <purpose>Pemeriksaan tipe statis dan kompilasi kode sumber.</purpose>
+          <url>https://www.typescriptlang.org</url>
+        </row>
+        <row>
+          <name>DefinitelyTyped</name>
+          <version>@types/node, @types/react, @types/react-dom</version>
+          <license>MIT</license>
+          <author>DefinitelyTyped Contributors</author>
+          <purpose>Definisi tipe TypeScript untuk Node.js, React, dan React DOM.</purpose>
+          <url>https://github.com/DefinitelyTyped/DefinitelyTyped</url>
+        </row>
+      </rows>
+    </tooling>
+
+    <assets>
+      <heading>Tipografi, ikon &amp; konten</heading>
+      <rows>
+        <row>
+          <name>Inter</name>
+          <version>Variable WOFF</version>
+          <license>SIL OFL 1.1</license>
+          <author>The Inter Project Authors</author>
+          <purpose>Font utama antarmuka yang dibundel secara lokal di seluruh halaman.</purpose>
+          <url>https://rsms.me/inter/</url>
+        </row>
+        <row>
+          <name>AxtraIcons</name>
+          <version>SVG Kustom</version>
+          <license>Internal</license>
+          <author>Axtra MP</author>
+          <purpose>Set ikon garis 24px inline yang dirancang untuk antarmuka Axtra MP.</purpose>
+          <url></url>
+        </row>
+        <row>
+          <name>Kutipan karya sastra demo</name>
+          <version>Seosi (1941), Sonnet 18 (1609), Aku (1943)</version>
+          <license>Domain Publik</license>
+          <author>Yun Dong-ju, William Shakespeare, Chairil Anwar</author>
+          <purpose>Puisi yang ditampilkan pada demo lirik tersinkronisasi interaktif.</purpose>
+          <url></url>
+        </row>
+      </rows>
+    </assets>
+
+    <textsHeading>Teks lisensi</textsHeading>
+    <textsNote>Buka salah satu lisensi di bawah untuk membaca ketentuan lengkapnya.</textsNote>
+    <rawOflLink>Lihat teks asli Inter-OFL.txt</rawOflLink>
+  </licenses>
 </locale>

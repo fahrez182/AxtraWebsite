@@ -4,6 +4,7 @@ import { XMLParser } from 'fast-xml-parser';
 import {
   LANGS,
   type Lang,
+  type LicenseComponentRow,
   type LocaleBundle,
   type LocaleData,
   type PillarItem,
@@ -53,6 +54,18 @@ function parseSpecs(raw: unknown): SpecItem[] {
 function parseItems(raw: unknown): string[] {
   const container = raw as { item?: unknown };
   return asArray<unknown>(container?.item).map((item) => str(item));
+}
+
+function parseLicenseRows(raw: unknown): LicenseComponentRow[] {
+  const container = raw as { row?: unknown };
+  return asArray<Record<string, unknown>>(container?.row).map((r) => ({
+    name: str(r.name),
+    version: str(r.version),
+    license: str(r.license),
+    author: str(r.author),
+    purpose: str(r.purpose),
+    url: str(r.url),
+  }));
 }
 
 function parseLocaleFile(lang: Lang): LocaleData {
@@ -138,6 +151,8 @@ function parseLocaleFile(lang: Lang): LocaleData {
       termsDesc: str(root.meta.termsDesc),
       contactTitle: str(root.meta.contactTitle),
       contactDesc: str(root.meta.contactDesc),
+      licensesTitle: str(root.meta.licensesTitle),
+      licensesDesc: str(root.meta.licensesDesc),
     },
     common: {
       soon: str(root.common.soon),
@@ -153,8 +168,8 @@ function parseLocaleFile(lang: Lang): LocaleData {
       privacy: str(root.common.privacy),
       terms: str(root.common.terms),
       contact: str(root.common.contact),
+      licenses: str(root.common.licenses),
       backHome: str(root.common.backHome),
-      font: str(root.common.font),
       webBy: str(root.common.webBy),
       langLabel: str(root.common.langLabel),
       lyricsCreditName: str(root.common.lyricsCreditName),
@@ -310,6 +325,29 @@ function parseLocaleFile(lang: Lang): LocaleData {
       sent: str(root.contact.sent),
       failed: str(root.contact.failed),
       invalid: str(root.contact.invalid),
+    },
+    licenses: {
+      title: str(root.licenses.title),
+      updated: str(root.licenses.updated),
+      intro: str(root.licenses.intro),
+      colComponent: str(root.licenses.colComponent),
+      colLicense: str(root.licenses.colLicense),
+      colPurpose: str(root.licenses.colPurpose),
+      runtime: {
+        heading: str(root.licenses.runtime.heading),
+        rows: parseLicenseRows(root.licenses.runtime.rows),
+      },
+      tooling: {
+        heading: str(root.licenses.tooling.heading),
+        rows: parseLicenseRows(root.licenses.tooling.rows),
+      },
+      assets: {
+        heading: str(root.licenses.assets.heading),
+        rows: parseLicenseRows(root.licenses.assets.rows),
+      },
+      textsHeading: str(root.licenses.textsHeading),
+      textsNote: str(root.licenses.textsNote),
+      rawOflLink: str(root.licenses.rawOflLink),
     },
   };
 }

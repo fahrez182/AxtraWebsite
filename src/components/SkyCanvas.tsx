@@ -133,15 +133,19 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
     const getBodyPos = (key: TimeKey, W: number, hor: number) => {
       const p = PALETTE[key];
       const wide = window.innerWidth > 860;
-      const bodyScale = variant === 'phone' ? 0.6 : 1;
+      const bodyScale = variant === 'phone' ? 0.6 : wide ? 1 : 0.78;
       let bx = p.bx;
       let by = p.by;
       if (variant === 'hero') {
         if (p.body === 'moon') {
-          bx = wide ? 0.56 : 0.84;
-          by = wide ? 0.2 : 0.3;
+          if (wide) {
+            bx = 0.56;
+            by = 0.2;
+          } else {
+            return { cx: W * 0.86, cy: Math.min(hor * 0.21, 102), r: p.br * bodyScale };
+          }
         } else if (!wide) {
-          bx = 0.84;
+          bx = 0.86;
         }
       } else if (p.body === 'moon') {
         by = 0.16;

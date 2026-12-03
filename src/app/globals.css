@@ -1235,9 +1235,9 @@ footer a:hover { color: var(--text); }
 @media (max-width: 860px) {
   body { font-size: 15.5px; }
   .w { width: calc(100% - 44px); }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 20px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 24px; }
   .hero-grid > * { min-width: 0; }
-  h1 { font-size: 38px; }
+  h1 { font-size: clamp(30px, 8vw, 36px); line-height: 1.08; }
   .ver-menu-wrap { position: static; }
   .ver-popover { left: auto; right: 0; width: min(272px, 100%); }
   .times button { padding: 5px 11px; font-size: 12.5px; }
@@ -1290,3 +1290,70 @@ footer a:hover { color: var(--text); }
 .contact-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .contact-error { color: var(--text); }
 .contact-sent { margin-top: 24px; }
+
+/* Licenses page */
+.license-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--sub);
+}
+.license-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hair);
+  color: var(--text);
+}
+.license-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.license-box {
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-md);
+  background: var(--glass);
+  overflow: hidden;
+}
+.license-box summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  display: grid;
+  gap: 3px;
+}
+.license-box summary::-webkit-details-marker { display: none; }
+.license-box summary::after {
+  content: "+";
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--sub);
+}
+.license-box summary { position: relative; padding-right: 40px; }
+.license-box[open] summary::after { content: "−"; color: var(--acc); }
+.license-box-title { color: var(--text); font-weight: 600; font-size: 15px; }
+.license-box-holders { color: var(--sub); font-size: 12.5px; }
+.license-box-body {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--hair);
+}
+.license-raw {
+  margin: 12px 0 8px;
+  font-size: 13px;
+}
+.license-pre {
+  margin: 12px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sub);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
