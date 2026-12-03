@@ -16,6 +16,7 @@ export interface SmtpConfig {
   user?: string;
   pass?: string;
   from: string;
+  envelopeFrom?: string;
   recipients: string[];
 }
 
@@ -58,6 +59,16 @@ export function parseRecipients(raw: string | undefined): { valid: string[]; inv
   return { valid, invalid };
 }
 
+function resolveFromAddress(smtpFrom: string, user: string): string {
+  if (!smtpFrom) return user;
+  if (smtpFrom.includes('@')) return smtpFrom;
+  if (EMAIL_RE.test(user)) {
+    const safeName = smtpFrom.replace(/[\r\n]+/g, ' ').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    return `"${safeName}" <${user}>`;
+  }
+  return '';
+}
+
 /**
  * Resolves SMTP configuration from environment variables without treating
  * default port settings alone as an active SMTP configuration.
@@ -91,9 +102,12 @@ export function getSmtpConfig(env: NodeJS.ProcessEnv = process.env): SmtpConfigS
     return { status: 'misconfigured', reason: 'CONTACT_RECIPIENTS has no valid email address' };
   }
 
-  const from = smtpFrom || user;
+  const from = resolveFromAddress(smtpFrom, user);
   if (!from) {
-    return { status: 'misconfigured', reason: 'SMTP_FROM or SMTP_USER must be set' };
+    return {
+      status: 'misconfigured',
+      reason: 'SMTP_FROM must include an email address (or set SMTP_USER to a valid email)',
+    };
   }
 
   const parsedPort = Number.parseInt(rawPort, 10);
@@ -117,6 +131,7 @@ export function getSmtpConfig(env: NodeJS.ProcessEnv = process.env): SmtpConfigS
       user: user || undefined,
       pass: pass || undefined,
       from,
+      envelopeFrom: EMAIL_RE.test(user) ? user : undefined,
       recipients: recipients.valid,
     },
   };
@@ -176,6 +191,7 @@ export async function sendContactEmail(config: SmtpConfig, entry: ContactTicket)
     await transporter.sendMail({
       from: config.from,
       to: config.recipients,
+      envelope: config.envelopeFrom ? { from: config.envelopeFrom, to: config.recipients } : undefined,
       replyTo: entry.email,
       subject,
       text,
