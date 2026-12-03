@@ -582,6 +582,14 @@
           <purpose>Parses XML localization files (id.xml and en.xml) on the server.</purpose>
           <url>https://github.com/NaturalIntelligence/fast-xml-parser</url>
         </row>
+        <row>
+          <name>Nodemailer</name>
+          <version>10.x</version>
+          <license>MIT-0</license>
+          <author>Andris Reinman</author>
+          <purpose>Sends contact form tickets via SMTP on the server.</purpose>
+          <url>https://nodemailer.com</url>
+        </row>
       </rows>
     </runtime>
 
@@ -598,10 +606,10 @@
         </row>
         <row>
           <name>DefinitelyTyped</name>
-          <version>@types/node, @types/react, @types/react-dom</version>
+          <version>@types/node, @types/nodemailer, @types/react, @types/react-dom</version>
           <license>MIT</license>
           <author>DefinitelyTyped Contributors</author>
-          <purpose>TypeScript type definitions for Node.js, React, and React DOM.</purpose>
+          <purpose>TypeScript type definitions for Node.js, Nodemailer, React, and React DOM.</purpose>
           <url>https://github.com/DefinitelyTyped/DefinitelyTyped</url>
         </row>
       </rows>

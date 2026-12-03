@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server';
+import { ContactTicket, getSmtpConfig, sendContactEmail } from '@/lib/mailer';
+
+export const runtime = 'nodejs';
 
 /**
- * Contact form → ticket. Each message gets a ticket number at once; where it goes is set by
- * CONTACT_WEBHOOK_URL (the ticket system, when chosen). Until then it lands only in the
- * function logs, which keep it briefly: set the webhook before relying on the form.
+ * Contact form → ticket. Each message gets a ticket number at once; delivery uses SMTP
+ * (SMTP_HOST + CONTACT_RECIPIENTS) and/or CONTACT_WEBHOOK_URL. When neither is configured,
+ * it logs only to the function logs, which keep it briefly.
  */
 
 const TOPICS = new Set(['bug', 'privacy', 'purchase', 'other']);
@@ -46,22 +49,42 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'invalid' }, { status: 400 });
   }
 
-  const entry = { ticket, topic, email, message, lang, createdAt: new Date().toISOString() };
+  const entry: ContactTicket = {
+    ticket,
+    topic,
+    email,
+    message,
+    lang,
+    createdAt: new Date().toISOString(),
+  };
+
+  const smtp = getSmtpConfig();
   const hook = process.env.CONTACT_WEBHOOK_URL?.trim();
-  if (!hook) {
+
+  if (smtp.status === 'misconfigured') {
+    console.error('[contact] SMTP misconfigured:', smtp.reason);
+    return NextResponse.json({ error: 'unavailable' }, { status: 502 });
+  }
+
+  if (smtp.status === 'unconfigured' && !hook) {
     console.log('[contact]', JSON.stringify(entry));
     return NextResponse.json({ ticket });
   }
 
   try {
-    const res = await fetch(hook, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(entry),
-    });
-    if (!res.ok) throw new Error(`webhook ${res.status}`);
+    if (smtp.status === 'configured') {
+      await sendContactEmail(smtp.config, entry);
+    }
+    if (hook) {
+      const res = await fetch(hook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry),
+      });
+      if (!res.ok) throw new Error(`webhook ${res.status}`);
+    }
   } catch (e) {
-    console.error('[contact] forward failed', ticket, e);
+    console.error('[contact] delivery failed', ticket, e);
     return NextResponse.json({ error: 'unavailable' }, { status: 502 });
   }
   return NextResponse.json({ ticket });

@@ -582,6 +582,14 @@
           <purpose>Membaca berkas lokalisasi XML (id.xml dan en.xml) di sisi server.</purpose>
           <url>https://github.com/NaturalIntelligence/fast-xml-parser</url>
         </row>
+        <row>
+          <name>Nodemailer</name>
+          <version>10.x</version>
+          <license>MIT-0</license>
+          <author>Andris Reinman</author>
+          <purpose>Mengirim tiket formulir kontak melalui SMTP di sisi server.</purpose>
+          <url>https://nodemailer.com</url>
+        </row>
       </rows>
     </runtime>
 
@@ -598,10 +606,10 @@
         </row>
         <row>
           <name>DefinitelyTyped</name>
-          <version>@types/node, @types/react, @types/react-dom</version>
+          <version>@types/node, @types/nodemailer, @types/react, @types/react-dom</version>
           <license>MIT</license>
           <author>DefinitelyTyped Contributors</author>
-          <purpose>Definisi tipe TypeScript untuk Node.js, React, dan React DOM.</purpose>
+          <purpose>Definisi tipe TypeScript untuk Node.js, Nodemailer, React, dan React DOM.</purpose>
           <url>https://github.com/DefinitelyTyped/DefinitelyTyped</url>
         </row>
       </rows>
