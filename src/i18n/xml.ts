@@ -195,6 +195,8 @@ function parseLocaleFile(lang: Lang): LocaleData {
       previousVersions: str(root.release.previousVersions),
       noOlderVersions: str(root.release.noOlderVersions),
       viewOnGithub: str(root.release.viewOnGithub),
+      officialBadge: str(root.release.officialBadge),
+      comingSoonBadge: str(root.release.comingSoonBadge),
     },
     pillars,
     path: {

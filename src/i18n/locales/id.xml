@@ -15,7 +15,7 @@
   </meta>
 
   <common>
-    <soon>Segera · Android 9+</soon>
+    <soon>Segera · Android</soon>
     <heroLine1>Dengerin musik lokal</heroLine1>
     <heroLine2>apa adanya.</heroLine2>
     <body>Pemutar musik offline untuk Android. Langsung ke headset atau DAC — tanpa iklan, tanpa akun.</body>
@@ -53,20 +53,22 @@
     <downloadApk>Unduh APK</downloadApk>
     <viewReleases>Lihat di GitHub</viewReleases>
     <allReleases>Semua rilis</allReleases>
-    <followReleases>Pantau rilis di GitHub</followReleases>
+    <followReleases>Jelajahi fitur</followReleases>
     <prereleaseBadge>Pra-rilis</prereleaseBadge>
     <latestBadge>Terbaru</latestBadge>
     <publishedPrefix>Rilis</publishedPrefix>
     <packagesLabel>File tersedia</packagesLabel>
     <notesLabel>Catatan rilis</notesLabel>
     <noReleaseTitle>Belum ada APK publik.</noReleaseTitle>
-    <noReleaseBody>File APK bakal muncul otomatis di sini begitu rilis di GitHub.</noReleaseBody>
+    <noReleaseBody>File APK bakal muncul otomatis di sini begitu rilis publik pertama tersedia.</noReleaseBody>
     <downloadsUnit>unduhan</downloadsUnit>
     <interactiveHint>Ketuk buat ganti mode</interactiveHint>
     <otherVersions>Versi lain</otherVersions>
     <previousVersions>Versi sebelumnya</previousVersions>
     <noOlderVersions>Belum ada versi sebelumnya.</noOlderVersions>
     <viewOnGithub>Lihat di GitHub</viewOnGithub>
+    <officialBadge>Android · APK Langsung</officialBadge>
+    <comingSoonBadge>Android · Segera hadir</comingSoonBadge>
   </release>
 
   <pillars>

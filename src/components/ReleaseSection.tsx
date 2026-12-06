@@ -143,14 +143,9 @@ export function HeroReleaseBar({ release }: { release: GitHubReleaseInfo }) {
   if (!release.hasRelease) {
     return (
       <div className="hero-actions">
-        <a
-          className="btn-ghost"
-          href={release.releasesPageUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a className="btn-ghost" href="#path">
           <span>{R.followReleases}</span>
-          <Icon name="arrowUpRight" size={15} />
+          <Icon name="chevronDown" size={15} />
         </a>
       </div>
     );
@@ -218,13 +213,11 @@ export function HeroReleaseBar({ release }: { release: GitHubReleaseInfo }) {
           )}
           <a
             className="ver-popover-foot"
-            href={release.releasesPageUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#releases"
             onClick={() => setOpen(false)}
           >
             <span>{R.allReleases}</span>
-            <Icon name="arrowUpRight" size={14} />
+            <Icon name="chevronDown" size={14} />
           </a>
         </div>
       </div>
@@ -241,7 +234,7 @@ export function ReleaseSection({ release }: { release: GitHubReleaseInfo }) {
   const latestHref = release.primaryApk?.downloadUrl ?? release.htmlUrl ?? release.releasesPageUrl;
 
   return (
-    <section className="release-strip" aria-label={R.kicker} data-reveal="">
+    <section className="release-strip" id="releases" aria-label={R.kicker} data-reveal="">
       <div className="release-head">
         <div>
           <div className="k">{R.kicker}</div>
@@ -265,15 +258,10 @@ export function ReleaseSection({ release }: { release: GitHubReleaseInfo }) {
               {release.primaryApk && <small>{formatBytes(release.primaryApk.size)}</small>}
             </a>
           )}
-          <a
-            className="release-repo-link"
-            href={release.releasesPageUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>{release.repo}</span>
-            <Icon name="arrowUpRight" size={15} />
-          </a>
+          <span className="release-status-pill">
+            <Icon name={release.hasRelease ? 'phone' : 'clock'} size={15} />
+            <span>{release.hasRelease ? R.officialBadge : R.comingSoonBadge}</span>
+          </span>
         </div>
       </div>
 
@@ -284,7 +272,7 @@ export function ReleaseSection({ release }: { release: GitHubReleaseInfo }) {
               {release.prerelease ? R.prereleaseBadge : R.latestBadge}
             </span>
             {release.tagName && <span className="tag">{release.tagName}</span>}
-            <span className="tag">Android 9+</span>
+            <span className="tag">Android</span>
             {published && (
               <span className="release-date">
                 {R.publishedPrefix} {published}

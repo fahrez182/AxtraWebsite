@@ -15,7 +15,7 @@
   </meta>
 
   <common>
-    <soon>Coming soon · Android 9+</soon>
+    <soon>Coming soon · Android</soon>
     <heroLine1>Play your local music</heroLine1>
     <heroLine2>as it is.</heroLine2>
     <body>Offline music player for Android. Straight to your headphones or DAC — no ads, no accounts.</body>
@@ -53,20 +53,22 @@
     <downloadApk>Download APK</downloadApk>
     <viewReleases>View on GitHub</viewReleases>
     <allReleases>All releases</allReleases>
-    <followReleases>Follow releases on GitHub</followReleases>
+    <followReleases>Explore features</followReleases>
     <prereleaseBadge>Pre-release</prereleaseBadge>
     <latestBadge>Latest</latestBadge>
     <publishedPrefix>Published</publishedPrefix>
     <packagesLabel>Available files</packagesLabel>
     <notesLabel>Release notes</notesLabel>
     <noReleaseTitle>No public APK yet.</noReleaseTitle>
-    <noReleaseBody>APK builds will show up here once published on GitHub Releases.</noReleaseBody>
+    <noReleaseBody>APK builds will show up here once the first public release is available.</noReleaseBody>
     <downloadsUnit>downloads</downloadsUnit>
     <interactiveHint>Tap to switch mode</interactiveHint>
     <otherVersions>Other versions</otherVersions>
     <previousVersions>Previous versions</previousVersions>
     <noOlderVersions>No older versions yet.</noOlderVersions>
     <viewOnGithub>View on GitHub</viewOnGithub>
+    <officialBadge>Android · Direct APK</officialBadge>
+    <comingSoonBadge>Android · Coming soon</comingSoonBadge>
   </release>
 
   <pillars>

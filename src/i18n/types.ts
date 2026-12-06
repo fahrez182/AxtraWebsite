@@ -110,6 +110,8 @@ export interface LocaleData {
     previousVersions: string;
     noOlderVersions: string;
     viewOnGithub: string;
+    officialBadge: string;
+    comingSoonBadge: string;
   };
   pillars: PillarItem[];
   path: {

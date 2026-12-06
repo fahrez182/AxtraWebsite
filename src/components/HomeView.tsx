@@ -46,7 +46,7 @@ export function HomeView({ release }: HomeViewProps) {
               <Rising
                 text={
                   release.hasRelease && release.tagName
-                    ? `${release.tagName} · Android 9+`
+                    ? `${release.tagName} · Android`
                     : t.common.soon
                 }
               />
