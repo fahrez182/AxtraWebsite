@@ -68,6 +68,8 @@ export interface LocaleData {
     contactDesc: string;
     licensesTitle: string;
     licensesDesc: string;
+    developersTitle: string;
+    developersDesc: string;
   };
   common: {
     soon: string;
@@ -84,6 +86,7 @@ export interface LocaleData {
     terms: string;
     contact: string;
     licenses: string;
+    developers: string;
     backHome: string;
     webBy: string;
     langLabel: string;
@@ -259,6 +262,29 @@ export interface LocaleData {
     textsHeading: string;
     textsNote: string;
     rawOflLink: string;
+  };
+  developers: {
+    title: string;
+    updated: string;
+    intro: string[];
+    howHeading: string;
+    how: string[];
+    abilitiesHeading: string;
+    colCan: string;
+    colCannot: string;
+    abilities: { can: string; cannot: string }[];
+    abilitiesNote: string;
+    startHeading: string;
+    startDeps: string;
+    startSource: string;
+    startManifest: string;
+    startTry: string;
+    limitsHeading: string;
+    limits: { what: string; limit: string }[];
+    licenseHeading: string;
+    licenseBody: string;
+    moreHeading: string;
+    moreBody: string;
   };
 }
 

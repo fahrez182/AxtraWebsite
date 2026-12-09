@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
+import { renderInline } from '@/components/Inline';
 import { useLanguage } from '@/components/LanguageProvider';
 import { formatBytes, type GitHubReleaseInfo, type ReleaseEntry } from '@/lib/github-releases';
 
@@ -16,19 +17,6 @@ function formatDate(iso: string | null, lang: 'id' | 'en'): string | null {
   } catch {
     return null;
   }
-}
-
-function renderInline(text: string): React.ReactNode[] {
-  const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
-  return tokens.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-      return <strong key={i}>{part.slice(2, -2)}</strong>;
-    }
-    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
-      return <code key={i}>{part.slice(1, -1)}</code>;
-    }
-    return <React.Fragment key={i}>{part}</React.Fragment>;
-  });
 }
 
 function ReleaseNotes({ body, compact = false }: { body: string | null; compact?: boolean }) {

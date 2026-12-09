@@ -6,7 +6,7 @@ import { Icon } from './Icon';
 import { useLanguage } from './LanguageProvider';
 import { LangToggle } from './LangToggle';
 
-/** Header, back link and footer shared by Privacy, Terms, Contact and Licenses. */
+/** Header, back link and footer shared by Privacy, Terms, Contact, Licenses and Developers. */
 export function DocShell({ children }: { children: React.ReactNode }) {
   const { t, lang } = useLanguage();
 
@@ -48,7 +48,7 @@ export function DocShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Privacy · Terms · Contact · Licenses: the same row on every page's footer. */
+/** Privacy · Terms · Contact · Licenses · Developers: the same row on every page's footer. */
 export function LegalLinks() {
   const { t, lang } = useLanguage();
   return (
@@ -56,7 +56,8 @@ export function LegalLinks() {
       <Link href={`/${lang}/privacy`}>{t.common.privacy}</Link> ·{' '}
       <Link href={`/${lang}/terms`}>{t.common.terms}</Link> ·{' '}
       <Link href={`/${lang}/contact`}>{t.common.contact}</Link> ·{' '}
-      <Link href={`/${lang}/licenses`}>{t.common.licenses}</Link>
+      <Link href={`/${lang}/licenses`}>{t.common.licenses}</Link> ·{' '}
+      <Link href={`/${lang}/developers`}>{t.common.developers}</Link>
     </span>
   );
 }
