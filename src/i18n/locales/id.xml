@@ -350,8 +350,8 @@
 
   <privacy>
     <title>Kebijakan privasi</title>
-    <updated>Berlaku sejak 3 Desember 2026 · Pengembang: fahrezone</updated>
-    <intro>Axtra MP adalah pemutar musik untuk file audio di HP-mu. Tidak ada akun, iklan, analitik, pelacak, atau pelapor crash, dan tidak ada data tentangmu atau musikmu yang dikirim kepada kami. Halaman ini menjelaskan sedikit hal yang keluar dari HP, kapan itu terjadi, dan cara mematikannya.</intro>
+    <updated>Berlaku sejak 9 Desember 2026 · Pengembang: fahrezone</updated>
+    <intro>Axtra MP adalah pemutar musik untuk file audio di HP-mu. Tidak ada akun, iklan, atau pelacak iklan, dan musikmu tidak pernah dikirim kepada kami. Yang kami terima bersifat teknis: laporan crash (menyala secara bawaan, bisa dimatikan) dan, hanya bila kamu menyalakannya, statistik pemakaian tanpa identitas. Halaman ini menjelaskan sedikit hal yang keluar dari HP, kapan itu terjadi, dan cara mematikannya.</intro>
 
     <onDevice>
       <heading>Data yang disimpan di HP</heading>
@@ -394,6 +394,18 @@
           <serviceNote> (Google Play services)</serviceNote>
           <data>Ke TV atau speaker di jaringan lokal: file lagu (lewat alamat acak lokal), judul, artis, album, dan cover. File lagu tidak dikirim ke internet.</data>
           <when>Hanya saat kamu memutar ke TV atau speaker Cast.</when>
+        </row>
+        <row>
+          <service>Firebase Crashlytics</service>
+          <serviceNote> (Google)</serviceNote>
+          <data>Jejak error (termasuk kode native), model HP, versi Android, versi dan edisi aplikasi, cara aplikasi dipasang, sisa memori dan penyimpanan, keadaan jalur suara (termasuk model DAC USB), dan ID instalasi acak. Tidak pernah judul, artis, file, folder, lirik, atau key terjemahan.</data>
+          <when>Setelah aplikasi crash atau macet, saat dibuka lagi. Menyala secara bawaan, bisa dimatikan di Lab › Tentang › Laporan crash.</when>
+        </row>
+        <row>
+          <service>Google Analytics for Firebase</service>
+          <serviceNote> (Google)</serviceNote>
+          <data>Layar yang dibuka, jalur suara yang memutar, model DAC USB, model HP, versi Android, versi aplikasi, negara (dari alamat IP), dan ID instance acak. Tanpa ID iklan atau sinyal iklan.</data>
+          <when>Hanya bila kamu menyalakan Lab › Tentang › Statistik pemakaian. Mati secara bawaan; mematikannya mereset ID instance.</when>
         </row>
       </rows>
       <googleNoteBefore>Setiap koneksi juga memperlihatkan alamat IP-mu ke layanan tujuan. Hasil lirik dan terjemahan disimpan di HP agar tidak diminta berulang kali. Penyedia terjemahan memproses teks sesuai ketentuan dan kebijakan privasinya sendiri, di bawah akun yang kamu buat di sana; Google Cast dan Google Play services mengikuti </googleNoteBefore>
@@ -455,6 +467,10 @@
         <body>Jika kamu menghubungi kami lewat formulir di situs ini, kami menerima topik, pesan, dan alamat email yang kamu isi untuk membalas. Data ini hanya dipakai untuk menangani tiketmu, tidak dijual, dan tidak dihubungkan dengan pemakaian aplikasi.</body>
       </section>
       <section>
+        <heading>Plugin jaringan</heading>
+        <body>Plugin jaringan adalah aplikasi terpisah dari penerbit lain, yang kamu pasang dan izinkan sendiri. Axtra berbicara dengannya hanya di dalam HP, dan hanya setelah kamu mengizinkannya. Yang diterima plugin: kata yang kamu cari di dalamnya, lagu yang kamu putar darinya, dan, hanya bila kamu menyalakannya untuk plugin itu, judul serta artis lagu di HP untuk mencari lagu yang mirip. Plugin tidak bisa melihat library, file, atau izin Axtra. Apa yang dilakukan plugin dengan data itu, dan layanan yang dijangkaunya, diatur oleh penerbitnya, bukan oleh kami. Lagu dari plugin diputar langsung dari alamat yang diberikannya, jadi server itu melihat alamat IP-mu. Untuk penyetaraan volume, Axtra mengunduh sebagian lagu jaringan untuk diukur di HP (sekitar 1 MB per lagu); di data seluler hanya bila "Ukur pakai data seluler" dinyalakan. Izin plugin bisa dicabut kapan saja di Folder musik › Jaringan.</body>
+      </section>
+      <section>
         <heading>Anak-anak</heading>
         <body>Axtra tidak ditujukan khusus untuk anak-anak dan tidak dengan sengaja mengumpulkan data pribadi siapa pun, termasuk anak-anak.</body>
       </section>
@@ -475,7 +491,7 @@
 
   <terms>
     <title>Persyaratan layanan</title>
-    <updated>Berlaku sejak 3 Desember 2026 · Pengembang: fahrezone</updated>
+    <updated>Berlaku sejak 9 Desember 2026 · Pengembang: fahrezone</updated>
     <intro>Dengan memasang atau memakai Axtra MP, kamu menyetujui persyaratan ini. Bahasanya sengaja dibuat sederhana; bila ada yang kurang jelas, tanyakan lewat halaman Kontak.</intro>
     <sections>
       <section>
@@ -497,6 +513,10 @@
       <section>
         <heading>Layanan pihak ketiga</heading>
         <body>Beberapa fitur memakai layanan pihak ketiga (LRCLIB, penyedia terjemahan, Google Cast, Maven Central) yang punya ketentuannya sendiri. Untuk penyedia terjemahan yang memakai key, akun, kuota, dan biayanya adalah tanggunganmu. Google (web) bukan API resmi dan bisa berhenti kapan saja. Kami tidak menjamin ketersediaan layanan-layanan ini.</body>
+      </section>
+      <section>
+        <heading>Plugin jaringan</heading>
+        <body>Plugin jaringan adalah aplikasi terpisah, dibuat dan ditandatangani oleh penerbitnya sendiri. Kami tidak membuat, meninjau, atau menjamin plugin, dan tidak bertanggung jawab atas plugin maupun layanan yang dijangkaunya. Ketentuan layanan itu adalah urusan penerbit plugin dan kamu; kamu bertanggung jawab memakainya sesuai ketentuan tersebut dan hukum yang berlaku. Axtra memanggil plugin hanya setelah kamu mengizinkannya, dan izin itu bisa dicabut kapan saja.</body>
       </section>
       <section>
         <heading>Fitur Lab dan keamanan pendengaran</heading>

@@ -350,8 +350,8 @@
 
   <privacy>
     <title>Privacy policy</title>
-    <updated>Effective 3 December 2026 · Developer: fahrezone</updated>
-    <intro>Axtra MP is a music player for the audio files on your phone. It has no accounts, ads, analytics, trackers or crash reporters, and sends nothing about you or your music to us. This page explains the few things that leave your phone, when they do, and how to turn them off.</intro>
+    <updated>Effective 9 December 2026 · Developer: fahrezone</updated>
+    <intro>Axtra MP is a music player for the audio files on your phone. It has no accounts, ads or ad trackers, and never sends your music to us. What we receive is technical: crash reports (on by default, can be turned off) and, only if you turn them on, usage statistics without identity. This page explains the few things that leave your phone, when they do, and how to turn them off.</intro>
 
     <onDevice>
       <heading>What stays on your phone</heading>
@@ -394,6 +394,18 @@
           <serviceNote> (Google Play services)</serviceNote>
           <data>To a TV or speaker on your local network: the song file (through a random local address), title, artist, album and cover. Song files are not sent over the internet.</data>
           <when>Only while you play to a TV or Cast speaker.</when>
+        </row>
+        <row>
+          <service>Firebase Crashlytics</service>
+          <serviceNote> (Google)</serviceNote>
+          <data>The error trace (native code included), phone model, Android version, app version and edition, how the app was installed, free memory and storage, the sound path's state (USB DAC model included), and a random installation ID. Never titles, artists, files, folders, lyrics or translation keys.</data>
+          <when>After the app crashes or freezes, when it is opened again. On by default; turn it off in Lab › About › Crash reports.</when>
+        </row>
+        <row>
+          <service>Google Analytics for Firebase</service>
+          <serviceNote> (Google)</serviceNote>
+          <data>Screens opened, the sound path playing, USB DAC model, phone model, Android version, app version, country (from the IP address), and a random instance ID. No advertising ID or ad signals.</data>
+          <when>Only if you turn on Lab › About › Usage statistics. Off by default; turning it off resets the instance ID.</when>
         </row>
       </rows>
       <googleNoteBefore>Every connection also shows your IP address to the service it reaches. Lyrics and translations are kept on the phone so they are not requested again. Translation services handle the text under their own terms and privacy policies, under the account you created there; Google Cast and Google Play services follow the </googleNoteBefore>
@@ -455,6 +467,10 @@
         <body>If you reach us through the form on this site, we receive the topic, your message and the email address you give for the reply. It is used only to handle your ticket, never sold, and never linked to how you use the app.</body>
       </section>
       <section>
+        <heading>Network plugins</heading>
+        <body>A network plugin is a separate app by another publisher, which you install and allow yourself. Axtra talks to it only inside your phone, and only once you allow it. What a plugin receives: what you search for in it, the songs you play from it, and, only if you turn it on for that plugin, the titles and artists of songs on your phone, to find similar ones. A plugin cannot see Axtra's library, files or permissions. What a plugin does with that data, and the service it reaches, are governed by its publisher, not by us. Songs from a plugin play straight from the address it gives, so that server sees your IP address. For volume matching, Axtra downloads part of a network song to measure it on the phone (about 1 MB per song); on mobile data only if "Measure on mobile data" is on. A plugin's approval can be revoked at any time in Music folders › Network.</body>
+      </section>
+      <section>
         <heading>Children</heading>
         <body>Axtra is not directed at children and does not knowingly collect personal data from anyone, including children.</body>
       </section>
@@ -475,7 +491,7 @@
 
   <terms>
     <title>Terms of service</title>
-    <updated>Effective 3 December 2026 · Developer: fahrezone</updated>
+    <updated>Effective 9 December 2026 · Developer: fahrezone</updated>
     <intro>By installing or using Axtra MP you agree to these terms. They are kept plain on purpose; if anything is unclear, ask on the Contact page.</intro>
     <sections>
       <section>
@@ -497,6 +513,10 @@
       <section>
         <heading>Third-party services</heading>
         <body>Some features use third-party services (LRCLIB, translation services, Google Cast, Maven Central) with their own terms. For translation services that use a key, the account, quota and costs are yours. Google (web) is not an official API and may stop at any time. We do not guarantee the availability of these services.</body>
+      </section>
+      <section>
+        <heading>Network plugins</heading>
+        <body>A network plugin is a separate app, made and signed by its own publisher. We do not make, review or vouch for plugins, and are not responsible for a plugin or the service it reaches. That service's terms are between the plugin's publisher and you; you are responsible for using it within those terms and the law. Axtra calls a plugin only once you allow it, and that approval can be revoked at any time.</body>
       </section>
       <section>
         <heading>Lab features and hearing safety</heading>
