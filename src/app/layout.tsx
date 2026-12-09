@@ -3,7 +3,7 @@ import localFont from 'next/font/local';
 import React from 'react';
 import { SeasonalEffect } from '@/components/SeasonalEffect';
 import { ThemeProvider } from '@/components/ThemeProvider';
-import { getLocale } from '@/i18n/xml';
+import { buildPageMetadata, getMetadataBase } from '@/lib/metadata';
 import { PALETTE } from '@/lib/palette';
 import './globals.css';
 
@@ -14,27 +14,12 @@ const inter = localFont({
   variable: '--font-inter',
 });
 
-function getMetadataBase(): URL {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicit) return new URL(explicit);
-  const vercel = process.env.VERCEL_URL?.trim();
-  if (vercel) return new URL(`https://${vercel}`);
-  return new URL('http://localhost:3000');
-}
-
 export async function generateMetadata(): Promise<Metadata> {
-  const t = getLocale('id');
   return {
     metadataBase: getMetadataBase(),
-    title: t.meta.title,
-    description: t.meta.desc,
+    ...buildPageMetadata('home', 'id', { path: '/' }),
     icons: {
       icon: '/icon.png',
-    },
-    openGraph: {
-      title: t.meta.title,
-      description: t.meta.og,
-      images: ['/icon.png'],
     },
   };
 }

@@ -2,14 +2,11 @@ import type { Metadata } from 'next';
 import React from 'react';
 import { LanguageProvider } from '@/components/LanguageProvider';
 import { PrivacyView } from '@/components/PrivacyView';
-import { getLocale, getLocaleBundle } from '@/i18n/xml';
+import { getLocaleBundle } from '@/i18n/xml';
+import { buildPageMetadata } from '@/lib/metadata';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = getLocale('id');
-  return {
-    title: t.meta.privacyTitle,
-    description: t.meta.privacyDesc,
-  };
+  return buildPageMetadata('privacy', 'id', { path: '/privacy' });
 }
 
 export default function PrivacyPage() {
