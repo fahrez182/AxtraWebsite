@@ -72,7 +72,7 @@ interface Star {
 }
 
 interface SkyCanvasProps {
-  variant: 'hero' | 'phone';
+  variant: 'hero' | 'phone' | 'status';
   id?: string;
 }
 
@@ -120,6 +120,7 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
 
     const computeHorizon = (W: number, H: number): number => {
       if (variant === 'phone') return H * 0.42;
+      if (variant === 'status') return Math.max(240, H - 2);
       const phone = document.querySelector('.phone');
       const copy = document.querySelector('.hero .copy');
       const rectTop = canvas.getBoundingClientRect().top;
@@ -136,11 +137,11 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
       const bodyScale = variant === 'phone' ? 0.6 : wide ? 1 : 0.78;
       let bx = p.bx;
       let by = p.by;
-      if (variant === 'hero') {
+      if (variant === 'hero' || variant === 'status') {
         if (p.body === 'moon') {
           if (wide) {
-            bx = 0.56;
-            by = 0.2;
+            bx = variant === 'status' ? 0.78 : 0.56;
+            by = variant === 'status' ? 0.24 : 0.2;
           } else {
             return { cx: W * 0.86, cy: Math.min(hor * 0.21, 102), r: p.br * bodyScale };
           }

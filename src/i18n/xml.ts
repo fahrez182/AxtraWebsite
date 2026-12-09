@@ -155,6 +155,8 @@ function parseLocaleFile(lang: Lang): LocaleData {
       licensesDesc: str(root.meta.licensesDesc),
       developersTitle: str(root.meta.developersTitle),
       developersDesc: str(root.meta.developersDesc),
+      notFoundTitle: str(root.meta.notFoundTitle),
+      notFoundDesc: str(root.meta.notFoundDesc),
     },
     common: {
       soon: str(root.common.soon),
@@ -382,6 +384,20 @@ function parseLocaleFile(lang: Lang): LocaleData {
       licenseBody: str(root.developers.licenseBody),
       moreHeading: str(root.developers.moreHeading),
       moreBody: str(root.developers.moreBody),
+    },
+    status: {
+      notFoundKicker: str(root.status.notFoundKicker),
+      notFoundTitle: str(root.status.notFoundTitle),
+      notFoundBody: str(root.status.notFoundBody),
+      pathLabel: str(root.status.pathLabel),
+      quickLinksLabel: str(root.status.quickLinksLabel),
+      errorKicker: str(root.status.errorKicker),
+      errorTitle: str(root.status.errorTitle),
+      errorBody: str(root.status.errorBody),
+      tryAgain: str(root.status.tryAgain),
+      reportIssue: str(root.status.reportIssue),
+      digestLabel: str(root.status.digestLabel),
+      loadingLabel: str(root.status.loadingLabel),
     },
   };
 }

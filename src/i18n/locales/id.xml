@@ -14,6 +14,8 @@
     <licensesDesc>Pustaka sumber terbuka, font, dan komponen yang digunakan oleh situs Axtra MP.</licensesDesc>
     <developersTitle>Untuk pengembang — Axtra MP</developersTitle>
     <developersDesc>SDK plugin jaringan Axtra MP: cara kerja, cara mulai dengan Kotlin atau Java, dan batasnya.</developersDesc>
+    <notFoundTitle>404 · Halaman tidak ditemukan — Axtra MP</notFoundTitle>
+    <notFoundDesc>Halaman yang kamu cari tidak ada atau sudah dipindahkan.</notFoundDesc>
   </meta>
 
   <common>
@@ -695,4 +697,18 @@
     <moreHeading>Selengkapnya</moreHeading>
     <moreBody>Kode SDK, plugin contoh, dan panduan lengkap (format kabel, versi, ikon, kunci penandatangan, R8) ada di</moreBody>
   </developers>
+  <status>
+    <notFoundKicker>404 · Jalur kosong</notFoundKicker>
+    <notFoundTitle>Halaman ini tidak ditemukan.</notFoundTitle>
+    <notFoundBody>Tautannya mungkin sudah berubah, salah ketik, atau memang tidak pernah ada di sini. Coba balik ke beranda atau pilih halaman di bawah.</notFoundBody>
+    <pathLabel>Alamat</pathLabel>
+    <quickLinksLabel>Halaman lain</quickLinksLabel>
+    <errorKicker>500 · Sinyal terputus</errorKicker>
+    <errorTitle>Ada gangguan di sisi kami.</errorTitle>
+    <errorBody>Halaman gagal dimuat karena kesalahan tak terduga. Coba muat ulang sebentar lagi, atau laporkan kalau terus berulang.</errorBody>
+    <tryAgain>Coba lagi</tryAgain>
+    <reportIssue>Laporkan masalah</reportIssue>
+    <digestLabel>Kode referensi</digestLabel>
+    <loadingLabel>Memuat halaman…</loadingLabel>
+  </status>
 </locale>

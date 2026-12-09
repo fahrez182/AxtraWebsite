@@ -16,7 +16,7 @@ interface Props {
   bundle: LocaleBundle;
   initialLang?: Lang;
   /** Which page sets the document title; the legal pages, Contact, and Licenses have their own. */
-  page?: 'home' | 'privacy' | 'terms' | 'contact' | 'licenses' | 'developers';
+  page?: 'home' | 'privacy' | 'terms' | 'contact' | 'licenses' | 'developers' | 'notFound';
   children: React.ReactNode;
 }
 
@@ -70,6 +70,7 @@ export function LanguageProvider({ bundle, initialLang = 'id', page = 'home', ch
       contact: data.meta.contactTitle,
       licenses: data.meta.licensesTitle,
       developers: data.meta.developersTitle,
+      notFound: data.meta.notFoundTitle,
     };
     document.title = titles[page];
   }, [bundle, page, lang]);

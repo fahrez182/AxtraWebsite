@@ -14,6 +14,8 @@
     <licensesDesc>Open-source libraries, fonts, and components used by the Axtra MP website.</licensesDesc>
     <developersTitle>For developers — Axtra MP</developersTitle>
     <developersDesc>The Axtra MP network plugin SDK: how it works, getting started in Kotlin or Java, and its limits.</developersDesc>
+    <notFoundTitle>404 · Page not found — Axtra MP</notFoundTitle>
+    <notFoundDesc>The page you are looking for does not exist or has moved.</notFoundDesc>
   </meta>
 
   <common>
@@ -695,4 +697,18 @@
     <moreHeading>More</moreHeading>
     <moreBody>The SDK's code, the sample plugin and the full guide (wire format, versions, icons, signing keys, R8) are at</moreBody>
   </developers>
+  <status>
+    <notFoundKicker>404 · Missing path</notFoundKicker>
+    <notFoundTitle>This page could not be found.</notFoundTitle>
+    <notFoundBody>The link may have moved, been mistyped, or never existed here. Head back home or pick another page below.</notFoundBody>
+    <pathLabel>Path</pathLabel>
+    <quickLinksLabel>Other pages</quickLinksLabel>
+    <errorKicker>500 · Signal interrupted</errorKicker>
+    <errorTitle>Something went wrong on our side.</errorTitle>
+    <errorBody>This page failed to load due to an unexpected error. Try reloading in a moment, or let us know if it keeps happening.</errorBody>
+    <tryAgain>Try again</tryAgain>
+    <reportIssue>Report issue</reportIssue>
+    <digestLabel>Reference ID</digestLabel>
+    <loadingLabel>Loading page…</loadingLabel>
+  </status>
 </locale>

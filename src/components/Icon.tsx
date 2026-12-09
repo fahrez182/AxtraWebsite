@@ -70,6 +70,15 @@ const ICONS: Record<string, string[]> = {
   chevronDown: ['M6 9l6 6 6-6'],
   arrowUpRight: ['M7 17L17 7', 'M9 7h8v8'],
   arrowLeft: ['M19 12H5', 'M11 6l-6 6 6 6'],
+  refresh: [
+    'M20 11a8 8 0 1 0 2 5.3',
+    'M20 4v7h-7',
+  ],
+  home: [
+    'M3.5 10.5L12 3.5l8.5 7',
+    'M6 9.5V20h12V9.5',
+    'M10 20v-5.5h4V20',
+  ],
 };
 
 interface IconProps {

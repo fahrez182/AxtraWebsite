@@ -70,6 +70,8 @@ export interface LocaleData {
     licensesDesc: string;
     developersTitle: string;
     developersDesc: string;
+    notFoundTitle: string;
+    notFoundDesc: string;
   };
   common: {
     soon: string;
@@ -285,6 +287,20 @@ export interface LocaleData {
     licenseBody: string;
     moreHeading: string;
     moreBody: string;
+  };
+  status: {
+    notFoundKicker: string;
+    notFoundTitle: string;
+    notFoundBody: string;
+    pathLabel: string;
+    quickLinksLabel: string;
+    errorKicker: string;
+    errorTitle: string;
+    errorBody: string;
+    tryAgain: string;
+    reportIssue: string;
+    digestLabel: string;
+    loadingLabel: string;
   };
 }
 
