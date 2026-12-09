@@ -353,6 +353,9 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
       x.setTransform(d, 0, 0, d, 0, 0);
 
       const hor = computeHorizon(W, H);
+      if (variant !== 'phone') {
+        canvas.dataset.horizon = String(Math.round(hor));
+      }
       const tr = transitionRef.current;
       const rawP = reduced || tr.from === tr.to ? 1 : Math.min(1, (now - tr.start) / TRANSITION_MS);
       const mix = easeInOutCubic(rawP);
@@ -369,7 +372,8 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
       const baseCol = lerpHex(pFrom.base, pTo.base, mix);
       const accCol = lerpHex(pFrom.acc, pTo.acc, mix);
 
-      // Sky gradient + ground base
+      // Sky gradient + ground base (transparent below horizon on hero/status so OceanBackdrop shines through)
+      x.clearRect(0, 0, W, H);
       const g = x.createLinearGradient(0, 0, 0, hor);
       g.addColorStop(0, topCol);
       g.addColorStop(0.55, midCol);
@@ -377,8 +381,10 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
       x.fillStyle = g;
       x.fillRect(0, 0, W, hor);
 
-      x.fillStyle = baseCol;
-      x.fillRect(0, hor, W, H - hor);
+      if (variant === 'phone') {
+        x.fillStyle = baseCol;
+        x.fillRect(0, hor, W, H - hor);
+      }
 
       const t = (now - t0) / 1000 + 40;
       const wide = window.innerWidth > 860;
@@ -449,11 +455,17 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
 
       x.restore();
 
-      // Horizon glow + hairline
+      // Horizon glow (clipped above horizon on hero/status so it never hard-clips at .hero bottom;
+      // the downward water bloom is drawn seamlessly by OceanBackdrop)
       const glow = x.createRadialGradient(W / 2, hor, 0, W / 2, hor, W * 0.55);
       glow.addColorStop(0, accCol + '66');
       glow.addColorStop(1, accCol + '00');
       x.save();
+      if (variant !== 'phone') {
+        x.beginPath();
+        x.rect(0, 0, W, hor);
+        x.clip();
+      }
       x.translate(0, hor);
       x.scale(1, 0.2);
       x.translate(0, -hor);

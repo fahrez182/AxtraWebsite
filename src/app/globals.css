@@ -1582,6 +1582,20 @@ footer a:hover { color: var(--text); }
   word-break: break-word;
 }
 
+/* Scroll-reactive ocean backdrop (surface shimmer -> mid light shafts -> seabed reef) */
+.ocean-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.site-content {
+  position: relative;
+  z-index: 1;
+}
+
 /* Seasonal particle overlay (Winter snow / Spring petals) */
 .seasonal-canvas {
   position: fixed;
