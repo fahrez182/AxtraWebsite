@@ -1,33 +1,35 @@
 'use client';
 
 import React, { useState } from 'react';
-import { GRADLE, MANIFEST, SDK_REPO, SOURCE, type SourceLang } from '@/lib/sdk-snippets';
+import { GRADLE, MANIFEST, SDK_REPO, SOURCE, type GradleLang, type SourceLang } from '@/lib/sdk-snippets';
 import { DocShell } from './DocShell';
 import { renderInline } from './Inline';
 import { useLanguage } from './LanguageProvider';
 
-const TAB_LABELS: Record<SourceLang, string> = { kotlin: 'Kotlin', java: 'Java' };
+const SOURCE_LABELS: Record<SourceLang, string> = { kotlin: 'Kotlin', java: 'Java' };
+const GRADLE_LABELS: Record<GradleLang, string> = { kts: 'Kotlin DSL', groovy: 'Groovy' };
 
-/** One snippet in Kotlin or Java: the reader's pick, Kotlin first. */
-function SourceTabs() {
-  const [shown, setShown] = useState<SourceLang>('kotlin');
+/** One snippet in the reader's pick of languages, the first one shown first. */
+function CodeTabs<K extends string>({ code, labels }: { code: Record<K, string>; labels: Record<K, string> }) {
+  const keys = Object.keys(code) as K[];
+  const [shown, setShown] = useState<K>(keys[0]);
   return (
     <div className="codetabs">
       <div className="codetabs-bar" role="tablist">
-        {(Object.keys(SOURCE) as SourceLang[]).map((l) => (
+        {keys.map((k) => (
           <button
-            key={l}
+            key={k}
             type="button"
             role="tab"
-            aria-selected={shown === l}
-            className={shown === l ? 'on' : undefined}
-            onClick={() => setShown(l)}
+            aria-selected={shown === k}
+            className={shown === k ? 'on' : undefined}
+            onClick={() => setShown(k)}
           >
-            {TAB_LABELS[l]}
+            {labels[k]}
           </button>
         ))}
       </div>
-      <pre className="code" role="tabpanel">{SOURCE[shown]}</pre>
+      <pre className="code" role="tabpanel">{code[shown]}</pre>
     </div>
   );
 }
@@ -75,9 +77,9 @@ export function DevelopersView() {
 
         <h2>{D.startHeading}</h2>
         <p>{D.startDeps}</p>
-        <pre className="code">{GRADLE}</pre>
+        <CodeTabs code={GRADLE} labels={GRADLE_LABELS} />
         <p>{renderInline(D.startSource)}</p>
-        <SourceTabs />
+        <CodeTabs code={SOURCE} labels={SOURCE_LABELS} />
         <p>{D.startManifest}</p>
         <pre className="code">{MANIFEST}</pre>
         <p>{renderInline(D.startTry)}</p>

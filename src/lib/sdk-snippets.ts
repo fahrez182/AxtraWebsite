@@ -2,11 +2,29 @@
 
 export const SDK_REPO = 'https://github.com/fahrez182/axtra-network';
 
-export const GRADLE = `// settings.gradle.kts
-repositories { maven("https://jitpack.io") }
+/** The dependency, in a build's own script language: Kotlin DSL or Groovy. */
+export const GRADLE = {
+  kts: `// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories { maven("https://jitpack.io") }
+}
 
 // your plugin's build.gradle.kts
-implementation("com.github.fahrez182:axtra-network:1.0.0")`;
+dependencies {
+    implementation("com.github.fahrez182:axtra-network:1.0.0")
+}`,
+  groovy: `// settings.gradle
+dependencyResolutionManagement {
+    repositories { maven { url 'https://jitpack.io' } }
+}
+
+// your plugin's build.gradle
+dependencies {
+    implementation 'com.github.fahrez182:axtra-network:1.0.0'
+}`,
+} as const;
+
+export type GradleLang = keyof typeof GRADLE;
 
 export const SOURCE = {
   kotlin: `class MyServerProvider : NetworkSourceProvider() {
