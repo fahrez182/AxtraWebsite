@@ -683,7 +683,7 @@
     <startDeps>Tambahkan SDK dari JitPack:</startDeps>
     <startSource>Tulis source-nya, lalu sajikan lewat provider. Kotlin mengimplementasikan `NetworkSource` (panggilan `suspend`); Java mengimplementasikan `BlockingNetworkSource` (method biasa), dibungkus `NetworkSources.blocking(...)`.</startSource>
     <startManifest>Deklarasikan provider di manifest:</startManifest>
-    <startTry>Pasang APK-nya di samping Axtra MP, buka **Folder → Jaringan**, ketuk plugin-mu, lalu **Izinkan**. Modul `sample/` di repositori SDK adalah plugin lengkap sekitar 60 baris; mulailah dari situ.</startTry>
+    <startTry>Pasang APK-nya di samping Axtra MP, buka **Folder → Jaringan**, ketuk plugin-mu, lalu **Izinkan**. Modul `sample/` di repositori SDK adalah plugin lengkap: provider sekitar 60 baris, plus layar yang opsional; mulailah dari situ.</startTry>
     <limitsHeading>Batas yang dijaga Axtra</limitsHeading>
     <limits>
       <row><what>Alamat putar, lagu, tautan</what><limit>15 detik untuk menjawab</limit></row>
