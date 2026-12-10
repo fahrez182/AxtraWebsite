@@ -9,6 +9,13 @@ import { useLanguage } from './LanguageProvider';
 const SOURCE_LABELS: Record<SourceLang, string> = { kotlin: 'Kotlin', java: 'Java' };
 const GRADLE_LABELS: Record<GradleLang, string> = { kts: 'Kotlin DSL', groovy: 'Groovy' };
 
+/** The SDK repository's documents, each under its label in this page's language. */
+const DOCS = [
+  ['docs/plugin-guide.md', 'docGuide'],
+  ['docs/reference.md', 'docReference'],
+  ['docs/troubleshooting.md', 'docTroubleshooting'],
+] as const;
+
 /** One snippet in the reader's pick of languages, the first one shown first. */
 function CodeTabs<K extends string>({ code, labels }: { code: Record<K, string>; labels: Record<K, string> }) {
   const keys = Object.keys(code) as K[];
@@ -84,6 +91,13 @@ export function DevelopersView() {
         <pre className="code">{MANIFEST}</pre>
         <p>{renderInline(D.startTry)}</p>
 
+        <h2>{D.versionsHeading}</h2>
+        <ul>
+          {D.versions.map((item) => (
+            <li key={item}>{renderInline(item)}</li>
+          ))}
+        </ul>
+
         <h2>{D.limitsHeading}</h2>
         <div className="table-wrap">
           <table>
@@ -107,8 +121,17 @@ export function DevelopersView() {
           <a href={SDK_REPO} target="_blank" rel="noopener noreferrer">
             github.com/fahrez182/axtra-network
           </a>
-          .
+          :
         </p>
+        <ul>
+          {DOCS.map(([file, label]) => (
+            <li key={file}>
+              <a href={`${SDK_REPO}/blob/main/${file}`} target="_blank" rel="noopener noreferrer">
+                {D[label]}
+              </a>
+            </li>
+          ))}
+        </ul>
       </article>
     </DocShell>
   );

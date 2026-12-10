@@ -375,6 +375,8 @@ function parseLocaleFile(lang: Lang): LocaleData {
       startSource: str(root.developers.startSource),
       startManifest: str(root.developers.startManifest),
       startTry: str(root.developers.startTry),
+      versionsHeading: str(root.developers.versionsHeading),
+      versions: parseItems(root.developers.versions),
       limitsHeading: str(root.developers.limitsHeading),
       limits: asArray<Record<string, unknown>>(root.developers.limits.row).map((r) => ({
         what: str(r.what),
@@ -384,6 +386,9 @@ function parseLocaleFile(lang: Lang): LocaleData {
       licenseBody: str(root.developers.licenseBody),
       moreHeading: str(root.developers.moreHeading),
       moreBody: str(root.developers.moreBody),
+      docGuide: str(root.developers.docGuide),
+      docReference: str(root.developers.docReference),
+      docTroubleshooting: str(root.developers.docTroubleshooting),
     },
     status: {
       notFoundKicker: str(root.status.notFoundKicker),

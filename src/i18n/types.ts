@@ -281,12 +281,17 @@ export interface LocaleData {
     startSource: string;
     startManifest: string;
     startTry: string;
+    versionsHeading: string;
+    versions: string[];
     limitsHeading: string;
     limits: { what: string; limit: string }[];
     licenseHeading: string;
     licenseBody: string;
     moreHeading: string;
     moreBody: string;
+    docGuide: string;
+    docReference: string;
+    docTroubleshooting: string;
   };
   status: {
     notFoundKicker: string;

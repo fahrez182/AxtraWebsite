@@ -678,7 +678,7 @@
   </licenses>
   <developers>
     <title>Untuk pengembang</title>
-    <updated>SDK 1.0.0 · protokol 1 · Apache-2.0</updated>
+    <updated>SDK 0.1.0 · versionCode 10 · Apache-2.0</updated>
     <intro>
       <item>Axtra MP bisa memutar lagu dari layanan jaringan lewat **plugin**: aplikasi Android terpisah, dari penerbit mana pun, ditandatangani dengan kuncinya sendiri. Contohnya server musikmu sendiri, folder cloud, atau sebuah katalog. Lagunya diputar di pemutar Axtra, lewat jalur suara, cache, dan penyetaraan volume yang sama dengan lagu di HP.</item>
       <item>Axtra tidak membuat, meninjau, atau menjamin plugin. Penerbit plugin bertanggung jawab atas layanan yang dijangkaunya dan atas ketentuan layanan itu.</item>
@@ -694,7 +694,8 @@
     <colCannot>Plugin tidak bisa</colCannot>
     <abilities>
       <row><can>Menjawab pencarian, daftar, artis, dan "lagu seperti ini"</can><cannot>Menjalankan kode di dalam Axtra</cannot></row>
-      <row><can>Memberi alamat `https` untuk memutar lagu</can><cannot>Membuat Axtra membuka file di HP (`file:`, `content:`)</cannot></row>
+      <row><can>Memberi alamat untuk memutar lagu: `https`, atau `http` di jaringan rumah; satu file, atau segmen HLS atau DASH</can><cannot>Membuat Axtra membuka file di HP (`file:`, `content:`), atau memutar audio terkunci (DRM)</cannot></row>
+      <row><can>Memberi lirik, detail, dan kenyaringan lagu, serta menawarkan lagu untuk Temuan di Axtra</can><cannot>Mengatur layar Axtra: rak, urutan, dan label tetap milik Axtra</cannot></row>
       <row><can>Memakai jaringan, akun, dan pengaturannya sendiri</can><cannot>Melihat library, lagu lain di HP, atau izin Axtra</cannot></row>
       <row><can>Memilih nama dan ikonnya</can><cannot>Menyembunyikan nama paket atau penerbitnya</cannot></row>
     </abilities>
@@ -704,18 +705,27 @@
     <startSource>Tulis source-nya, lalu sajikan lewat provider. Kotlin mengimplementasikan `NetworkSource` (panggilan `suspend`); Java mengimplementasikan `BlockingNetworkSource` (method biasa), dibungkus `NetworkSources.blocking(...)`.</startSource>
     <startManifest>Deklarasikan provider di manifest:</startManifest>
     <startTry>Pasang APK-nya di samping Axtra MP, buka **Folder → Jaringan**, ketuk plugin-mu, lalu **Izinkan**. Modul `sample/` di repositori SDK adalah plugin lengkap: provider sekitar 60 baris, plus layar yang opsional; mulailah dari situ.</startTry>
+    <versionsHeading>Versi</versionsHeading>
+    <versions>
+      <item>SDK punya `versionCode` dan `versionName`, seperti sebuah app. Kodenya adalah nama versi sebagai angka: 0.1.0 = 10, 0.1.1 = 11, 1.2.3 = 123. SDK menuliskan keduanya ke APK-mu; kamu tidak menulis versi apa pun.</item>
+      <item>Plugin yang lebih baru atau lebih lama dari Axtra di HP tetap jalan, masing-masing tanpa yang belum dimiliki pihak lain. Plugin butuh Axtra yang lebih baru hanya bila pembuatnya menyatakannya, lewat `frb.axtra.network.minVersionCode`.</item>
+      <item>Pendengar melihat versi SDK plugin di sheet-nya, di samping versi milik Axtra.</item>
+    </versions>
     <limitsHeading>Batas yang dijaga Axtra</limitsHeading>
     <limits>
-      <row><what>Alamat putar, lagu, tautan</what><limit>15 detik untuk menjawab</limit></row>
-      <row><what>Pencarian dan daftar</what><limit>30 detik untuk menjawab</limit></row>
+      <row><what>Alamat putar, lagu, tautan, lirik</what><limit>15 detik untuk menjawab</limit></row>
+      <row><what>Pencarian, daftar, lagu mirip, feed</what><limit>30 detik untuk menjawab</limit></row>
       <row><what>Panggilan menunggu sekaligus</what><limit>4 per plugin</limit></row>
       <row><what>Baris per jawaban</what><limit>200 (sebuah daftar: 5000 lagu)</limit></row>
-      <row><what>Satu jawaban</what><limit>di bawah ~1 MB</limit></row>
+      <row><what>Satu jawaban</what><limit>16 MB (jawaban besar menyeberang lewat pipe, otomatis)</limit></row>
     </limits>
     <licenseHeading>Lisensi</licenseHeading>
     <licenseBody>SDK berlisensi Apache 2.0. Plugin boleh memakai lisensi apa pun miliknya sendiri, tertutup maupun terbuka.</licenseBody>
     <moreHeading>Selengkapnya</moreHeading>
-    <moreBody>Kode SDK, plugin contoh, dan panduan lengkap (format kabel, versi, ikon, kunci penandatangan, R8) ada di</moreBody>
+    <moreBody>Kode SDK, plugin contoh, dan dokumentasi lengkapnya ada di</moreBody>
+    <docGuide>Panduan plugin: dari provider pertama sampai stream, versi, tanda tangan, dan pengujian</docGuide>
+    <docReference>Referensi API: setiap tipe, field, panggilan, dan kunci meta-data</docReference>
+    <docTroubleshooting>Pemecahan masalah: plugin tak terdaftar, lagu yang tak mau diputar</docTroubleshooting>
   </developers>
   <status>
     <notFoundKicker>404 · Jalur kosong</notFoundKicker>

@@ -678,7 +678,7 @@
   </licenses>
   <developers>
     <title>For developers</title>
-    <updated>SDK 1.0.0 · protocol 1 · Apache-2.0</updated>
+    <updated>SDK 0.1.0 · versionCode 10 · Apache-2.0</updated>
     <intro>
       <item>Axtra MP can play songs from network services through **plugins**: separate Android apps, from any publisher, signed with their own key. Your own music server, a cloud folder, a catalogue. The songs play in Axtra's player, through the same audio path, cache and loudness matching as the songs on the phone.</item>
       <item>Axtra does not make, review or vouch for plugins. A plugin's publisher answers for the service it reaches and for that service's terms.</item>
@@ -694,7 +694,8 @@
     <colCannot>A plugin cannot</colCannot>
     <abilities>
       <row><can>Answer searches, lists, artists and "songs like this one"</can><cannot>Run code inside Axtra</cannot></row>
-      <row><can>Give an `https` address to play a song from</can><cannot>Make Axtra open files on the phone (`file:`, `content:`)</cannot></row>
+      <row><can>Give an address to play a song from: `https`, or `http` on the home network; one file, or HLS or DASH segments</can><cannot>Make Axtra open files on the phone (`file:`, `content:`), or play locked (DRM) audio</cannot></row>
+      <row><can>Give a song's lyrics, details and loudness, and offer songs for Axtra's mood mix</can><cannot>Arrange Axtra's screens: shelves, order and labels are Axtra's own</cannot></row>
       <row><can>Use its own network, accounts and settings</can><cannot>See the Library, the phone's other songs or Axtra's permissions</cannot></row>
       <row><can>Choose its name and icon</can><cannot>Hide its package name or publisher</cannot></row>
     </abilities>
@@ -704,18 +705,27 @@
     <startSource>Write the source, then serve it through a provider. In Kotlin, implement `NetworkSource` (`suspend` calls); in Java, implement `BlockingNetworkSource` (plain methods), wrapped in `NetworkSources.blocking(...)`.</startSource>
     <startManifest>Declare the provider in the manifest:</startManifest>
     <startTry>Install the APK beside Axtra MP, open **Folder → Network**, tap your plugin, then **Allow**. The `sample/` module in the SDK repository is a complete plugin: a provider of about 60 lines, plus an optional screen; start from it.</startTry>
+    <versionsHeading>Versions</versionsHeading>
+    <versions>
+      <item>The SDK has a `versionCode` and a `versionName`, as an app does. The code is the name as a number: 0.1.0 is 10, 0.1.1 is 11, 1.2.3 is 123. The SDK writes both into your APK; you write no version.</item>
+      <item>A plugin newer or older than the Axtra on the phone still works, each side without what the other lacks. A plugin needs a newer Axtra only when its maker says so, in `frb.axtra.network.minVersionCode`.</item>
+      <item>The listener sees a plugin's SDK version in its sheet, beside Axtra's.</item>
+    </versions>
     <limitsHeading>Limits Axtra enforces</limitsHeading>
     <limits>
-      <row><what>Stream address, song, link</what><limit>15 seconds to answer</limit></row>
-      <row><what>Search and lists</what><limit>30 seconds to answer</limit></row>
+      <row><what>Stream address, song, link, lyrics</what><limit>15 seconds to answer</limit></row>
+      <row><what>Search, lists, similar songs, feed</what><limit>30 seconds to answer</limit></row>
       <row><what>Calls waiting at once</what><limit>4 per plugin</limit></row>
       <row><what>Rows per answer</what><limit>200 (a list: 5000 songs)</limit></row>
-      <row><what>One answer</what><limit>under ~1 MB</limit></row>
+      <row><what>One answer</what><limit>16 MB (a big one crosses by pipe, on its own)</limit></row>
     </limits>
     <licenseHeading>Licence</licenseHeading>
     <licenseBody>The SDK is licensed under Apache 2.0. A plugin may use any licence of its own, closed or open.</licenseBody>
     <moreHeading>More</moreHeading>
-    <moreBody>The SDK's code, the sample plugin and the full guide (wire format, versions, icons, signing keys, R8) are at</moreBody>
+    <moreBody>The SDK's code, the sample plugin and the full documentation are at</moreBody>
+    <docGuide>Plugin guide: from the first provider to streams, versions, signing and testing</docGuide>
+    <docReference>API reference: every type, field, call and meta-data key</docReference>
+    <docTroubleshooting>Troubleshooting: a plugin not listed, a song that does not play</docTroubleshooting>
   </developers>
   <status>
     <notFoundKicker>404 · Missing path</notFoundKicker>
