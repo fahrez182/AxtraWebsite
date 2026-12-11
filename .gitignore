@@ -6,6 +6,8 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 /AxtraWebsite
+/Axtra-Plugin-BE
+/Axtra-Plugin-BE/*
 
 .vercel
 .env*
