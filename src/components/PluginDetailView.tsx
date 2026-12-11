@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { formatBytes } from '@/lib/github-releases';
 import { pickLocalized, type PluginDetail } from '@/lib/plugin-registry';
 import { DocShell } from './DocShell';
@@ -38,6 +38,11 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
   const publishedDate = formatDate(release.publishedAt, lang);
 
   const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    const ver = release.tagName ? ` (${release.tagName})` : '';
+    document.title = `${plugin.name}${ver} — Axtra MP`;
+  }, [plugin.name, release.tagName, lang]);
 
   const initials = plugin.name
     .split(/\s+/)

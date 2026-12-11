@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { formatBytes } from '@/lib/github-releases';
 import {
+  getPluginPath,
   pickLocalized,
   type PluginCatalogResponse,
   type PluginSummary,
@@ -245,17 +246,18 @@ export function PluginsView({ catalog }: PluginsViewProps) {
               const categoryLabel = pickLocalized(plugin.categoryLabel, lang);
               const apk = plugin.latestRelease?.primaryApk ?? null;
               const versionTag = plugin.latestRelease?.tagName ?? null;
+              const detailHref = getPluginPath(plugin, lang);
 
               return (
                 <article className="plugin-card" key={plugin.id}>
                   <div className="plugin-card-top">
-                    <Link className="plugin-avatar-link" href={`/${lang}/plugins/${plugin.id}`}>
+                    <Link className="plugin-avatar-link" href={detailHref}>
                       <PluginAvatar plugin={plugin} />
                     </Link>
                     <div className="plugin-card-title">
                       <div className="plugin-card-row">
                         <h2>
-                          <Link href={`/${lang}/plugins/${plugin.id}`}>{plugin.name}</Link>
+                          <Link href={detailHref}>{plugin.name}</Link>
                         </h2>
                         {versionTag ? (
                           <span className="plugin-ver">{versionTag}</span>
@@ -332,7 +334,7 @@ export function PluginsView({ catalog }: PluginsViewProps) {
                     )}
                     <Link
                       className="btn-ghost plugin-btn"
-                      href={`/${lang}/plugins/${plugin.id}`}
+                      href={detailHref}
                     >
                       <span>{P.details}</span>
                     </Link>

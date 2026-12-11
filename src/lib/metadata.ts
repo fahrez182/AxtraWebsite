@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import type { Lang } from '@/i18n/types';
 import { getLocale } from '@/i18n/xml';
+import {
+  getPluginOwnerSlug,
+  pickLocalized,
+  type PluginDetail,
+} from '@/lib/plugin-registry';
 
 export type PageKey =
   | 'home'
@@ -166,6 +171,58 @@ export function buildPageMetadata(
       card: 'summary_large_image',
       title,
       description: ogDescription,
+      images: [ogImageUrl],
+    },
+  };
+}
+
+export function buildPluginDetailMetadata(
+  plugin: PluginDetail,
+  lang: Lang,
+  options: BuildPageMetadataOptions = {}
+): Metadata {
+  const ownerSlug = getPluginOwnerSlug(plugin);
+  const versionSuffix = plugin.release.tagName ? ` (${plugin.release.tagName})` : '';
+  const title = `${plugin.name}${versionSuffix} — Axtra MP`;
+  const description = pickLocalized(plugin.summary, lang);
+  const slug = `/plugins/${ownerSlug}/${plugin.id}`;
+  const resolvedPath = options.path ?? `/${lang}${slug}`;
+  const ogImageUrl = `/api/og?page=plugin&owner=${encodeURIComponent(ownerSlug)}&id=${encodeURIComponent(plugin.id)}&lang=${lang}`;
+  const ogLocale = lang === 'en' ? 'en_US' : 'id_ID';
+  const alternateLocale = lang === 'en' ? ['id_ID'] : ['en_US'];
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: resolvedPath,
+      languages: {
+        id: `/id${slug}`,
+        en: `/en${slug}`,
+        'x-default': slug,
+      },
+    },
+    openGraph: {
+      type: 'website',
+      siteName: 'Axtra MP',
+      title,
+      description,
+      url: resolvedPath,
+      locale: ogLocale,
+      alternateLocale,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
       images: [ogImageUrl],
     },
   };

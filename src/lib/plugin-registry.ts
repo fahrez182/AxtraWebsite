@@ -124,6 +124,25 @@ export function pickLocalized(
   return value[lang] || value.en || value.id || '';
 }
 
+export function getPluginOwner(plugin: Pick<PluginSummary, 'author' | 'repo'>): string {
+  const fromAuthor = plugin.author?.github?.trim();
+  if (fromAuthor) return fromAuthor;
+  const fromRepo = plugin.repo?.split('/')[0]?.trim();
+  return fromRepo || 'community';
+}
+
+export function getPluginOwnerSlug(plugin: Pick<PluginSummary, 'author' | 'repo'>): string {
+  return getPluginOwner(plugin).toLowerCase();
+}
+
+export function getPluginPath(
+  plugin: Pick<PluginSummary, 'id' | 'author' | 'repo'>,
+  lang?: Lang
+): string {
+  const ownerSlug = getPluginOwnerSlug(plugin);
+  return lang ? `/${lang}/plugins/${ownerSlug}/${plugin.id}` : `/plugins/${ownerSlug}/${plugin.id}`;
+}
+
 export async function fetchPluginCatalog(): Promise<PluginCatalogResponse> {
   const base = getPluginRegistryBaseUrl();
   const init = getFetchInit();
@@ -200,4 +219,15 @@ export async function fetchPluginDetail(id: string): Promise<PluginDetail | null
   } catch {
     return null;
   }
+}
+
+export async function fetchPluginDetailByOwner(
+  owner: string,
+  id: string
+): Promise<PluginDetail | null> {
+  if (!/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/.test(owner)) return null;
+  const plugin = await fetchPluginDetail(id);
+  if (!plugin) return null;
+  if (getPluginOwnerSlug(plugin) !== owner.toLowerCase()) return null;
+  return plugin;
 }
