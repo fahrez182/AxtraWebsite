@@ -34,7 +34,9 @@ function formatDate(iso: string | null, lang: string): string | null {
 }
 
 function PluginAvatar({ plugin }: { plugin: PluginSummary }) {
-  if (plugin.icon) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (plugin.icon && !imgFailed) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
@@ -43,6 +45,7 @@ function PluginAvatar({ plugin }: { plugin: PluginSummary }) {
         alt=""
         width={48}
         height={48}
+        onError={() => setImgFailed(true)}
       />
     );
   }

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { formatBytes } from '@/lib/github-releases';
 import { pickLocalized, type PluginDetail } from '@/lib/plugin-registry';
 import { DocShell } from './DocShell';
@@ -37,6 +37,8 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
   const apk = release.primaryApk;
   const publishedDate = formatDate(release.publishedAt, lang);
 
+  const [imgFailed, setImgFailed] = useState(false);
+
   const initials = plugin.name
     .split(/\s+/)
     .slice(0, 2)
@@ -47,9 +49,16 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
     <DocShell wide backHref={`/${lang}/plugins`} backLabel={P.backToStore}>
       <div className="plugin-detail">
         <header className="plugin-detail-head">
-          {plugin.icon ? (
+          {plugin.icon && !imgFailed ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className="plugin-avatar-img lg" src={plugin.icon} alt="" width={68} height={68} />
+            <img
+              className="plugin-avatar-img lg"
+              src={plugin.icon}
+              alt=""
+              width={68}
+              height={68}
+              onError={() => setImgFailed(true)}
+            />
           ) : (
             <span className="plugin-avatar-fallback lg" aria-hidden="true">
               {initials || 'P'}

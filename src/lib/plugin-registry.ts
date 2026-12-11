@@ -101,8 +101,8 @@ export function getPluginRegistryBaseUrl(): string {
 }
 
 function getRevalidateSeconds(): number {
-  const parsed = Number.parseInt(process.env.AXTRA_PLUGIN_REVALIDATE_SECONDS ?? '300', 10);
-  return Number.isFinite(parsed) && parsed >= 30 ? parsed : 300;
+  const parsed = Number.parseInt(process.env.AXTRA_PLUGIN_REVALIDATE_SECONDS ?? '60', 10);
+  return Number.isFinite(parsed) && parsed >= 10 ? parsed : 60;
 }
 
 function getFetchInit(): RequestInit & { next?: { revalidate: number } } {
