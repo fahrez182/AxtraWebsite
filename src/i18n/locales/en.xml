@@ -764,6 +764,11 @@
       <item>Tap the plugin name and choose Allow to enable it.</item>
     </installSteps>
     <syncedPrefix>Synced</syncedPrefix>
+    <sortLatest>Latest</sortLatest>
+    <sortPopular>Popular</sortPopular>
+    <sortName>A–Z</sortName>
+    <clearFilters>Reset filters</clearFilters>
+    <aboutHeading>About</aboutHeading>
   </plugins>
   <status>
     <notFoundKicker>404 · Missing path</notFoundKicker>

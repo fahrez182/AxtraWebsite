@@ -6,12 +6,21 @@ import { Icon } from './Icon';
 import { useLanguage } from './LanguageProvider';
 import { LangToggle } from './LangToggle';
 
-/** Header, back link and footer shared by Privacy, Terms, Contact, Licenses and Developers. */
-export function DocShell({ children }: { children: React.ReactNode }) {
+interface DocShellProps {
+  children: React.ReactNode;
+  wide?: boolean;
+  backHref?: string;
+  backLabel?: string;
+}
+
+/** Header, single back link and sticky bottom footer shared by secondary pages. */
+export function DocShell({ children, wide = false, backHref, backLabel }: DocShellProps) {
   const { t, lang } = useLanguage();
+  const resolvedBackHref = backHref ?? `/${lang}`;
+  const resolvedBackLabel = backLabel ?? t.common.backHome;
 
   return (
-    <>
+    <div className="doc-shell">
       <header className="top">
         <div className="w">
           <nav className="nav">
@@ -30,10 +39,10 @@ export function DocShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="w doc">
-        <Link className="back-link" href={`/${lang}`}>
+      <main className={wide ? 'w doc doc-wide' : 'w doc'}>
+        <Link className="back-link" href={resolvedBackHref}>
           <Icon name="arrowLeft" size={16} />
-          <span>{t.common.backHome}</span>
+          <span>{resolvedBackLabel}</span>
         </Link>
         {children}
       </main>
@@ -49,11 +58,11 @@ export function DocShell({ children }: { children: React.ReactNode }) {
           <LegalLinks />
         </div>
       </footer>
-    </>
+    </div>
   );
 }
 
-/** Privacy · Terms · Contact · Licenses · Developers: the same row on every page's footer. */
+/** Privacy · Terms · Contact · Licenses · Plugins · Developers: the same row on every page's footer. */
 export function LegalLinks() {
   const { t, lang } = useLanguage();
   return (

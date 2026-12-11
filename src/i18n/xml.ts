@@ -423,6 +423,11 @@ function parseLocaleFile(lang: Lang): LocaleData {
       installHeading: str(root.plugins.installHeading),
       installSteps: parseItems(root.plugins.installSteps),
       syncedPrefix: str(root.plugins.syncedPrefix),
+      sortLatest: str(root.plugins.sortLatest),
+      sortPopular: str(root.plugins.sortPopular),
+      sortName: str(root.plugins.sortName),
+      clearFilters: str(root.plugins.clearFilters),
+      aboutHeading: str(root.plugins.aboutHeading),
     },
     status: {
       notFoundKicker: str(root.status.notFoundKicker),

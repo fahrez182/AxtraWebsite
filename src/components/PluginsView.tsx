@@ -16,6 +16,8 @@ interface PluginsViewProps {
   catalog: PluginCatalogResponse;
 }
 
+type SortKey = 'latest' | 'popular' | 'name';
+
 function formatDate(iso: string | null, lang: string): string | null {
   if (!iso) return null;
   const date = new Date(iso);
@@ -62,15 +64,11 @@ export function PluginsView({ catalog }: PluginsViewProps) {
 
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-
-  const activeCategories = useMemo(
-    () => catalog.categories.filter((c) => c.count > 0),
-    [catalog.categories]
-  );
+  const [sortBy, setSortBy] = useState<SortKey>('latest');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return catalog.plugins.filter((plugin) => {
+    const list = catalog.plugins.filter((plugin) => {
       if (selectedCategory !== 'all' && plugin.category !== selectedCategory) {
         return false;
       }
@@ -84,187 +82,261 @@ export function PluginsView({ catalog }: PluginsViewProps) {
         plugin.tags.some((tag) => tag.toLowerCase().includes(q))
       );
     });
-  }, [catalog.plugins, lang, query, selectedCategory]);
+
+    return [...list].sort((a, b) => {
+      if (sortBy === 'popular') {
+        const dlDiff = (b.stats.totalDownloads ?? 0) - (a.stats.totalDownloads ?? 0);
+        if (dlDiff !== 0) return dlDiff;
+        return (b.stats.stars ?? 0) - (a.stats.stars ?? 0);
+      }
+      if (sortBy === 'name') {
+        return a.name.localeCompare(b.name);
+      }
+      const timeA = a.latestRelease?.publishedAt ? Date.parse(a.latestRelease.publishedAt) : 0;
+      const timeB = b.latestRelease?.publishedAt ? Date.parse(b.latestRelease.publishedAt) : 0;
+      if (timeB !== timeA) return timeB - timeA;
+      return a.name.localeCompare(b.name);
+    });
+  }, [catalog.plugins, lang, query, selectedCategory, sortBy]);
 
   const syncedDate = formatDate(catalog.generatedAt, lang);
+  const hasFilters = query.trim().length > 0 || selectedCategory !== 'all';
 
   return (
-    <DocShell>
+    <DocShell wide>
       <div className="plugins-page">
         <header className="plugins-head">
-          <div className="k">{P.kicker}</div>
-          <h1>{P.title}</h1>
-          <p className="plugins-sub">{P.subtitle}</p>
-          <div className="plugins-actions">
-            <a
-              className="btn-primary"
-              href={catalog.registryRepoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>{P.submitPlugin}</span>
-              <Icon name="arrowUpRight" size={16} />
-            </a>
-            <Link className="btn-ghost" href={`/${lang}/developers`}>
-              <span>{P.sdkGuide}</span>
-            </Link>
+          <div className="plugins-head-copy">
+            <div className="k">{P.kicker}</div>
+            <h1>{P.title}</h1>
+            <p className="plugins-sub">{P.subtitle}</p>
+          </div>
+          <div className="plugins-head-side">
+            <div className="plugins-actions">
+              <a
+                className="btn-primary"
+                href={catalog.registryRepoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{P.submitPlugin}</span>
+                <Icon name="arrowUpRight" size={16} />
+              </a>
+              <Link className="btn-ghost" href={`/${lang}/developers`}>
+                <span>{P.sdkGuide}</span>
+              </Link>
+            </div>
             {syncedDate ? (
               <span className="plugins-synced">
-                {P.syncedPrefix} {syncedDate}
+                {P.syncedPrefix} · {syncedDate}
               </span>
             ) : null}
           </div>
         </header>
 
-        {catalog.plugins.length > 0 ? (
-          <>
-            <div className="plugins-controls">
-              <label className="plugins-search">
-                <Icon name="search" size={16} />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={P.searchPlaceholder}
-                  aria-label={P.searchPlaceholder}
-                />
-              </label>
-
-              {activeCategories.length > 1 ? (
-                <div className="plugins-cats" role="tablist" aria-label={P.allCategories}>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={selectedCategory === 'all'}
-                    className={selectedCategory === 'all' ? 'plugin-cat on' : 'plugin-cat'}
-                    onClick={() => setSelectedCategory('all')}
-                  >
-                    {P.allCategories}
-                    <span>{catalog.plugins.length}</span>
-                  </button>
-                  {activeCategories.map((cat) => (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selectedCategory === cat.id}
-                      className={selectedCategory === cat.id ? 'plugin-cat on' : 'plugin-cat'}
-                      onClick={() => setSelectedCategory(cat.id)}
-                    >
-                      {pickLocalized(cat.label, lang)}
-                      <span>{cat.count}</span>
-                    </button>
-                  ))}
-                </div>
+        <div className="plugins-toolbar">
+          <div className="plugins-toolbar-top">
+            <label className="plugins-search">
+              <Icon name="search" size={16} />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={P.searchPlaceholder}
+                aria-label={P.searchPlaceholder}
+              />
+              {query ? (
+                <button
+                  type="button"
+                  className="plugins-search-clear"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
+                >
+                  ×
+                </button>
               ) : null}
+            </label>
+
+            <div className="plugins-sort" role="tablist" aria-label="Sort">
+              {(
+                [
+                  ['latest', P.sortLatest],
+                  ['popular', P.sortPopular],
+                  ['name', P.sortName],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={sortBy === key}
+                  className={sortBy === key ? 'plugins-sort-btn on' : 'plugins-sort-btn'}
+                  onClick={() => setSortBy(key)}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
+          </div>
 
-            {filtered.length === 0 ? (
-              <div className="plugins-empty">
-                <p>{P.noSearchResults}</p>
-              </div>
-            ) : (
-              <div className="plugins-grid">
-                {filtered.map((plugin) => {
-                  const summary = pickLocalized(plugin.summary, lang);
-                  const categoryLabel = pickLocalized(plugin.categoryLabel, lang);
-                  const apk = plugin.latestRelease?.primaryApk ?? null;
-                  const versionTag = plugin.latestRelease?.tagName ?? null;
+          {catalog.categories.length > 0 ? (
+            <div className="plugins-cats" role="tablist" aria-label={P.allCategories}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selectedCategory === 'all'}
+                className={selectedCategory === 'all' ? 'plugin-cat on' : 'plugin-cat'}
+                onClick={() => setSelectedCategory('all')}
+              >
+                {P.allCategories}
+                <span>{catalog.plugins.length}</span>
+              </button>
+              {catalog.categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedCategory === cat.id}
+                  className={
+                    selectedCategory === cat.id
+                      ? 'plugin-cat on'
+                      : cat.count === 0
+                        ? 'plugin-cat empty'
+                        : 'plugin-cat'
+                  }
+                  onClick={() => setSelectedCategory(cat.id)}
+                >
+                  {pickLocalized(cat.label, lang)}
+                  <span>{cat.count}</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </div>
 
-                  return (
-                    <article className="plugin-card" key={plugin.id}>
-                      <div className="plugin-card-top">
-                        <PluginAvatar plugin={plugin} />
-                        <div className="plugin-card-title">
-                          <div className="plugin-card-row">
-                            <h2>
-                              <Link href={`/${lang}/plugins/${plugin.id}`}>{plugin.name}</Link>
-                            </h2>
-                            {versionTag ? (
-                              <span className="plugin-ver">{versionTag}</span>
-                            ) : (
-                              <span className="plugin-ver muted">{P.noReleaseYet}</span>
-                            )}
-                          </div>
-                          <div className="plugin-card-meta">
-                            <span>
-                              {P.byAuthor}{' '}
-                              {plugin.author.url ? (
-                                <a
-                                  href={plugin.author.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                >
-                                  {plugin.author.name}
-                                </a>
-                              ) : (
-                                plugin.author.name
-                              )}
-                            </span>
-                            <span>·</span>
-                            <span>{categoryLabel}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <p className="plugin-card-summary">{summary}</p>
-
-                      {plugin.tags.length > 0 ? (
-                        <div className="plugin-tags">
-                          {plugin.tags.map((tag) => (
-                            <span className="plugin-tag" key={tag}>
-                              #{tag}
-                            </span>
-                          ))}
-                        </div>
-                      ) : null}
-
-                      <div className="plugin-card-stats">
-                        <span>
-                          <Icon name="star" size={14} />
-                          {plugin.stats.stars}
-                        </span>
-                        <span>
-                          <Icon name="download" size={14} />
-                          {plugin.stats.totalDownloads} {P.downloadsUnit}
-                        </span>
-                        {apk ? <span>{formatBytes(apk.size)}</span> : null}
-                      </div>
-
-                      <div className="plugin-card-foot">
-                        {apk ? (
-                          <a className="btn-primary plugin-btn" href={apk.downloadUrl}>
-                            <Icon name="download" size={15} />
-                            <span>{P.downloadApk}</span>
-                          </a>
-                        ) : (
-                          <a
-                            className="btn-ghost plugin-btn"
-                            href={plugin.releasesPageUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <span>GitHub</span>
-                            <Icon name="arrowUpRight" size={15} />
-                          </a>
-                        )}
-                        <Link
-                          className="btn-ghost plugin-btn"
-                          href={`/${lang}/plugins/${plugin.id}`}
-                        >
-                          <span>{P.details}</span>
-                        </Link>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </>
-        ) : (
+        {catalog.plugins.length === 0 ? (
           <div className="plugins-empty">
             <h2>{P.noPluginsTitle}</h2>
             <p>{P.noPluginsBody}</p>
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="plugins-empty">
+            <p>{P.noSearchResults}</p>
+            {hasFilters ? (
+              <button
+                type="button"
+                className="btn-ghost plugins-reset-btn"
+                onClick={() => {
+                  setQuery('');
+                  setSelectedCategory('all');
+                }}
+              >
+                {P.clearFilters}
+              </button>
+            ) : null}
+          </div>
+        ) : (
+          <div className="plugins-grid">
+            {filtered.map((plugin) => {
+              const summary = pickLocalized(plugin.summary, lang);
+              const categoryLabel = pickLocalized(plugin.categoryLabel, lang);
+              const apk = plugin.latestRelease?.primaryApk ?? null;
+              const versionTag = plugin.latestRelease?.tagName ?? null;
+
+              return (
+                <article className="plugin-card" key={plugin.id}>
+                  <div className="plugin-card-top">
+                    <Link className="plugin-avatar-link" href={`/${lang}/plugins/${plugin.id}`}>
+                      <PluginAvatar plugin={plugin} />
+                    </Link>
+                    <div className="plugin-card-title">
+                      <div className="plugin-card-row">
+                        <h2>
+                          <Link href={`/${lang}/plugins/${plugin.id}`}>{plugin.name}</Link>
+                        </h2>
+                        {versionTag ? (
+                          <span className="plugin-ver">{versionTag}</span>
+                        ) : (
+                          <span className="plugin-ver muted">{P.noReleaseYet}</span>
+                        )}
+                      </div>
+                      <div className="plugin-card-meta">
+                        <span>
+                          {P.byAuthor}{' '}
+                          {plugin.author.url ? (
+                            <a
+                              href={plugin.author.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {plugin.author.name}
+                            </a>
+                          ) : (
+                            plugin.author.name
+                          )}
+                        </span>
+                        <span>·</span>
+                        <span>{categoryLabel}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="plugin-card-summary">{summary}</p>
+
+                  {plugin.tags.length > 0 ? (
+                    <div className="plugin-tags">
+                      {plugin.tags.map((tag) => (
+                        <button
+                          type="button"
+                          className="plugin-tag"
+                          key={tag}
+                          onClick={() => setQuery(tag)}
+                        >
+                          #{tag}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  <div className="plugin-card-stats">
+                    <span>
+                      <Icon name="star" size={14} />
+                      {plugin.stats.stars}
+                    </span>
+                    <span>
+                      <Icon name="download" size={14} />
+                      {plugin.stats.totalDownloads} {P.downloadsUnit}
+                    </span>
+                    {apk ? <span>{formatBytes(apk.size)}</span> : null}
+                  </div>
+
+                  <div className="plugin-card-foot">
+                    {apk ? (
+                      <a className="btn-primary plugin-btn" href={apk.downloadUrl}>
+                        <Icon name="download" size={15} />
+                        <span>{P.downloadApk}</span>
+                      </a>
+                    ) : (
+                      <a
+                        className="btn-ghost plugin-btn"
+                        href={plugin.releasesPageUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>GitHub</span>
+                        <Icon name="arrowUpRight" size={15} />
+                      </a>
+                    )}
+                    <Link
+                      className="btn-ghost plugin-btn"
+                      href={`/${lang}/plugins/${plugin.id}`}
+                    >
+                      <span>{P.details}</span>
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
       </div>

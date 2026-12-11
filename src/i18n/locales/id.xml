@@ -764,6 +764,11 @@
       <item>Ketuk nama plugin lalu pilih Izinkan untuk mengaktifkannya.</item>
     </installSteps>
     <syncedPrefix>Sinkron</syncedPrefix>
+    <sortLatest>Terbaru</sortLatest>
+    <sortPopular>Populer</sortPopular>
+    <sortName>A–Z</sortName>
+    <clearFilters>Reset filter</clearFilters>
+    <aboutHeading>Tentang</aboutHeading>
   </plugins>
   <status>
     <notFoundKicker>404 · Jalur kosong</notFoundKicker>

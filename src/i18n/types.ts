@@ -326,6 +326,11 @@ export interface LocaleData {
     installHeading: string;
     installSteps: string[];
     syncedPrefix: string;
+    sortLatest: string;
+    sortPopular: string;
+    sortName: string;
+    clearFilters: string;
+    aboutHeading: string;
   };
   status: {
     notFoundKicker: string;
