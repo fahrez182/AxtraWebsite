@@ -20,7 +20,12 @@ export function DocShell({ children }: { children: React.ReactNode }) {
               <img src="/icon.png" alt="" width={28} height={28} />
               Axtra MP
             </Link>
-            <LangToggle />
+            <div className="nav-right">
+              <Link className="nav-link" href={`/${lang}/plugins`}>
+                {t.common.plugins}
+              </Link>
+              <LangToggle />
+            </div>
           </nav>
         </div>
       </header>
@@ -57,6 +62,7 @@ export function LegalLinks() {
       <Link href={`/${lang}/terms`}>{t.common.terms}</Link> ·{' '}
       <Link href={`/${lang}/contact`}>{t.common.contact}</Link> ·{' '}
       <Link href={`/${lang}/licenses`}>{t.common.licenses}</Link> ·{' '}
+      <Link href={`/${lang}/plugins`}>{t.common.plugins}</Link> ·{' '}
       <Link href={`/${lang}/developers`}>{t.common.developers}</Link>
     </span>
   );

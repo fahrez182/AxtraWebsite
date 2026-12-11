@@ -14,6 +14,8 @@
     <licensesDesc>Open-source libraries, fonts, and components used by the Axtra MP website.</licensesDesc>
     <developersTitle>For developers — Axtra MP</developersTitle>
     <developersDesc>The Axtra MP network plugin SDK: how it works, getting started in Kotlin or Java, and its limits.</developersDesc>
+    <pluginsTitle>Plugins — Axtra MP</pluginsTitle>
+    <pluginsDesc>Third-party APK network source plugins for Axtra MP, synced automatically from GitHub Releases.</pluginsDesc>
     <notFoundTitle>404 · Page not found — Axtra MP</notFoundTitle>
     <notFoundDesc>The page you are looking for does not exist or has moved.</notFoundDesc>
   </meta>
@@ -45,6 +47,7 @@
     <contact>Contact</contact>
     <licenses>Licenses</licenses>
     <developers>Developers</developers>
+    <plugins>Plugins</plugins>
     <backHome>Back to home</backHome>
     <webBy>Web by</webBy>
     <langLabel>Language</langLabel>
@@ -727,6 +730,41 @@
     <docReference>API reference: every type, field, call and meta-data key</docReference>
     <docTroubleshooting>Troubleshooting: a plugin not listed, a song that does not play</docTroubleshooting>
   </developers>
+  <plugins>
+    <kicker>Plugin Store</kicker>
+    <title>Third-party plugins</title>
+    <subtitle>Community Android APK plugins built with the axtra-network SDK. Releases sync automatically from each plugin's GitHub repository.</subtitle>
+    <searchPlaceholder>Search plugins, tags, or authors…</searchPlaceholder>
+    <allCategories>All</allCategories>
+    <submitPlugin>Submit a plugin</submitPlugin>
+    <sdkGuide>Plugin SDK guide</sdkGuide>
+    <downloadApk>Download APK</downloadApk>
+    <details>Details</details>
+    <backToStore>Back to Plugin Store</backToStore>
+    <noPluginsTitle>No plugins listed yet.</noPluginsTitle>
+    <noPluginsBody>Community plugins submitted to the registry will appear here automatically once published.</noPluginsBody>
+    <noSearchResults>No plugins match your search or category filter.</noSearchResults>
+    <noReleaseYet>No APK release yet</noReleaseYet>
+    <byAuthor>by</byAuthor>
+    <minAxtra>Min Axtra</minAxtra>
+    <packageLabel>Package</packageLabel>
+    <schemeLabel>Scheme</schemeLabel>
+    <licenseLabel>License</licenseLabel>
+    <repoLabel>Repository</repoLabel>
+    <starsUnit>stars</starsUnit>
+    <downloadsUnit>downloads</downloadsUnit>
+    <latestRelease>Latest release</latestRelease>
+    <releaseNotes>Release notes</releaseNotes>
+    <availableFiles>Release files</availableFiles>
+    <olderVersions>Previous versions</olderVersions>
+    <installHeading>How to install</installHeading>
+    <installSteps>
+      <item>Download and install the plugin APK alongside Axtra MP on your Android device.</item>
+      <item>Open Axtra MP → Music folder → Network.</item>
+      <item>Tap the plugin name and choose Allow to enable it.</item>
+    </installSteps>
+    <syncedPrefix>Synced</syncedPrefix>
+  </plugins>
   <status>
     <notFoundKicker>404 · Missing path</notFoundKicker>
     <notFoundTitle>This page could not be found.</notFoundTitle>

@@ -38,7 +38,12 @@ export function HomeView({ release }: HomeViewProps) {
               <img src="/icon.png" alt="" width={28} height={28} />
               Axtra MP
             </Link>
-            <LangToggle />
+            <div className="nav-right">
+              <Link className="nav-link" href={`/${lang}/plugins`}>
+                {t.common.plugins}
+              </Link>
+              <LangToggle />
+            </div>
           </nav>
 
           <div className="hero-grid">

@@ -9,6 +9,7 @@ export type PageKey =
   | 'contact'
   | 'licenses'
   | 'developers'
+  | 'plugins'
   | 'notFound';
 
 export const PAGE_SLUGS: Record<Exclude<PageKey, 'notFound'>, string> = {
@@ -18,6 +19,7 @@ export const PAGE_SLUGS: Record<Exclude<PageKey, 'notFound'>, string> = {
   contact: '/contact',
   licenses: '/licenses',
   developers: '/developers',
+  plugins: '/plugins',
 };
 
 const PRODUCTION_SITE_URL = 'https://axtramp.app';
@@ -88,6 +90,13 @@ export function getPageMetaContent(page: PageKey, lang: Lang): {
         description: t.meta.developersDesc,
         ogDescription: t.meta.developersDesc,
         sectionLabel: t.common.developers,
+      };
+    case 'plugins':
+      return {
+        title: t.meta.pluginsTitle,
+        description: t.meta.pluginsDesc,
+        ogDescription: t.meta.pluginsDesc,
+        sectionLabel: t.common.plugins,
       };
     case 'notFound':
       return {

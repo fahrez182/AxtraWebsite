@@ -1,0 +1,273 @@
+'use client';
+
+import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { formatBytes } from '@/lib/github-releases';
+import {
+  pickLocalized,
+  type PluginCatalogResponse,
+  type PluginSummary,
+} from '@/lib/plugin-registry';
+import { DocShell } from './DocShell';
+import { Icon } from './Icon';
+import { useLanguage } from './LanguageProvider';
+
+interface PluginsViewProps {
+  catalog: PluginCatalogResponse;
+}
+
+function formatDate(iso: string | null, lang: string): string | null {
+  if (!iso) return null;
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
+  try {
+    return new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'id-ID', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    }).format(date);
+  } catch {
+    return iso.slice(0, 10);
+  }
+}
+
+function PluginAvatar({ plugin }: { plugin: PluginSummary }) {
+  if (plugin.icon) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        className="plugin-avatar-img"
+        src={plugin.icon}
+        alt=""
+        width={48}
+        height={48}
+      />
+    );
+  }
+  const letters = plugin.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? '')
+    .join('');
+  return (
+    <span className="plugin-avatar-fallback" aria-hidden="true">
+      {letters || 'P'}
+    </span>
+  );
+}
+
+export function PluginsView({ catalog }: PluginsViewProps) {
+  const { t, lang } = useLanguage();
+  const P = t.plugins;
+
+  const [query, setQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+
+  const activeCategories = useMemo(
+    () => catalog.categories.filter((c) => c.count > 0),
+    [catalog.categories]
+  );
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return catalog.plugins.filter((plugin) => {
+      if (selectedCategory !== 'all' && plugin.category !== selectedCategory) {
+        return false;
+      }
+      if (!q) return true;
+      const summary = pickLocalized(plugin.summary, lang).toLowerCase();
+      return (
+        plugin.name.toLowerCase().includes(q) ||
+        plugin.id.toLowerCase().includes(q) ||
+        plugin.author.name.toLowerCase().includes(q) ||
+        summary.includes(q) ||
+        plugin.tags.some((tag) => tag.toLowerCase().includes(q))
+      );
+    });
+  }, [catalog.plugins, lang, query, selectedCategory]);
+
+  const syncedDate = formatDate(catalog.generatedAt, lang);
+
+  return (
+    <DocShell>
+      <div className="plugins-page">
+        <header className="plugins-head">
+          <div className="k">{P.kicker}</div>
+          <h1>{P.title}</h1>
+          <p className="plugins-sub">{P.subtitle}</p>
+          <div className="plugins-actions">
+            <a
+              className="btn-primary"
+              href={catalog.registryRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{P.submitPlugin}</span>
+              <Icon name="arrowUpRight" size={16} />
+            </a>
+            <Link className="btn-ghost" href={`/${lang}/developers`}>
+              <span>{P.sdkGuide}</span>
+            </Link>
+            {syncedDate ? (
+              <span className="plugins-synced">
+                {P.syncedPrefix} {syncedDate}
+              </span>
+            ) : null}
+          </div>
+        </header>
+
+        {catalog.plugins.length > 0 ? (
+          <>
+            <div className="plugins-controls">
+              <label className="plugins-search">
+                <Icon name="search" size={16} />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={P.searchPlaceholder}
+                  aria-label={P.searchPlaceholder}
+                />
+              </label>
+
+              {activeCategories.length > 1 ? (
+                <div className="plugins-cats" role="tablist" aria-label={P.allCategories}>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedCategory === 'all'}
+                    className={selectedCategory === 'all' ? 'plugin-cat on' : 'plugin-cat'}
+                    onClick={() => setSelectedCategory('all')}
+                  >
+                    {P.allCategories}
+                    <span>{catalog.plugins.length}</span>
+                  </button>
+                  {activeCategories.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selectedCategory === cat.id}
+                      className={selectedCategory === cat.id ? 'plugin-cat on' : 'plugin-cat'}
+                      onClick={() => setSelectedCategory(cat.id)}
+                    >
+                      {pickLocalized(cat.label, lang)}
+                      <span>{cat.count}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+
+            {filtered.length === 0 ? (
+              <div className="plugins-empty">
+                <p>{P.noSearchResults}</p>
+              </div>
+            ) : (
+              <div className="plugins-grid">
+                {filtered.map((plugin) => {
+                  const summary = pickLocalized(plugin.summary, lang);
+                  const categoryLabel = pickLocalized(plugin.categoryLabel, lang);
+                  const apk = plugin.latestRelease?.primaryApk ?? null;
+                  const versionTag = plugin.latestRelease?.tagName ?? null;
+
+                  return (
+                    <article className="plugin-card" key={plugin.id}>
+                      <div className="plugin-card-top">
+                        <PluginAvatar plugin={plugin} />
+                        <div className="plugin-card-title">
+                          <div className="plugin-card-row">
+                            <h2>
+                              <Link href={`/${lang}/plugins/${plugin.id}`}>{plugin.name}</Link>
+                            </h2>
+                            {versionTag ? (
+                              <span className="plugin-ver">{versionTag}</span>
+                            ) : (
+                              <span className="plugin-ver muted">{P.noReleaseYet}</span>
+                            )}
+                          </div>
+                          <div className="plugin-card-meta">
+                            <span>
+                              {P.byAuthor}{' '}
+                              {plugin.author.url ? (
+                                <a
+                                  href={plugin.author.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  {plugin.author.name}
+                                </a>
+                              ) : (
+                                plugin.author.name
+                              )}
+                            </span>
+                            <span>·</span>
+                            <span>{categoryLabel}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <p className="plugin-card-summary">{summary}</p>
+
+                      {plugin.tags.length > 0 ? (
+                        <div className="plugin-tags">
+                          {plugin.tags.map((tag) => (
+                            <span className="plugin-tag" key={tag}>
+                              #{tag}
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
+
+                      <div className="plugin-card-stats">
+                        <span>
+                          <Icon name="star" size={14} />
+                          {plugin.stats.stars}
+                        </span>
+                        <span>
+                          <Icon name="download" size={14} />
+                          {plugin.stats.totalDownloads} {P.downloadsUnit}
+                        </span>
+                        {apk ? <span>{formatBytes(apk.size)}</span> : null}
+                      </div>
+
+                      <div className="plugin-card-foot">
+                        {apk ? (
+                          <a className="btn-primary plugin-btn" href={apk.downloadUrl}>
+                            <Icon name="download" size={15} />
+                            <span>{P.downloadApk}</span>
+                          </a>
+                        ) : (
+                          <a
+                            className="btn-ghost plugin-btn"
+                            href={plugin.releasesPageUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span>GitHub</span>
+                            <Icon name="arrowUpRight" size={15} />
+                          </a>
+                        )}
+                        <Link
+                          className="btn-ghost plugin-btn"
+                          href={`/${lang}/plugins/${plugin.id}`}
+                        >
+                          <span>{P.details}</span>
+                        </Link>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="plugins-empty">
+            <h2>{P.noPluginsTitle}</h2>
+            <p>{P.noPluginsBody}</p>
+          </div>
+        )}
+      </div>
+    </DocShell>
+  );
+}

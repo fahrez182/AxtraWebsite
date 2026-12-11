@@ -70,6 +70,8 @@ export interface LocaleData {
     licensesDesc: string;
     developersTitle: string;
     developersDesc: string;
+    pluginsTitle: string;
+    pluginsDesc: string;
     notFoundTitle: string;
     notFoundDesc: string;
   };
@@ -89,6 +91,7 @@ export interface LocaleData {
     contact: string;
     licenses: string;
     developers: string;
+    plugins: string;
     backHome: string;
     webBy: string;
     langLabel: string;
@@ -292,6 +295,37 @@ export interface LocaleData {
     docGuide: string;
     docReference: string;
     docTroubleshooting: string;
+  };
+  plugins: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    allCategories: string;
+    submitPlugin: string;
+    sdkGuide: string;
+    downloadApk: string;
+    details: string;
+    backToStore: string;
+    noPluginsTitle: string;
+    noPluginsBody: string;
+    noSearchResults: string;
+    noReleaseYet: string;
+    byAuthor: string;
+    minAxtra: string;
+    packageLabel: string;
+    schemeLabel: string;
+    licenseLabel: string;
+    repoLabel: string;
+    starsUnit: string;
+    downloadsUnit: string;
+    latestRelease: string;
+    releaseNotes: string;
+    availableFiles: string;
+    olderVersions: string;
+    installHeading: string;
+    installSteps: string[];
+    syncedPrefix: string;
   };
   status: {
     notFoundKicker: string;

@@ -15,6 +15,7 @@ const VALID_PAGES = new Set<PageKey>([
   'contact',
   'licenses',
   'developers',
+  'plugins',
   'notFound',
 ]);
 
