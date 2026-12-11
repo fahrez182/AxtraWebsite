@@ -9,19 +9,35 @@ export function NotFoundView() {
   const { lang, t, setLang } = useLanguage();
   const pathname = usePathname();
 
-  const footerLinks = [
-    { label: t.common.privacy, href: `/${lang}/privacy` },
-    { label: t.common.terms, href: `/${lang}/terms` },
-    { label: t.common.contact, href: `/${lang}/contact` },
-    { label: t.common.licenses, href: `/${lang}/licenses` },
-    { label: t.common.developers, href: `/${lang}/developers` },
+  const navLinks = [
+    { label: t.common.plugins, href: `/${lang}/plugins` },
+    { label: t.common.dev, href: `/${lang}/developers` },
+  ];
+
+  const footerColumns = [
+    {
+      heading: t.common.footerExplore,
+      links: [
+        { label: t.common.plugins, href: `/${lang}/plugins` },
+        { label: t.common.developers, href: `/${lang}/developers` },
+        { label: t.common.contact, href: `/${lang}/contact` },
+      ],
+    },
+    {
+      heading: t.common.footerLegal,
+      links: [
+        { label: t.common.privacy, href: `/${lang}/privacy` },
+        { label: t.common.terms, href: `/${lang}/terms` },
+        { label: t.common.licenses, href: `/${lang}/licenses` },
+      ],
+    },
   ];
 
   const quickLinks = [
+    { label: t.common.plugins, href: `/${lang}/plugins` },
     { label: t.common.developers, href: `/${lang}/developers` },
     { label: t.common.contact, href: `/${lang}/contact` },
     { label: t.common.privacy, href: `/${lang}/privacy` },
-    { label: t.common.licenses, href: `/${lang}/licenses` },
   ];
 
   return (
@@ -47,9 +63,11 @@ export function NotFoundView() {
       }}
       quickLinksLabel={t.status.quickLinksLabel}
       quickLinks={quickLinks}
+      navLinks={navLinks}
       footer={{
+        note: t.common.footerNote,
         webBy: t.common.webBy,
-        links: footerLinks,
+        columns: footerColumns,
       }}
     />
   );

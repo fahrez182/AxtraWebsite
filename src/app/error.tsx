@@ -68,14 +68,30 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
         { label: copy.privacy, href: `/${lang}/privacy` },
         { label: copy.terms, href: `/${lang}/terms` },
       ]}
+      navLinks={[
+        { label: copy.plugins, href: `/${lang}/plugins` },
+        { label: copy.dev, href: `/${lang}/developers` },
+      ]}
       footer={{
+        note: copy.footerNote,
         webBy: copy.webBy,
-        links: [
-          { label: copy.privacy, href: `/${lang}/privacy` },
-          { label: copy.terms, href: `/${lang}/terms` },
-          { label: copy.contact, href: `/${lang}/contact` },
-          { label: copy.licenses, href: `/${lang}/licenses` },
-          { label: copy.developers, href: `/${lang}/developers` },
+        columns: [
+          {
+            heading: copy.footerExplore,
+            links: [
+              { label: copy.plugins, href: `/${lang}/plugins` },
+              { label: copy.developers, href: `/${lang}/developers` },
+              { label: copy.contact, href: `/${lang}/contact` },
+            ],
+          },
+          {
+            heading: copy.footerLegal,
+            links: [
+              { label: copy.privacy, href: `/${lang}/privacy` },
+              { label: copy.terms, href: `/${lang}/terms` },
+              { label: copy.licenses, href: `/${lang}/licenses` },
+            ],
+          },
         ],
       }}
     />

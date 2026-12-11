@@ -47,7 +47,11 @@
     <contact>Kontak</contact>
     <licenses>Lisensi</licenses>
     <developers>Pengembang</developers>
+    <dev>Dev</dev>
     <plugins>Plugin</plugins>
+    <footerNote>Pemutar musik lokal offline untuk Android.</footerNote>
+    <footerExplore>Jelajahi</footerExplore>
+    <footerLegal>Legal</footerLegal>
     <backHome>Kembali ke beranda</backHome>
     <webBy>Web oleh</webBy>
     <langLabel>Bahasa</langLabel>

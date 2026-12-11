@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { LANGS, type Lang } from '@/i18n/types';
 import { Icon } from './Icon';
 import { Rising } from './Rising';
+import { FooterShell, type FooterColumn } from './SiteChrome';
 import { SkyCanvas } from './SkyCanvas';
 
 export interface StatusAction {
@@ -36,9 +37,11 @@ interface StatusViewProps {
   secondaryAction?: StatusAction;
   quickLinksLabel?: string;
   quickLinks?: StatusLinkItem[];
+  navLinks?: StatusLinkItem[];
   footer: {
+    note: string;
     webBy: string;
-    links: StatusLinkItem[];
+    columns: FooterColumn[];
   };
 }
 
@@ -155,6 +158,7 @@ export function StatusView({
   secondaryAction,
   quickLinksLabel,
   quickLinks,
+  navLinks,
   footer,
 }: StatusViewProps) {
   const activeIdx = LANGS.indexOf(lang);
@@ -180,26 +184,44 @@ export function StatusView({
               </Link>
             )}
 
-            {onLangChange ? (
-              <div className="lang" role="group" aria-label={langLabel}>
-                <span
-                  className="lang-pill"
-                  aria-hidden="true"
-                  style={{ transform: `translateX(${activeIdx * 100}%)` }}
-                />
-                {LANGS.map((l) => (
-                  <button
-                    key={l}
-                    type="button"
-                    onClick={() => onLangChange(l)}
-                    aria-pressed={l === lang}
-                    lang={l}
-                  >
-                    {l.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-            ) : null}
+            <div className="nav-right">
+              {navLinks && navLinks.length > 0 ? (
+                <div className="nav-links">
+                  {navLinks.map((item) =>
+                    hardLinks ? (
+                      <a key={item.href} className="nav-link" href={item.href}>
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link key={item.href} className="nav-link" href={item.href}>
+                        {item.label}
+                      </Link>
+                    )
+                  )}
+                </div>
+              ) : null}
+
+              {onLangChange ? (
+                <div className="lang" role="group" aria-label={langLabel}>
+                  <span
+                    className="lang-pill"
+                    aria-hidden="true"
+                    style={{ transform: `translateX(${activeIdx * 100}%)` }}
+                  />
+                  {LANGS.map((l) => (
+                    <button
+                      key={l}
+                      type="button"
+                      onClick={() => onLangChange(l)}
+                      aria-pressed={l === lang}
+                      lang={l}
+                    >
+                      {l.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           </nav>
 
           <div className="status-hero-body">
@@ -256,28 +278,13 @@ export function StatusView({
         </div>
       </main>
 
-      <footer>
-        <div className="w">
-          <span>
-            Axtra MP · {footer.webBy}{' '}
-            <a href="https://github.com/ShirokamiRyzen" target="_blank" rel="noopener noreferrer">
-              ShirokamiRyzen
-            </a>
-          </span>
-          <span>
-            {footer.links.map((item, idx) => (
-              <React.Fragment key={item.href}>
-                {idx > 0 ? ' · ' : null}
-                {hardLinks ? (
-                  <a href={item.href}>{item.label}</a>
-                ) : (
-                  <Link href={item.href}>{item.label}</Link>
-                )}
-              </React.Fragment>
-            ))}
-          </span>
-        </div>
-      </footer>
+      <FooterShell
+        homeHref={homeHref}
+        note={footer.note}
+        webBy={footer.webBy}
+        columns={footer.columns}
+        hardLinks={hardLinks}
+      />
     </div>
   );
 }

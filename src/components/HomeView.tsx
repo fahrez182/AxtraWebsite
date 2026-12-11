@@ -1,17 +1,15 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import type { GitHubReleaseInfo } from '@/lib/github-releases';
 import { ChapterNav } from './ChapterNav';
 import { Icon } from './Icon';
 import { useLanguage } from './LanguageProvider';
-import { LangToggle } from './LangToggle';
-import { LegalLinks } from './DocShell';
 import { PhoneMockup } from './PhoneMockup';
 import { HeroReleaseBar, ReleaseSection } from './ReleaseSection';
 import { Rising } from './Rising';
 import { ScrollReveal } from './ScrollReveal';
+import { SiteFooter, SiteNav } from './SiteChrome';
 import { SkyCanvas } from './SkyCanvas';
 import { TimePicker } from './TimePicker';
 import { MoreDemos } from './demos/MoreDemos';
@@ -24,7 +22,7 @@ interface HomeViewProps {
 }
 
 export function HomeView({ release }: HomeViewProps) {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const { path: P, proof: Q, dsp: D, more: M, lab } = t;
 
   return (
@@ -32,19 +30,7 @@ export function HomeView({ release }: HomeViewProps) {
       <header className="hero">
         <SkyCanvas variant="hero" id="herosky" />
         <div className="w">
-          <nav className="nav">
-            <Link className="brand" href={`/?lang=${lang}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/icon.png" alt="" width={28} height={28} />
-              Axtra MP
-            </Link>
-            <div className="nav-right">
-              <Link className="nav-link" href={`/${lang}/plugins`}>
-                {t.common.plugins}
-              </Link>
-              <LangToggle />
-            </div>
-          </nav>
+          <SiteNav />
 
           <div className="hero-grid">
             <div className="copy">
@@ -194,21 +180,7 @@ export function HomeView({ release }: HomeViewProps) {
         <ReleaseSection release={release} />
       </main>
 
-      <footer>
-        <div className="w">
-          <span>
-            Axtra MP · {t.common.webBy}{' '}
-            <a
-              href="https://github.com/ShirokamiRyzen"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ShirokamiRyzen
-            </a>
-          </span>
-          <LegalLinks />
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

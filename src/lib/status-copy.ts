@@ -9,6 +9,11 @@ export interface ClientStatusCopy {
   contact: string;
   licenses: string;
   developers: string;
+  dev: string;
+  plugins: string;
+  footerNote: string;
+  footerExplore: string;
+  footerLegal: string;
   errorTitleDoc: string;
   errorKicker: string;
   errorTitle: string;
@@ -33,6 +38,11 @@ export const CLIENT_STATUS_COPY: Record<Lang, ClientStatusCopy> = {
     contact: 'Kontak',
     licenses: 'Lisensi',
     developers: 'Pengembang',
+    dev: 'Dev',
+    plugins: 'Plugin',
+    footerNote: 'Pemutar musik lokal offline untuk Android.',
+    footerExplore: 'Jelajahi',
+    footerLegal: 'Legal',
     errorTitleDoc: '500 · Terjadi kesalahan — Axtra MP',
     errorKicker: '500 · Sinyal terputus',
     errorTitle: 'Ada gangguan di sisi kami.',
@@ -57,6 +67,11 @@ export const CLIENT_STATUS_COPY: Record<Lang, ClientStatusCopy> = {
     contact: 'Contact',
     licenses: 'Licenses',
     developers: 'Developers',
+    dev: 'Dev',
+    plugins: 'Plugins',
+    footerNote: 'Offline local music player for Android.',
+    footerExplore: 'Explore',
+    footerLegal: 'Legal',
     errorTitleDoc: '500 · Something went wrong — Axtra MP',
     errorKicker: '500 · Signal interrupted',
     errorTitle: 'Something went wrong on our side.',

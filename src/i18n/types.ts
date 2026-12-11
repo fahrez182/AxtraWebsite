@@ -91,7 +91,11 @@ export interface LocaleData {
     contact: string;
     licenses: string;
     developers: string;
+    dev: string;
     plugins: string;
+    footerNote: string;
+    footerExplore: string;
+    footerLegal: string;
     backHome: string;
     webBy: string;
     langLabel: string;

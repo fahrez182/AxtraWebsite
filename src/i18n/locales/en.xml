@@ -47,7 +47,11 @@
     <contact>Contact</contact>
     <licenses>Licenses</licenses>
     <developers>Developers</developers>
+    <dev>Dev</dev>
     <plugins>Plugins</plugins>
+    <footerNote>Offline local music player for Android.</footerNote>
+    <footerExplore>Explore</footerExplore>
+    <footerLegal>Legal</footerLegal>
     <backHome>Back to home</backHome>
     <webBy>Web by</webBy>
     <langLabel>Language</langLabel>
