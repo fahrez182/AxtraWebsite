@@ -357,12 +357,12 @@
 
   <privacy>
     <title>Privacy policy</title>
-    <updated>Effective 9 December 2026 · Developer: fahrezone</updated>
+    <updated>Effective 12 December 2026 · Developer: fahrezone</updated>
     <intro>Axtra MP is a music player for the audio files on your phone. It has no accounts, ads or ad trackers, and never sends your music to us. What we receive is technical: crash reports (on by default, can be turned off) and, only if you turn them on, usage statistics without identity. This page explains the few things that leave your phone, when they do, and how to turn them off.</intro>
 
     <onDevice>
       <heading>What stays on your phone</heading>
-      <p1>Your song list from the folders you pick, playlists, favorites, the queue, play counts, per-song and per-device sound settings, the lyrics and translation cache, and song analysis results (mood, vocal detection, the lossless check). All of it lives in the app's storage and is deleted when you uninstall the app or clear its data.</p1>
+      <p1>Your song list from the folders you pick, playlists, favorites, the queue, play counts, per-song and per-device sound settings, the lyrics and translation cache, and song analysis results (mood, vocal detection, the lossless check). All of it lives in the app's storage and is deleted when you uninstall the app or clear its data. If you choose a configuration folder, a copy of your library, playlists, settings and imported lyrics is also kept there, as plain files on your phone's storage, so it outlives a reinstall; other apps with access to that storage can read it. You can let go of the folder in Lab › Configuration.</p1>
       <p2>Mood analysis, auto mix, vocal detection, lyric romanization, the lossless check and waveforms are computed on the phone, with no outside server.</p2>
     </onDevice>
 
@@ -475,7 +475,7 @@
       </section>
       <section>
         <heading>Network plugins</heading>
-        <body>A network plugin is a separate app by another publisher, which you install and allow yourself. Axtra talks to it only inside your phone, and only once you allow it. What a plugin receives: what you search for in it, the songs you play from it, and, only if you turn it on for that plugin, the titles and artists of songs on your phone, to find similar ones. A plugin cannot see Axtra's library, files or permissions. What a plugin does with that data, and the service it reaches, are governed by its publisher, not by us. Songs from a plugin play straight from the address it gives, so that server sees your IP address. For volume matching, Axtra downloads part of a network song to measure it on the phone (about 1 MB per song); on mobile data only if "Measure on mobile data" is on. A plugin's approval can be revoked at any time in Music folders › Network.</body>
+        <body>A network plugin is a separate app by another publisher, which you install and allow yourself. Axtra talks to it only inside your phone, and only once you allow it. What a plugin receives: what you search for in it and the songs you play from it. Your library and playlists only as far as you choose for that plugin: no (the default); read (titles, artists, albums and lengths of your songs, and your playlists); or read and change (it may also make playlists and add, move or take out songs, and delete only playlists it made). Every change a plugin makes is shown to you and can be undone. A plugin never sees play counts, hearts, sound settings, files or Axtra's permissions. A plugin may give its own settings to your configuration folder, never a sign-in. What a plugin does with that data, and the service it reaches, are governed by its publisher, not by us. Songs from a plugin play straight from the address it gives, so that server sees your IP address. For volume matching, Axtra downloads part of a network song to measure it on the phone (about 1 MB per song); on mobile data only if "Measure on mobile data" is on. A plugin's approval can be revoked at any time in Music folders › Network.</body>
       </section>
       <section>
         <heading>Children</heading>
@@ -685,7 +685,7 @@
   </licenses>
   <developers>
     <title>For developers</title>
-    <updated>SDK 0.1.0 · versionCode 10 · Apache-2.0</updated>
+    <updated>SDK 0.2.0 · versionCode 20 · Apache-2.0</updated>
     <intro>
       <item>Axtra MP can play songs from network services through **plugins**: separate Android apps, from any publisher, signed with their own key. Your own music server, a cloud folder, a catalogue. The songs play in Axtra's player, through the same audio path, cache and loudness matching as the songs on the phone.</item>
       <item>Axtra does not make, review or vouch for plugins. A plugin's publisher answers for the service it reaches and for that service's terms.</item>
@@ -703,10 +703,13 @@
       <row><can>Answer searches, lists, artists and "songs like this one"</can><cannot>Run code inside Axtra</cannot></row>
       <row><can>Give an address to play a song from: `https`, or `http` on the home network; one file, or HLS or DASH segments</can><cannot>Make Axtra open files on the phone (`file:`, `content:`), or play locked (DRM) audio</cannot></row>
       <row><can>Give a song's lyrics, details and loudness, and offer songs for Axtra's mood mix</can><cannot>Arrange Axtra's screens: shelves, order and labels are Axtra's own</cannot></row>
-      <row><can>Use its own network, accounts and settings</can><cannot>See the Library, the phone's other songs or Axtra's permissions</cannot></row>
+      <row><can>Give a song's music video, played muted behind Now Playing</can><cannot>Show anything but the artist's own video</cannot></row>
+      <row><can>Use its own network, accounts and settings, and keep its settings in the listener's configuration folder</can><cannot>Put a sign-in in that folder: it is plain files other apps may read</cannot></row>
+      <row><can>Say a song may not be kept on the phone</can><cannot>Choose how much of its songs the phone keeps: that is the listener's, per plugin</cannot></row>
+      <row><can>Read the Library and playlists, and make and change playlists, as far as the listener lets it</can><cannot>See plays, hearts or files, delete a playlist it did not make, or change anything unseen: every change is shown and can be undone</cannot></row>
       <row><can>Choose its name and icon</can><cannot>Hide its package name or publisher</cannot></row>
     </abilities>
-    <abilitiesNote>Titles of songs on the phone are sent to a plugin only if the listener turns that on for it.</abilitiesNote>
+    <abilitiesNote>The listener chooses per plugin how far it may into the Library: no (the default), read, or read and change. Read also lets Axtra name songs on the phone to it for similar songs and music videos.</abilitiesNote>
     <startHeading>Getting started</startHeading>
     <startDeps>Add the SDK from JitPack:</startDeps>
     <startSource>Write the source, then serve it through a provider. In Kotlin, implement `NetworkSource` (`suspend` calls); in Java, implement `BlockingNetworkSource` (plain methods), wrapped in `NetworkSources.blocking(...)`.</startSource>

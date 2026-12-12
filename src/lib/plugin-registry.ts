@@ -108,8 +108,8 @@ export type SdkCompatibilityStatus = 'supported' | 'unsupported' | 'deprecated';
 
 export const MIN_SUPPORTED_AXTRA_SDK_CODE = 10;
 export const DEFAULT_LATEST_AXTRA_SDK: AxtraNetworkSdkInfo = {
-  versionName: '0.1.0',
-  versionCode: 10,
+  versionName: '0.2.0',
+  versionCode: 20,
 };
 
 export function getPluginRegistryBaseUrl(): string {
