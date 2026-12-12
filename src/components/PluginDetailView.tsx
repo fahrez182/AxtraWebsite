@@ -253,10 +253,13 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
                   {release.assets.map((asset) => (
                     <li key={asset.id}>
                       <a href={asset.downloadUrl}>
-                        <span className="plugin-asset-name">{asset.name}</span>
-                        <span className="plugin-asset-meta">
-                          {formatBytes(asset.size)} · {asset.downloadCount} {P.downloadsUnit}
+                        <span className="plugin-asset-info">
+                          <span className="plugin-asset-name">{asset.name}</span>
+                          <span className="plugin-asset-meta">
+                            {formatBytes(asset.size)} · {asset.downloadCount} {P.downloadsUnit}
+                          </span>
                         </span>
+                        <Icon name="download" size={16} className="plugin-asset-ico" />
                       </a>
                     </li>
                   ))}
@@ -275,11 +278,18 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
                         target={old.primaryApk ? undefined : '_blank'}
                         rel={old.primaryApk ? undefined : 'noopener noreferrer'}
                       >
-                        <span className="plugin-asset-name">{old.name || old.tagName}</span>
-                        <span className="plugin-asset-meta">
-                          {formatDate(old.publishedAt, lang) ?? old.tagName}
-                          {old.primaryApk ? ` · ${formatBytes(old.primaryApk.size)}` : ''}
+                        <span className="plugin-asset-info">
+                          <span className="plugin-asset-name">{old.name || old.tagName}</span>
+                          <span className="plugin-asset-meta">
+                            {formatDate(old.publishedAt, lang) ?? old.tagName}
+                            {old.primaryApk ? ` · ${formatBytes(old.primaryApk.size)}` : ''}
+                          </span>
                         </span>
+                        <Icon
+                          name={old.primaryApk ? 'download' : 'arrowUpRight'}
+                          size={16}
+                          className="plugin-asset-ico"
+                        />
                       </a>
                     </li>
                   ))}
