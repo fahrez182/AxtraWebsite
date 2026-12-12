@@ -45,7 +45,8 @@ export interface PluginSummary {
   tags: string[];
   icon: string | null;
   license: string | null;
-  minAxtraVersion: number | null;
+  minAxtraNetwork?: string | number | null;
+  minAxtraVersion?: number | null;
   stats: PluginStats;
   latestRelease: PluginLatestRelease | null;
 }
@@ -69,7 +70,8 @@ export interface PluginDetail {
   screenshots: string[];
   license: string | null;
   homepage: string | null;
-  minAxtraVersion: number | null;
+  minAxtraNetwork?: string | number | null;
+  minAxtraVersion?: number | null;
   includePrereleases: boolean;
   stats: PluginStats;
   release: GitHubReleaseInfo;
@@ -124,6 +126,58 @@ export function pickLocalized(
   if (!value) return '';
   if (typeof value === 'string') return value;
   return value[lang] || value.en || value.id || '';
+}
+
+/**
+ * Formats an axtra-network SDK minimum requirement into both semver and SDK versionCode.
+ * Follows the SDK formula documented on /developers: versionCode = major*100 + minor*10 + patch
+ * (e.g. 0.1.0 = 10, 0.1.1 = 11, 1.2.3 = 123).
+ */
+export function formatAxtraNetworkRequirement(
+  minAxtraNetwork?: string | number | null,
+  minAxtraVersion?: number | null
+): { versionName: string; versionCode: number | null } | null {
+  const raw = minAxtraNetwork ?? minAxtraVersion;
+  if (raw == null || raw === '') return null;
+
+  if (typeof raw === 'number' && Number.isInteger(raw) && raw > 0) {
+    const major = Math.floor(raw / 100);
+    const minor = Math.floor((raw % 100) / 10);
+    const patch = raw % 10;
+    return {
+      versionName: `${major}.${minor}.${patch}`,
+      versionCode: raw,
+    };
+  }
+
+  const trimmed = String(raw).trim().replace(/^v/i, '');
+  if (!trimmed) return null;
+
+  if (/^\d+$/.test(trimmed)) {
+    const code = Number.parseInt(trimmed, 10);
+    if (code > 0) {
+      const major = Math.floor(code / 100);
+      const minor = Math.floor((code % 100) / 10);
+      const patch = code % 10;
+      return {
+        versionName: `${major}.${minor}.${patch}`,
+        versionCode: code,
+      };
+    }
+  }
+
+  const semver = /^(\d+)\.(\d+)\.(\d+)$/.exec(trimmed);
+  if (semver) {
+    const major = Number.parseInt(semver[1], 10);
+    const minor = Number.parseInt(semver[2], 10);
+    const patch = Number.parseInt(semver[3], 10);
+    return {
+      versionName: `${major}.${minor}.${patch}`,
+      versionCode: major * 100 + minor * 10 + patch,
+    };
+  }
+
+  return { versionName: trimmed, versionCode: null };
 }
 
 export function getPluginOwner(plugin: Pick<PluginSummary, 'author' | 'repo'>): string {

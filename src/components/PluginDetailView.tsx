@@ -2,7 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 import { formatBytes } from '@/lib/github-releases';
-import { pickLocalized, type PluginDetail } from '@/lib/plugin-registry';
+import {
+  formatAxtraNetworkRequirement,
+  pickLocalized,
+  type PluginDetail,
+} from '@/lib/plugin-registry';
 import { DocShell } from './DocShell';
 import { Icon, VerifiedBadge } from './Icon';
 import { useLanguage } from './LanguageProvider';
@@ -142,6 +146,10 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
   const release = plugin.release;
   const apk = release.primaryApk;
   const publishedDate = formatDate(release.publishedAt, lang);
+  const sdkRequirement = formatAxtraNetworkRequirement(
+    plugin.minAxtraNetwork,
+    plugin.minAxtraVersion
+  );
 
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -342,10 +350,14 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
                   <code>{plugin.scheme}://</code>
                 </div>
               ) : null}
-              {plugin.minAxtraVersion ? (
+              {sdkRequirement ? (
                 <div className="plugin-spec-row">
                   <span>{P.minAxtra}</span>
-                  <code>versionCode {plugin.minAxtraVersion}+</code>
+                  <code>
+                    {sdkRequirement.versionCode != null
+                      ? `${sdkRequirement.versionName}+ (code ${sdkRequirement.versionCode})`
+                      : `${sdkRequirement.versionName}+`}
+                  </code>
                 </div>
               ) : null}
               {plugin.license ? (
