@@ -3,8 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import { formatBytes } from '@/lib/github-releases';
 import {
+  DEFAULT_LATEST_AXTRA_SDK,
   formatAxtraNetworkRequirement,
+  getAxtraNetworkCompatibility,
   pickLocalized,
+  type AxtraNetworkSdkInfo,
   type PluginDetail,
 } from '@/lib/plugin-registry';
 import { DocShell } from './DocShell';
@@ -13,6 +16,7 @@ import { useLanguage } from './LanguageProvider';
 
 interface PluginDetailViewProps {
   plugin: PluginDetail;
+  latestSdk?: AxtraNetworkSdkInfo;
 }
 
 function formatDate(iso: string | null, lang: string): string | null {
@@ -136,7 +140,10 @@ function PluginReleaseNotes({ body }: { body: string }) {
   return <div className="plugin-notes">{blocks}</div>;
 }
 
-export function PluginDetailView({ plugin }: PluginDetailViewProps) {
+export function PluginDetailView({
+  plugin,
+  latestSdk = DEFAULT_LATEST_AXTRA_SDK,
+}: PluginDetailViewProps) {
   const { t, lang } = useLanguage();
   const P = t.plugins;
 
@@ -149,6 +156,10 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
   const sdkRequirement = formatAxtraNetworkRequirement(
     plugin.minAxtraNetwork,
     plugin.minAxtraVersion
+  );
+  const sdkStatus = getAxtraNetworkCompatibility(
+    sdkRequirement?.versionCode,
+    latestSdk.versionCode
   );
 
   const [imgFailed, setImgFailed] = useState(false);
@@ -353,11 +364,23 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
               {sdkRequirement ? (
                 <div className="plugin-spec-row">
                   <span>{P.minAxtra}</span>
-                  <code>
-                    {sdkRequirement.versionCode != null
-                      ? `${sdkRequirement.versionName}+ (code ${sdkRequirement.versionCode})`
-                      : `${sdkRequirement.versionName}+`}
-                  </code>
+                  <div className="plugin-spec-val">
+                    <code>
+                      {sdkRequirement.versionCode != null
+                        ? `${sdkRequirement.versionName}+ (code ${sdkRequirement.versionCode})`
+                        : `${sdkRequirement.versionName}+`}
+                    </code>
+                    {sdkStatus === 'unsupported' ? (
+                      <span className="plugin-sdk-status unsupported">{P.sdkUnsupported}</span>
+                    ) : sdkStatus === 'deprecated' ? (
+                      <span className="plugin-sdk-status deprecated">{P.sdkDeprecated}</span>
+                    ) : null}
+                  </div>
+                  {sdkStatus === 'unsupported' ? (
+                    <p className="plugin-spec-hint">{P.sdkUnsupportedHint}</p>
+                  ) : sdkStatus === 'deprecated' ? (
+                    <p className="plugin-spec-hint">{P.sdkDeprecatedHint}</p>
+                  ) : null}
                 </div>
               ) : null}
               {plugin.license ? (

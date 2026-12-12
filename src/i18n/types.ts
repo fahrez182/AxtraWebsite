@@ -337,6 +337,10 @@ export interface LocaleData {
     aboutHeading: string;
     verifiedBadge: string;
     verifiedPublisher: string;
+    sdkUnsupported: string;
+    sdkDeprecated: string;
+    sdkUnsupportedHint: string;
+    sdkDeprecatedHint: string;
   };
   status: {
     notFoundKicker: string;

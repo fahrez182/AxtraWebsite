@@ -775,6 +775,10 @@
     <aboutHeading>Tentang</aboutHeading>
     <verifiedBadge>Terverifikasi</verifiedBadge>
     <verifiedPublisher>Penerbit terverifikasi</verifiedPublisher>
+    <sdkUnsupported>Tidak didukung</sdkUnsupported>
+    <sdkDeprecated>Usang</sdkDeprecated>
+    <sdkUnsupportedHint>Membutuhkan SDK axtra-network yang lebih baru dari rilis saat ini.</sdkUnsupportedHint>
+    <sdkDeprecatedHint>Menargetkan SDK axtra-network lama di bawah 0.1.0.</sdkDeprecatedHint>
   </plugins>
   <status>
     <notFoundKicker>404 · Jalur kosong</notFoundKicker>

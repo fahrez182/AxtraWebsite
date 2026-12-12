@@ -775,6 +775,10 @@
     <aboutHeading>About</aboutHeading>
     <verifiedBadge>Verified</verifiedBadge>
     <verifiedPublisher>Verified publisher</verifiedPublisher>
+    <sdkUnsupported>Not supported</sdkUnsupported>
+    <sdkDeprecated>Deprecated</sdkDeprecated>
+    <sdkUnsupportedHint>Requires a newer axtra-network SDK than the current release.</sdkUnsupportedHint>
+    <sdkDeprecatedHint>Targets an older axtra-network SDK below 0.1.0.</sdkDeprecatedHint>
   </plugins>
   <status>
     <notFoundKicker>404 · Missing path</notFoundKicker>

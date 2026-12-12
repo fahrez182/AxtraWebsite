@@ -97,6 +97,20 @@ export interface PluginCatalogResponse {
 
 const DEFAULT_REGISTRY_URL = 'https://shirokamiryzen.github.io/Axtra-Plugin-BE';
 export const PLUGIN_REGISTRY_REPO_URL = 'https://github.com/ShirokamiRyzen/Axtra-Plugin-BE';
+const AXTRA_NETWORK_REPO = 'fahrez182/axtra-network';
+
+export interface AxtraNetworkSdkInfo {
+  versionName: string;
+  versionCode: number;
+}
+
+export type SdkCompatibilityStatus = 'supported' | 'unsupported' | 'deprecated';
+
+export const MIN_SUPPORTED_AXTRA_SDK_CODE = 10;
+export const DEFAULT_LATEST_AXTRA_SDK: AxtraNetworkSdkInfo = {
+  versionName: '0.1.0',
+  versionCode: 10,
+};
 
 export function getPluginRegistryBaseUrl(): string {
   const raw = process.env.AXTRA_PLUGIN_REGISTRY_URL?.trim();
@@ -178,6 +192,51 @@ export function formatAxtraNetworkRequirement(
   }
 
   return { versionName: trimmed, versionCode: null };
+}
+
+export function getAxtraNetworkCompatibility(
+  versionCode: number | null | undefined,
+  latestSdkCode: number = DEFAULT_LATEST_AXTRA_SDK.versionCode
+): SdkCompatibilityStatus | null {
+  if (versionCode == null || !Number.isFinite(versionCode)) return null;
+  if (versionCode > latestSdkCode) return 'unsupported';
+  if (versionCode < MIN_SUPPORTED_AXTRA_SDK_CODE) return 'deprecated';
+  return 'supported';
+}
+
+export async function fetchLatestAxtraNetworkSdk(): Promise<AxtraNetworkSdkInfo> {
+  const headers: HeadersInit = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'AxtraWebsite-NextJS',
+  };
+  const token = process.env.GITHUB_TOKEN?.trim();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const init: RequestInit & { next?: { revalidate: number } } =
+    process.env.NODE_ENV === 'development'
+      ? { headers, cache: 'no-store' }
+      : { headers, next: { revalidate: 3600 } };
+
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${AXTRA_NETWORK_REPO}/releases/latest`,
+      init
+    );
+    if (!res.ok) return DEFAULT_LATEST_AXTRA_SDK;
+    const data = (await res.json()) as { tag_name?: string };
+    const parsed = formatAxtraNetworkRequirement(data.tag_name);
+    if (parsed && parsed.versionCode != null) {
+      return {
+        versionName: parsed.versionName,
+        versionCode: parsed.versionCode,
+      };
+    }
+    return DEFAULT_LATEST_AXTRA_SDK;
+  } catch {
+    return DEFAULT_LATEST_AXTRA_SDK;
+  }
 }
 
 export function getPluginOwner(plugin: Pick<PluginSummary, 'author' | 'repo'>): string {

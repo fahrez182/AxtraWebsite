@@ -4,8 +4,12 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { formatBytes } from '@/lib/github-releases';
 import {
+  DEFAULT_LATEST_AXTRA_SDK,
+  formatAxtraNetworkRequirement,
+  getAxtraNetworkCompatibility,
   getPluginPath,
   pickLocalized,
+  type AxtraNetworkSdkInfo,
   type PluginCatalogResponse,
   type PluginSummary,
 } from '@/lib/plugin-registry';
@@ -15,6 +19,7 @@ import { useLanguage } from './LanguageProvider';
 
 interface PluginsViewProps {
   catalog: PluginCatalogResponse;
+  latestSdk?: AxtraNetworkSdkInfo;
 }
 
 type SortKey = 'latest' | 'popular' | 'name';
@@ -62,7 +67,10 @@ function PluginAvatar({ plugin }: { plugin: PluginSummary }) {
   );
 }
 
-export function PluginsView({ catalog }: PluginsViewProps) {
+export function PluginsView({
+  catalog,
+  latestSdk = DEFAULT_LATEST_AXTRA_SDK,
+}: PluginsViewProps) {
   const { t, lang } = useLanguage();
   const P = t.plugins;
 
@@ -247,6 +255,14 @@ export function PluginsView({ catalog }: PluginsViewProps) {
               const apk = plugin.latestRelease?.primaryApk ?? null;
               const versionTag = plugin.latestRelease?.tagName ?? null;
               const detailHref = getPluginPath(plugin, lang);
+              const sdkReq = formatAxtraNetworkRequirement(
+                plugin.minAxtraNetwork,
+                plugin.minAxtraVersion
+              );
+              const sdkStatus = getAxtraNetworkCompatibility(
+                sdkReq?.versionCode,
+                latestSdk.versionCode
+              );
 
               return (
                 <article className="plugin-card" key={plugin.id}>
@@ -264,6 +280,21 @@ export function PluginsView({ catalog }: PluginsViewProps) {
                         ) : (
                           <span className="plugin-ver muted">{P.noReleaseYet}</span>
                         )}
+                        {sdkStatus === 'unsupported' ? (
+                          <span
+                            className="plugin-sdk-status unsupported"
+                            title={P.sdkUnsupportedHint}
+                          >
+                            {P.sdkUnsupported}
+                          </span>
+                        ) : sdkStatus === 'deprecated' ? (
+                          <span
+                            className="plugin-sdk-status deprecated"
+                            title={P.sdkDeprecatedHint}
+                          >
+                            {P.sdkDeprecated}
+                          </span>
+                        ) : null}
                       </div>
                       <div className="plugin-card-meta">
                         <span className="plugin-author">

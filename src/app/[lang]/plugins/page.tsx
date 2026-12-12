@@ -6,7 +6,7 @@ import { PluginsView } from '@/components/PluginsView';
 import { LANGS, type Lang } from '@/i18n/types';
 import { getLocaleBundle } from '@/i18n/xml';
 import { buildPageMetadata } from '@/lib/metadata';
-import { fetchPluginCatalog } from '@/lib/plugin-registry';
+import { fetchLatestAxtraNetworkSdk, fetchPluginCatalog } from '@/lib/plugin-registry';
 
 export const revalidate = 300;
 
@@ -34,10 +34,14 @@ export default async function LangPluginsPage({
     notFound();
   }
 
-  const [bundle, catalog] = [getLocaleBundle(), await fetchPluginCatalog()];
+  const bundle = getLocaleBundle();
+  const [catalog, latestSdk] = await Promise.all([
+    fetchPluginCatalog(),
+    fetchLatestAxtraNetworkSdk(),
+  ]);
   return (
     <LanguageProvider bundle={bundle} initialLang={lang as Lang} page="plugins">
-      <PluginsView catalog={catalog} />
+      <PluginsView catalog={catalog} latestSdk={latestSdk} />
     </LanguageProvider>
   );
 }

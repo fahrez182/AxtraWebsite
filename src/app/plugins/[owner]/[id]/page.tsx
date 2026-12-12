@@ -5,7 +5,11 @@ import { LanguageProvider } from '@/components/LanguageProvider';
 import { PluginDetailView } from '@/components/PluginDetailView';
 import { getLocaleBundle } from '@/i18n/xml';
 import { buildPluginDetailMetadata } from '@/lib/metadata';
-import { fetchPluginDetailByOwner, getPluginOwnerSlug } from '@/lib/plugin-registry';
+import {
+  fetchLatestAxtraNetworkSdk,
+  fetchPluginDetailByOwner,
+  getPluginOwnerSlug,
+} from '@/lib/plugin-registry';
 
 export const revalidate = 60;
 
@@ -29,7 +33,10 @@ export default async function PluginOwnerDetailPage({
   params: Promise<{ owner: string; id: string }>;
 }) {
   const { owner, id } = await params;
-  const plugin = await fetchPluginDetailByOwner(owner, id);
+  const [plugin, latestSdk] = await Promise.all([
+    fetchPluginDetailByOwner(owner, id),
+    fetchLatestAxtraNetworkSdk(),
+  ]);
   if (!plugin) {
     notFound();
   }
@@ -37,7 +44,7 @@ export default async function PluginOwnerDetailPage({
   const bundle = getLocaleBundle();
   return (
     <LanguageProvider bundle={bundle} initialLang="id" page="plugins">
-      <PluginDetailView plugin={plugin} />
+      <PluginDetailView plugin={plugin} latestSdk={latestSdk} />
     </LanguageProvider>
   );
 }

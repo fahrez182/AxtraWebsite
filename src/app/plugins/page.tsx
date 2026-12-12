@@ -4,7 +4,7 @@ import { LanguageProvider } from '@/components/LanguageProvider';
 import { PluginsView } from '@/components/PluginsView';
 import { getLocaleBundle } from '@/i18n/xml';
 import { buildPageMetadata } from '@/lib/metadata';
-import { fetchPluginCatalog } from '@/lib/plugin-registry';
+import { fetchLatestAxtraNetworkSdk, fetchPluginCatalog } from '@/lib/plugin-registry';
 
 export const revalidate = 300;
 
@@ -13,10 +13,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PluginsPage() {
-  const [bundle, catalog] = [getLocaleBundle(), await fetchPluginCatalog()];
+  const bundle = getLocaleBundle();
+  const [catalog, latestSdk] = await Promise.all([
+    fetchPluginCatalog(),
+    fetchLatestAxtraNetworkSdk(),
+  ]);
   return (
     <LanguageProvider bundle={bundle} initialLang="id" page="plugins">
-      <PluginsView catalog={catalog} />
+      <PluginsView catalog={catalog} latestSdk={latestSdk} />
     </LanguageProvider>
   );
 }

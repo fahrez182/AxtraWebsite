@@ -434,6 +434,10 @@ function parseLocaleFile(lang: Lang): LocaleData {
       aboutHeading: str(root.plugins.aboutHeading),
       verifiedBadge: str(root.plugins.verifiedBadge),
       verifiedPublisher: str(root.plugins.verifiedPublisher),
+      sdkUnsupported: str(root.plugins.sdkUnsupported),
+      sdkDeprecated: str(root.plugins.sdkDeprecated),
+      sdkUnsupportedHint: str(root.plugins.sdkUnsupportedHint),
+      sdkDeprecatedHint: str(root.plugins.sdkDeprecatedHint),
     },
     status: {
       notFoundKicker: str(root.status.notFoundKicker),
