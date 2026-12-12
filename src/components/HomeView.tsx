@@ -104,7 +104,7 @@ export function HomeView({ release }: HomeViewProps) {
             </div>
             <p>{Q.p}</p>
           </header>
-          <div className="lead-grid">
+          <div className="lead-grid flip">
             <SpecDemo />
             <ul className="specs">
               {Q.specs.map((spec) => (

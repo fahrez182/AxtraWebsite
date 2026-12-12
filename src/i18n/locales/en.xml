@@ -773,6 +773,8 @@
     <sortName>A–Z</sortName>
     <clearFilters>Reset filters</clearFilters>
     <aboutHeading>About</aboutHeading>
+    <verifiedBadge>Verified</verifiedBadge>
+    <verifiedPublisher>Verified publisher</verifiedPublisher>
   </plugins>
   <status>
     <notFoundKicker>404 · Missing path</notFoundKicker>

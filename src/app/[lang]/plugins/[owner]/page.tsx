@@ -7,13 +7,13 @@ export const revalidate = 60;
 export default async function LegacyLangPluginDetailRedirect({
   params,
 }: {
-  params: Promise<{ lang: string; id: string }>;
+  params: Promise<{ lang: string; owner: string }>;
 }) {
-  const { lang, id } = await params;
+  const { lang, owner: legacyId } = await params;
   if (!LANGS.includes(lang as Lang)) {
     notFound();
   }
-  const plugin = await fetchPluginDetail(id);
+  const plugin = await fetchPluginDetail(legacyId);
   if (!plugin) {
     notFound();
   }

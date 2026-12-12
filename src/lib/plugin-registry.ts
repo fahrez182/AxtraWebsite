@@ -35,6 +35,7 @@ export interface PluginSummary {
   name: string;
   summary: LocalizedText;
   author: PluginAuthor;
+  is_verified_publisher?: boolean;
   repo: string;
   repoUrl: string;
   releasesPageUrl: string;
@@ -56,6 +57,7 @@ export interface PluginDetail {
   summary: LocalizedText;
   description: LocalizedText | null;
   author: PluginAuthor;
+  is_verified_publisher?: boolean;
   repo: string;
   repoUrl: string;
   releasesPageUrl: string;

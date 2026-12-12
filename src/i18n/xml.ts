@@ -432,6 +432,8 @@ function parseLocaleFile(lang: Lang): LocaleData {
       sortName: str(root.plugins.sortName),
       clearFilters: str(root.plugins.clearFilters),
       aboutHeading: str(root.plugins.aboutHeading),
+      verifiedBadge: str(root.plugins.verifiedBadge),
+      verifiedPublisher: str(root.plugins.verifiedPublisher),
     },
     status: {
       notFoundKicker: str(root.status.notFoundKicker),

@@ -91,6 +91,32 @@ const ICONS: Record<string, string[]> = {
   ],
 };
 
+export function VerifiedBadge({ label, size = 15 }: { label: string; size?: number }) {
+  return (
+    <span className="plugin-verified-icon" title={label} aria-label={label} role="img">
+      <svg
+        viewBox="0 0 24 24"
+        width={size}
+        height={size}
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+          fill="currentColor"
+        />
+        <path
+          d="M9 12.2l2 2 4.2-4.4"
+          stroke="#FFFFFF"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
 interface IconProps {
   name: string;
   size?: number;

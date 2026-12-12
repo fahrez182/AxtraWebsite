@@ -6,10 +6,10 @@ export const revalidate = 60;
 export default async function LegacyPluginDetailRedirect({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ owner: string }>;
 }) {
-  const { id } = await params;
-  const plugin = await fetchPluginDetail(id);
+  const { owner: legacyId } = await params;
+  const plugin = await fetchPluginDetail(legacyId);
   if (!plugin) {
     notFound();
   }

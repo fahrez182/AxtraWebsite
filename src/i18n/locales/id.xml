@@ -773,6 +773,8 @@
     <sortName>A–Z</sortName>
     <clearFilters>Reset filter</clearFilters>
     <aboutHeading>Tentang</aboutHeading>
+    <verifiedBadge>Terverifikasi</verifiedBadge>
+    <verifiedPublisher>Penerbit terverifikasi</verifiedPublisher>
   </plugins>
   <status>
     <notFoundKicker>404 · Jalur kosong</notFoundKicker>

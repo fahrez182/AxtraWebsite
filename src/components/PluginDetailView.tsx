@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { formatBytes } from '@/lib/github-releases';
 import { pickLocalized, type PluginDetail } from '@/lib/plugin-registry';
 import { DocShell } from './DocShell';
-import { Icon } from './Icon';
+import { Icon, VerifiedBadge } from './Icon';
 import { useLanguage } from './LanguageProvider';
 
 interface PluginDetailViewProps {
@@ -24,6 +24,112 @@ function formatDate(iso: string | null, lang: string): string | null {
   } catch {
     return iso.slice(0, 10);
   }
+}
+
+function renderReleaseInline(text: string): React.ReactNode[] {
+  const tokenPattern =
+    /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s)]+|\([0-9a-f]{7,10}\))/g;
+  const parts = text.split(tokenPattern);
+
+  return parts.map((part, idx) => {
+    if (!part) return null;
+
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={idx}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return <code key={idx}>{part.slice(1, -1)}</code>;
+    }
+    const mdLink = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/.exec(part);
+    if (mdLink) {
+      return (
+        <a key={idx} href={mdLink[2]} target="_blank" rel="noopener noreferrer">
+          {mdLink[1]}
+        </a>
+      );
+    }
+    if (/^https?:\/\/[^\s)]+$/.test(part)) {
+      const display = part.replace(/^https?:\/\/github\.com\//, '');
+      return (
+        <a key={idx} href={part} target="_blank" rel="noopener noreferrer">
+          {display}
+        </a>
+      );
+    }
+    if (/^\([0-9a-f]{7,10}\)$/.test(part)) {
+      return (
+        <code key={idx} className="plugin-commit">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+function PluginReleaseNotes({ body }: { body: string }) {
+  const lines = body
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((line) => line.replace(/\t+/g, ' ').trim());
+
+  const blocks: React.ReactNode[] = [];
+  let listItems: string[] = [];
+
+  const flushList = (key: string) => {
+    if (listItems.length === 0) return;
+    blocks.push(
+      <ul key={key}>
+        {listItems.map((item, i) => (
+          <li key={i}>{renderReleaseInline(item)}</li>
+        ))}
+      </ul>
+    );
+    listItems = [];
+  };
+
+  lines.forEach((rawLine, idx) => {
+    const line = rawLine.replace(/\s{2,}/g, ' ');
+    if (!line) {
+      flushList(`ul-${idx}`);
+      return;
+    }
+
+    const listMatch = /^[-*]\s+(.+)$/.exec(line);
+    if (listMatch) {
+      listItems.push(listMatch[1].trim());
+      return;
+    }
+
+    flushList(`ul-${idx}`);
+
+    const headingMatch = /^(#{1,4})\s+(.+)$/.exec(line);
+    if (headingMatch) {
+      const level = headingMatch[1].length;
+      const content = headingMatch[2].trim();
+      if (level <= 2) {
+        blocks.push(
+          <h3 key={`h-${idx}`} className="plugin-notes-title">
+            {renderReleaseInline(content)}
+          </h3>
+        );
+      } else {
+        blocks.push(
+          <h4 key={`h-${idx}`} className="plugin-notes-sub">
+            {renderReleaseInline(content)}
+          </h4>
+        );
+      }
+      return;
+    }
+
+    blocks.push(<p key={`p-${idx}`}>{renderReleaseInline(line)}</p>);
+  });
+
+  flushList('ul-end');
+  if (blocks.length === 0) return null;
+
+  return <div className="plugin-notes">{blocks}</div>;
 }
 
 export function PluginDetailView({ plugin }: PluginDetailViewProps) {
@@ -81,15 +187,20 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
             </div>
             <p className="plugin-detail-summary">{summary}</p>
             <div className="plugin-card-meta">
-              <span>
-                {P.byAuthor}{' '}
-                {plugin.author.url ? (
-                  <a href={plugin.author.url} target="_blank" rel="noopener noreferrer">
-                    {plugin.author.name}
-                  </a>
-                ) : (
-                  plugin.author.name
-                )}
+              <span className="plugin-author">
+                <span>
+                  {P.byAuthor}{' '}
+                  {plugin.author.url ? (
+                    <a href={plugin.author.url} target="_blank" rel="noopener noreferrer">
+                      {plugin.author.name}
+                    </a>
+                  ) : (
+                    plugin.author.name
+                  )}
+                </span>
+                {plugin.is_verified_publisher === true ? (
+                  <VerifiedBadge label={P.verifiedPublisher} size={16} />
+                ) : null}
               </span>
               <span>·</span>
               <span>{categoryLabel}</span>
@@ -117,8 +228,13 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
             <section className="plugin-section">
               <h2>{P.installHeading}</h2>
               <ol className="plugin-install-list">
-                {P.installSteps.map((step) => (
-                  <li key={step}>{step}</li>
+                {P.installSteps.map((step, idx) => (
+                  <li key={step}>
+                    <span className="plugin-install-num" aria-hidden="true">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="plugin-install-copy">{step}</span>
+                  </li>
                 ))}
               </ol>
             </section>
@@ -126,7 +242,7 @@ export function PluginDetailView({ plugin }: PluginDetailViewProps) {
             {release.body ? (
               <section className="plugin-section">
                 <h2>{P.releaseNotes}</h2>
-                <pre className="plugin-notes">{release.body}</pre>
+                <PluginReleaseNotes body={release.body} />
               </section>
             ) : null}
 

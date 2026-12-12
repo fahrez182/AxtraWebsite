@@ -335,6 +335,8 @@ export interface LocaleData {
     sortName: string;
     clearFilters: string;
     aboutHeading: string;
+    verifiedBadge: string;
+    verifiedPublisher: string;
   };
   status: {
     notFoundKicker: string;

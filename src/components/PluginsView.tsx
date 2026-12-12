@@ -10,7 +10,7 @@ import {
   type PluginSummary,
 } from '@/lib/plugin-registry';
 import { DocShell } from './DocShell';
-import { Icon } from './Icon';
+import { Icon, VerifiedBadge } from './Icon';
 import { useLanguage } from './LanguageProvider';
 
 interface PluginsViewProps {
@@ -266,19 +266,24 @@ export function PluginsView({ catalog }: PluginsViewProps) {
                         )}
                       </div>
                       <div className="plugin-card-meta">
-                        <span>
-                          {P.byAuthor}{' '}
-                          {plugin.author.url ? (
-                            <a
-                              href={plugin.author.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              {plugin.author.name}
-                            </a>
-                          ) : (
-                            plugin.author.name
-                          )}
+                        <span className="plugin-author">
+                          <span>
+                            {P.byAuthor}{' '}
+                            {plugin.author.url ? (
+                              <a
+                                href={plugin.author.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {plugin.author.name}
+                              </a>
+                            ) : (
+                              plugin.author.name
+                            )}
+                          </span>
+                          {plugin.is_verified_publisher === true ? (
+                            <VerifiedBadge label={P.verifiedPublisher} size={15} />
+                          ) : null}
                         </span>
                         <span>·</span>
                         <span>{categoryLabel}</span>
