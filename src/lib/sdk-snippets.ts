@@ -11,7 +11,7 @@ dependencyResolutionManagement {
 
 // your plugin's build.gradle.kts
 dependencies {
-    implementation("com.github.fahrez182:axtra-network:0.2.0")
+    implementation("com.github.fahrez182:axtra-network:0.3.0")
 }`,
   groovy: `// settings.gradle
 dependencyResolutionManagement {
@@ -20,7 +20,7 @@ dependencyResolutionManagement {
 
 // your plugin's build.gradle
 dependencies {
-    implementation 'com.github.fahrez182:axtra-network:0.2.0'
+    implementation 'com.github.fahrez182:axtra-network:0.3.0'
 }`,
 } as const;
 

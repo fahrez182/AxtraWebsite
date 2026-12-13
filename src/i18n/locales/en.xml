@@ -357,7 +357,7 @@
 
   <privacy>
     <title>Privacy policy</title>
-    <updated>Effective 12 December 2026 · Developer: fahrezone</updated>
+    <updated>Effective 13 December 2026 · Developer: fahrezone</updated>
     <intro>Axtra MP is a music player for the audio files on your phone. It has no accounts, ads or ad trackers, and never sends your music to us. What we receive is technical: crash reports (on by default, can be turned off) and, only if you turn them on, usage statistics without identity. This page explains the few things that leave your phone, when they do, and how to turn them off.</intro>
 
     <onDevice>
@@ -475,7 +475,7 @@
       </section>
       <section>
         <heading>Network plugins</heading>
-        <body>A network plugin is a separate app by another publisher, which you install and allow yourself. Axtra talks to it only inside your phone, and only once you allow it. What a plugin receives: what you search for in it and the songs you play from it. Your library and playlists only as far as you choose for that plugin: no (the default); read (titles, artists, albums and lengths of your songs, and your playlists); or read and change (it may also make playlists and add, move or take out songs, and delete only playlists it made). Every change a plugin makes is shown to you and can be undone. A plugin never sees play counts, hearts, sound settings, files or Axtra's permissions. A plugin may give its own settings to your configuration folder, never a sign-in. What a plugin does with that data, and the service it reaches, are governed by its publisher, not by us. Songs from a plugin play straight from the address it gives, so that server sees your IP address. For volume matching, Axtra downloads part of a network song to measure it on the phone (about 1 MB per song); on mobile data only if "Measure on mobile data" is on. A plugin's approval can be revoked at any time in Music folders › Network.</body>
+        <body>A network plugin is a separate app by another publisher, which you install and allow yourself. Axtra talks to it only inside your phone, and only once you allow it. What a plugin receives: what you search for in it and the songs you play from it. Your library and playlists only as far as you choose for that plugin: no (the default); read (titles, artists, albums and lengths of your songs, and your playlists); or read and change (it may also make playlists and add, move or take out songs, and delete only playlists it made). Every change a plugin makes is shown to you and can be undone. A plugin never sees play counts, hearts, sound settings, files or Axtra's permissions. If you let a plugin fill in songs and artists, it also receives the title and artist of songs from your other plugins it is asked to play whole, and of a few songs by an artist whose page you open, to find them in its catalogue. A plugin may give its own settings to your configuration folder, never a sign-in. What a plugin does with that data, and the service it reaches, are governed by its publisher, not by us. Songs from a plugin play straight from the address it gives, so that server sees your IP address. For volume matching, Axtra downloads part of a network song to measure it on the phone (about 1 MB per song); on mobile data only if "Measure on mobile data" is on. A plugin's approval can be revoked at any time in Music folders › Network.</body>
       </section>
       <section>
         <heading>Children</heading>
@@ -685,7 +685,7 @@
   </licenses>
   <developers>
     <title>For developers</title>
-    <updated>SDK 0.2.0 · versionCode 20 · Apache-2.0</updated>
+    <updated>SDK 0.3.0 · versionCode 30 · Apache-2.0</updated>
     <intro>
       <item>Axtra MP can play songs from network services through **plugins**: separate Android apps, from any publisher, signed with their own key. Your own music server, a cloud folder, a catalogue. The songs play in Axtra's player, through the same audio path, cache and loudness matching as the songs on the phone.</item>
       <item>Axtra does not make, review or vouch for plugins. A plugin's publisher answers for the service it reaches and for that service's terms.</item>
@@ -693,7 +693,7 @@
     <howHeading>How it works</howHeading>
     <how>
       <item>**Found.** A plugin declares a `ContentProvider` with the action `frb.axtra.network.action.SOURCE`. Axtra lists it without starting it.</item>
-      <item>**Approved by the listener.** Axtra calls a plugin only after the listener allows it. The approval is bound to the package name and the SHA-256 of its signing certificate; a plugin signed by another key is asked about again.</item>
+      <item>**Approved by the listener.** Axtra calls a plugin only after the listener allows it. The approval is bound to the package name and the SHA-256 of its signing certificate; a plugin signed by another key is asked about again. Approval is only the gate: an approved plugin takes part in the Library (search, mixes, shelves) while the listener has it ticked, and is otherwise reached through its own folder. Two plugins serving one scheme may both be approved; the listener picks whose turn it is.</item>
       <item>**Only data crosses.** Questions and answers are JSON through `ContentProvider.call()`. No plugin code runs inside Axtra, and every answer is checked first.</item>
     </how>
     <abilitiesHeading>What a plugin can and cannot do</abilitiesHeading>
@@ -707,9 +707,12 @@
       <row><can>Use its own network, accounts and settings, and keep its settings in the listener's configuration folder</can><cannot>Put a sign-in in that folder: it is plain files other apps may read</cannot></row>
       <row><can>Say a song may not be kept on the phone</can><cannot>Choose how much of its songs the phone keeps: that is the listener's, per plugin</cannot></row>
       <row><can>Read the Library and playlists, and make and change playlists, as far as the listener lets it</can><cannot>See plays, hearts or files, delete a playlist it did not make, or change anything unseen: every change is shown and can be undone</cannot></row>
+      <row><can>Give the whole song for another plugin's 30-second sample, found by ISRC or by its own lookup, when the listener lets it help</can><cannot>Learn which plugin the song came from, or reach another plugin: Axtra stands between them and checks every match</cannot></row>
+      <row><can>Say why a song will not play (region, removed, sign-in, plan, busy), so Axtra plays it from another source and tells the listener</can><cannot>Hide that it refused: the listener reads the reason</cannot></row>
+      <row><can>Describe an artist in a few plain sentences and name the artists beside them</can><cannot>Put markup or links in that text</cannot></row>
       <row><can>Choose its name and icon</can><cannot>Hide its package name or publisher</cannot></row>
     </abilities>
-    <abilitiesNote>The listener chooses per plugin how far it may into the Library: no (the default), read, or read and change. Read also lets Axtra name songs on the phone to it for similar songs and music videos.</abilitiesNote>
+    <abilitiesNote>The listener chooses per plugin how far it may into the Library: no (the default), read, or read and change. Read also lets Axtra name songs on the phone to it for similar songs and music videos. Filling in other plugins' songs and knowing the listener's artists is a switch of its own, on by default for a plugin that reads the Library.</abilitiesNote>
     <startHeading>Getting started</startHeading>
     <startDeps>Add the SDK from JitPack:</startDeps>
     <startSource>Write the source, then serve it through a provider. In Kotlin, implement `NetworkSource` (`suspend` calls); in Java, implement `BlockingNetworkSource` (plain methods), wrapped in `NetworkSources.blocking(...)`.</startSource>
@@ -769,6 +772,7 @@
       <item>Download and install the plugin APK alongside Axtra MP on your Android device.</item>
       <item>Open Axtra MP → Music folder → Network.</item>
       <item>Tap the plugin name and choose Allow to enable it.</item>
+      <item>Tick it to let it take part in your Library: search, mixes and shelves. Unticked, it is reached through its own folder.</item>
     </installSteps>
     <syncedPrefix>Synced</syncedPrefix>
     <sortLatest>Latest</sortLatest>

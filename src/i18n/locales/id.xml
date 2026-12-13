@@ -357,7 +357,7 @@
 
   <privacy>
     <title>Kebijakan privasi</title>
-    <updated>Berlaku sejak 12 Desember 2026 · Pengembang: fahrezone</updated>
+    <updated>Berlaku sejak 13 Desember 2026 · Pengembang: fahrezone</updated>
     <intro>Axtra MP adalah pemutar musik untuk file audio di HP-mu. Tidak ada akun, iklan, atau pelacak iklan, dan musikmu tidak pernah dikirim kepada kami. Yang kami terima bersifat teknis: laporan crash (menyala secara bawaan, bisa dimatikan) dan, hanya bila kamu menyalakannya, statistik pemakaian tanpa identitas. Halaman ini menjelaskan sedikit hal yang keluar dari HP, kapan itu terjadi, dan cara mematikannya.</intro>
 
     <onDevice>
@@ -475,7 +475,7 @@
       </section>
       <section>
         <heading>Plugin jaringan</heading>
-        <body>Plugin jaringan adalah aplikasi terpisah dari penerbit lain, yang kamu pasang dan izinkan sendiri. Axtra berbicara dengannya hanya di dalam HP, dan hanya setelah kamu mengizinkannya. Yang diterima plugin: kata yang kamu cari di dalamnya dan lagu yang kamu putar darinya. Library dan playlist-mu hanya sejauh yang kamu pilih untuk plugin itu: tidak (bawaan); baca (judul, artis, album, dan durasi lagumu, serta playlist-mu); atau baca dan ubah (juga boleh membuat playlist, menambah, memindah, atau mengeluarkan lagu, dan hanya menghapus playlist yang dibuatnya sendiri). Setiap perubahan dari plugin ditunjukkan kepadamu dan bisa dibatalkan. Plugin tidak pernah melihat jumlah putar, favorit, setelan suara, file, atau izin Axtra. Plugin boleh menitipkan pengaturannya sendiri ke folder konfigurasimu, tidak pernah data login. Apa yang dilakukan plugin dengan data itu, dan layanan yang dijangkaunya, diatur oleh penerbitnya, bukan oleh kami. Lagu dari plugin diputar langsung dari alamat yang diberikannya, jadi server itu melihat alamat IP-mu. Untuk penyetaraan volume, Axtra mengunduh sebagian lagu jaringan untuk diukur di HP (sekitar 1 MB per lagu); di data seluler hanya bila "Ukur pakai data seluler" dinyalakan. Izin plugin bisa dicabut kapan saja di Folder musik › Jaringan.</body>
+        <body>Plugin jaringan adalah aplikasi terpisah dari penerbit lain, yang kamu pasang dan izinkan sendiri. Axtra berbicara dengannya hanya di dalam HP, dan hanya setelah kamu mengizinkannya. Yang diterima plugin: kata yang kamu cari di dalamnya dan lagu yang kamu putar darinya. Library dan playlist-mu hanya sejauh yang kamu pilih untuk plugin itu: tidak (bawaan); baca (judul, artis, album, dan durasi lagumu, serta playlist-mu); atau baca dan ubah (juga boleh membuat playlist, menambah, memindah, atau mengeluarkan lagu, dan hanya menghapus playlist yang dibuatnya sendiri). Setiap perubahan dari plugin ditunjukkan kepadamu dan bisa dibatalkan. Plugin tidak pernah melihat jumlah putar, favorit, setelan suara, file, atau izin Axtra. Bila kamu mengizinkan plugin melengkapi lagu dan artis, ia juga menerima judul dan artis lagu dari plugin lain yang diminta diputar utuh, serta beberapa lagu artis yang halamannya kamu buka, untuk dicari di katalognya. Plugin boleh menitipkan pengaturannya sendiri ke folder konfigurasimu, tidak pernah data login. Apa yang dilakukan plugin dengan data itu, dan layanan yang dijangkaunya, diatur oleh penerbitnya, bukan oleh kami. Lagu dari plugin diputar langsung dari alamat yang diberikannya, jadi server itu melihat alamat IP-mu. Untuk penyetaraan volume, Axtra mengunduh sebagian lagu jaringan untuk diukur di HP (sekitar 1 MB per lagu); di data seluler hanya bila "Ukur pakai data seluler" dinyalakan. Izin plugin bisa dicabut kapan saja di Folder musik › Jaringan.</body>
       </section>
       <section>
         <heading>Anak-anak</heading>
@@ -685,7 +685,7 @@
   </licenses>
   <developers>
     <title>Untuk pengembang</title>
-    <updated>SDK 0.2.0 · versionCode 20 · Apache-2.0</updated>
+    <updated>SDK 0.3.0 · versionCode 30 · Apache-2.0</updated>
     <intro>
       <item>Axtra MP bisa memutar lagu dari layanan jaringan lewat **plugin**: aplikasi Android terpisah, dari penerbit mana pun, ditandatangani dengan kuncinya sendiri. Contohnya server musikmu sendiri, folder cloud, atau sebuah katalog. Lagunya diputar di pemutar Axtra, lewat jalur suara, cache, dan penyetaraan volume yang sama dengan lagu di HP.</item>
       <item>Axtra tidak membuat, meninjau, atau menjamin plugin. Penerbit plugin bertanggung jawab atas layanan yang dijangkaunya dan atas ketentuan layanan itu.</item>
@@ -693,7 +693,7 @@
     <howHeading>Cara kerjanya</howHeading>
     <how>
       <item>**Ditemukan.** Plugin mendeklarasikan sebuah `ContentProvider` dengan action `frb.axtra.network.action.SOURCE`. Axtra mendaftarnya tanpa menjalankannya.</item>
-      <item>**Disetujui pendengar.** Axtra baru memanggil plugin setelah pendengar mengizinkannya. Izin itu terikat ke nama paket dan SHA-256 sertifikat penandatangan; plugin yang ditandatangani kunci lain akan ditanyakan lagi.</item>
+      <item>**Disetujui pendengar.** Axtra baru memanggil plugin setelah pendengar mengizinkannya. Izin itu terikat ke nama paket dan SHA-256 sertifikat penandatangan; plugin yang ditandatangani kunci lain akan ditanyakan lagi. Izin hanya gerbang: plugin yang diizinkan ikut di Library (pencarian, mix, rak) selama dicentang pendengar, dan bila tidak, dicapai lewat folder-nya sendiri. Dua plugin untuk satu skema boleh diizinkan bersamaan; pendengar memilih mana yang bergiliran.</item>
       <item>**Hanya data yang menyeberang.** Pertanyaan dan jawaban berupa JSON lewat `ContentProvider.call()`. Tidak ada kode plugin yang berjalan di dalam Axtra, dan setiap jawaban diperiksa dulu.</item>
     </how>
     <abilitiesHeading>Yang bisa dan tidak bisa</abilitiesHeading>
@@ -707,9 +707,12 @@
       <row><can>Memakai jaringan, akun, dan pengaturannya sendiri, dan menyimpan pengaturannya di folder konfigurasi pendengar</can><cannot>Menaruh data login di folder itu: isinya file biasa yang bisa dibaca app lain</cannot></row>
       <row><can>Menyatakan bahwa sebuah lagu tidak boleh disimpan di HP</can><cannot>Menentukan seberapa banyak lagunya disimpan di HP: itu pilihan pendengar, per plugin</cannot></row>
       <row><can>Membaca library dan playlist, serta membuat dan mengubah playlist, sejauh yang diizinkan pendengar</can><cannot>Melihat jumlah putar, favorit, atau file, menghapus playlist yang bukan buatannya, atau mengubah diam-diam: setiap perubahan ditunjukkan dan bisa dibatalkan</cannot></row>
+      <row><can>Memberi lagu utuh untuk contoh 30 detik dari plugin lain, ditemukan lewat ISRC atau pencariannya sendiri, bila pendengar mengizinkannya membantu</can><cannot>Mengetahui dari plugin mana lagu itu, atau menjangkau plugin lain: Axtra berdiri di antara mereka dan memeriksa setiap kecocokan</cannot></row>
+      <row><can>Menyebut alasan lagu tidak bisa diputar (wilayah, dihapus, perlu masuk, paket, sibuk), sehingga Axtra memutarnya dari sumber lain dan memberi tahu pendengar</can><cannot>Menyembunyikan penolakannya: pendengar membaca alasannya</cannot></row>
+      <row><can>Menjelaskan artis dalam beberapa kalimat biasa dan menyebut artis yang dekat dengannya</can><cannot>Menaruh markup atau tautan dalam teks itu</cannot></row>
       <row><can>Memilih nama dan ikonnya</can><cannot>Menyembunyikan nama paket atau penerbitnya</cannot></row>
     </abilities>
-    <abilitiesNote>Pendengar memilih per plugin seberapa jauh plugin boleh masuk ke library: tidak (bawaan), baca, atau baca dan ubah. Tingkat baca juga membuat Axtra boleh menyebut lagu di HP kepadanya untuk lagu mirip dan video musik.</abilitiesNote>
+    <abilitiesNote>Pendengar memilih per plugin seberapa jauh plugin boleh masuk ke library: tidak (bawaan), baca, atau baca dan ubah. Tingkat baca juga membuat Axtra boleh menyebut lagu di HP kepadanya untuk lagu mirip dan video musik. Melengkapi lagu plugin lain dan mengenali artis pendengar punya saklar sendiri, bawaannya nyala untuk plugin yang membaca library.</abilitiesNote>
     <startHeading>Mulai</startHeading>
     <startDeps>Tambahkan SDK dari JitPack:</startDeps>
     <startSource>Tulis source-nya, lalu sajikan lewat provider. Kotlin mengimplementasikan `NetworkSource` (panggilan `suspend`); Java mengimplementasikan `BlockingNetworkSource` (method biasa), dibungkus `NetworkSources.blocking(...)`.</startSource>
@@ -769,6 +772,7 @@
       <item>Unduh dan pasang file APK plugin di HP Android yang sudah terpasang Axtra MP.</item>
       <item>Buka Axtra MP → Folder musik → Jaringan.</item>
       <item>Ketuk nama plugin lalu pilih Izinkan untuk mengaktifkannya.</item>
+      <item>Centang agar ia ikut di Library-mu: pencarian, mix, dan rak. Tanpa centang, ia dicapai lewat folder-nya sendiri.</item>
     </installSteps>
     <syncedPrefix>Sinkron</syncedPrefix>
     <sortLatest>Terbaru</sortLatest>
