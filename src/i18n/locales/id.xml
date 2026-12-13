@@ -357,8 +357,8 @@
 
   <privacy>
     <title>Kebijakan privasi</title>
-    <updated>Berlaku sejak 13 Desember 2026 · Pengembang: fahrezone</updated>
-    <intro>Axtra MP adalah pemutar musik untuk file audio di HP-mu. Tidak ada akun, iklan, atau pelacak iklan, dan musikmu tidak pernah dikirim kepada kami. Yang kami terima bersifat teknis: laporan crash (menyala secara bawaan, bisa dimatikan) dan, hanya bila kamu menyalakannya, statistik pemakaian tanpa identitas. Halaman ini menjelaskan sedikit hal yang keluar dari HP, kapan itu terjadi, dan cara mematikannya.</intro>
+    <updated>Berlaku sejak 13 Desember 2026 · Pengembang: Axtra MP</updated>
+    <intro>Axtra MP adalah pemutar musik untuk file audio di HP-mu. Tidak ada akun, iklan, atau pelacak iklan, dan musikmu tidak pernah dikirim kepada kami. Yang kami terima bersifat teknis: laporan crash (menyala secara bawaan setelah kamu menyetujui kebijakan ini, bisa dimatikan) dan, hanya bila kamu menyalakannya, statistik pemakaian tanpa identitas. Halaman ini menjelaskan sedikit hal yang keluar dari HP, kapan itu terjadi, dan cara mematikannya.</intro>
 
     <onDevice>
       <heading>Data yang disimpan di HP</heading>
@@ -406,7 +406,7 @@
           <service>Firebase Crashlytics</service>
           <serviceNote> (Google)</serviceNote>
           <data>Jejak error (termasuk kode native), model HP, versi Android, versi dan edisi aplikasi, cara aplikasi dipasang, sisa memori dan penyimpanan, keadaan jalur suara (termasuk model DAC USB), dan ID instalasi acak. Tidak pernah judul, artis, file, folder, lirik, atau key terjemahan.</data>
-          <when>Setelah aplikasi crash atau macet, saat dibuka lagi. Menyala secara bawaan, bisa dimatikan di Lab › Tentang › Laporan crash.</when>
+          <when>Setelah aplikasi crash atau macet, saat dibuka lagi. Menyala secara bawaan setelah kamu menyetujui kebijakan ini dan persyaratan layanan di layar pertama aplikasi; sebelum itu tidak ada yang dikirim, dan yang tercatat dibuang. Bisa dimatikan di Lab › Tentang › Laporan crash.</when>
         </row>
         <row>
           <service>Google Analytics for Firebase</service>
@@ -498,7 +498,7 @@
 
   <terms>
     <title>Persyaratan layanan</title>
-    <updated>Berlaku sejak 9 Desember 2026 · Pengembang: fahrezone</updated>
+    <updated>Berlaku sejak 9 Desember 2026 · Pengembang: Axtra MP</updated>
     <intro>Dengan memasang atau memakai Axtra MP, kamu menyetujui persyaratan ini. Bahasanya sengaja dibuat sederhana; bila ada yang kurang jelas, tanyakan lewat halaman Kontak.</intro>
     <sections>
       <section>
