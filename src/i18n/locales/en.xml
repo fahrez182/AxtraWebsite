@@ -779,8 +779,10 @@
     <verifiedBadge>Verified</verifiedBadge>
     <verifiedPublisher>Verified publisher</verifiedPublisher>
     <sdkUnsupported>Not supported</sdkUnsupported>
+    <sdkOutdated>Old SDK</sdkOutdated>
     <sdkDeprecated>Deprecated</sdkDeprecated>
     <sdkUnsupportedHint>Requires a newer axtra-network SDK than the current release.</sdkUnsupportedHint>
+    <sdkOutdatedHint>Targets an older axtra-network SDK. Still works, without newer SDK features.</sdkOutdatedHint>
     <sdkDeprecatedHint>Targets an older axtra-network SDK below 0.1.0.</sdkDeprecatedHint>
   </plugins>
   <status>

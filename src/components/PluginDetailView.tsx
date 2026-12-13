@@ -364,22 +364,29 @@ export function PluginDetailView({
               {sdkRequirement ? (
                 <div className="plugin-spec-row">
                   <span>{P.minAxtra}</span>
-                  <div className="plugin-spec-val">
-                    <code>
-                      {sdkRequirement.versionCode != null
-                        ? `${sdkRequirement.versionName}+ (code ${sdkRequirement.versionCode})`
-                        : `${sdkRequirement.versionName}+`}
-                    </code>
-                    {sdkStatus === 'unsupported' ? (
-                      <span className="plugin-sdk-status unsupported">{P.sdkUnsupported}</span>
-                    ) : sdkStatus === 'deprecated' ? (
-                      <span className="plugin-sdk-status deprecated">{P.sdkDeprecated}</span>
-                    ) : null}
-                  </div>
+                  <code>
+                    {sdkRequirement.versionCode != null
+                      ? `${sdkRequirement.versionName}+ (code ${sdkRequirement.versionCode})`
+                      : `${sdkRequirement.versionName}+`}
+                  </code>
                   {sdkStatus === 'unsupported' ? (
-                    <p className="plugin-spec-hint">{P.sdkUnsupportedHint}</p>
+                    <span
+                      className="plugin-sdk-note unsupported"
+                      title={`${P.sdkUnsupportedHint} (${latestSdk.versionName})`}
+                    >
+                      {P.sdkUnsupported}
+                    </span>
                   ) : sdkStatus === 'deprecated' ? (
-                    <p className="plugin-spec-hint">{P.sdkDeprecatedHint}</p>
+                    <span className="plugin-sdk-note deprecated" title={P.sdkDeprecatedHint}>
+                      {P.sdkDeprecated}
+                    </span>
+                  ) : sdkStatus === 'outdated' ? (
+                    <span
+                      className="plugin-sdk-note outdated"
+                      title={`${P.sdkOutdatedHint} (${latestSdk.versionName})`}
+                    >
+                      {P.sdkOutdated}
+                    </span>
                   ) : null}
                 </div>
               ) : null}

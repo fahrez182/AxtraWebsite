@@ -280,21 +280,6 @@ export function PluginsView({
                         ) : (
                           <span className="plugin-ver muted">{P.noReleaseYet}</span>
                         )}
-                        {sdkStatus === 'unsupported' ? (
-                          <span
-                            className="plugin-sdk-status unsupported"
-                            title={P.sdkUnsupportedHint}
-                          >
-                            {P.sdkUnsupported}
-                          </span>
-                        ) : sdkStatus === 'deprecated' ? (
-                          <span
-                            className="plugin-sdk-status deprecated"
-                            title={P.sdkDeprecatedHint}
-                          >
-                            {P.sdkDeprecated}
-                          </span>
-                        ) : null}
                       </div>
                       <div className="plugin-card-meta">
                         <span className="plugin-author">
@@ -318,6 +303,37 @@ export function PluginsView({
                         </span>
                         <span>·</span>
                         <span>{categoryLabel}</span>
+                        {sdkStatus === 'unsupported' ? (
+                          <>
+                            <span>·</span>
+                            <span
+                              className="plugin-sdk-note unsupported"
+                              title={P.sdkUnsupportedHint}
+                            >
+                              {P.sdkUnsupported}
+                            </span>
+                          </>
+                        ) : sdkStatus === 'deprecated' ? (
+                          <>
+                            <span>·</span>
+                            <span
+                              className="plugin-sdk-note deprecated"
+                              title={P.sdkDeprecatedHint}
+                            >
+                              {P.sdkDeprecated}
+                            </span>
+                          </>
+                        ) : sdkStatus === 'outdated' ? (
+                          <>
+                            <span>·</span>
+                            <span
+                              className="plugin-sdk-note outdated"
+                              title={`${P.sdkOutdatedHint} (${latestSdk.versionName})`}
+                            >
+                              {P.sdkOutdated}
+                            </span>
+                          </>
+                        ) : null}
                       </div>
                     </div>
                   </div>

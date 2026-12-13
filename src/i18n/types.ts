@@ -338,8 +338,10 @@ export interface LocaleData {
     verifiedBadge: string;
     verifiedPublisher: string;
     sdkUnsupported: string;
+    sdkOutdated: string;
     sdkDeprecated: string;
     sdkUnsupportedHint: string;
+    sdkOutdatedHint: string;
     sdkDeprecatedHint: string;
   };
   status: {

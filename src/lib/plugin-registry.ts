@@ -104,7 +104,7 @@ export interface AxtraNetworkSdkInfo {
   versionCode: number;
 }
 
-export type SdkCompatibilityStatus = 'supported' | 'unsupported' | 'deprecated';
+export type SdkCompatibilityStatus = 'supported' | 'outdated' | 'unsupported' | 'deprecated';
 
 export const MIN_SUPPORTED_AXTRA_SDK_CODE = 10;
 export const DEFAULT_LATEST_AXTRA_SDK: AxtraNetworkSdkInfo = {
@@ -201,6 +201,7 @@ export function getAxtraNetworkCompatibility(
   if (versionCode == null || !Number.isFinite(versionCode)) return null;
   if (versionCode > latestSdkCode) return 'unsupported';
   if (versionCode < MIN_SUPPORTED_AXTRA_SDK_CODE) return 'deprecated';
+  if (versionCode < latestSdkCode) return 'outdated';
   return 'supported';
 }
 
