@@ -8,7 +8,7 @@ import { getLocaleBundle } from '@/i18n/xml';
 import { buildPageMetadata } from '@/lib/metadata';
 import { fetchLatestAxtraNetworkSdk, fetchPluginCatalog } from '@/lib/plugin-registry';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));

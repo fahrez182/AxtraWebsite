@@ -2,7 +2,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { LANGS, type Lang } from '@/i18n/types';
 import { fetchPluginDetail, getPluginPath } from '@/lib/plugin-registry';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function LegacyLangPluginDetailRedirect({
   params,

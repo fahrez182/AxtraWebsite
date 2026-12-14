@@ -118,19 +118,12 @@ export function getPluginRegistryBaseUrl(): string {
   return base.replace(/\/+$/, '');
 }
 
-function getRevalidateSeconds(): number {
-  const parsed = Number.parseInt(process.env.AXTRA_PLUGIN_REVALIDATE_SECONDS ?? '60', 10);
-  return Number.isFinite(parsed) && parsed >= 10 ? parsed : 60;
-}
-
-function getFetchInit(): RequestInit & { next?: { revalidate: number } } {
+function getFetchInit(): RequestInit {
   const headers: HeadersInit = {
     Accept: 'application/json',
     'User-Agent': 'AxtraWebsite-NextJS',
   };
-  return process.env.NODE_ENV === 'development'
-    ? { headers, cache: 'no-store' }
-    : { headers, next: { revalidate: getRevalidateSeconds() } };
+  return { headers, cache: 'no-store' };
 }
 
 export function pickLocalized(
