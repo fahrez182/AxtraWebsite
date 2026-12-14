@@ -788,6 +788,11 @@
     <sdkUnsupportedHint>Membutuhkan SDK axtra-network yang lebih baru dari rilis saat ini.</sdkUnsupportedHint>
     <sdkOutdatedHint>Memakai versi SDK axtra-network lama. Tetap bisa dipakai, tanpa fitur SDK terbaru.</sdkOutdatedHint>
     <sdkDeprecatedHint>Menargetkan SDK axtra-network lama di bawah 0.1.0.</sdkDeprecatedHint>
+    <prevPage>Sebelumnya</prevPage>
+    <nextPage>Berikutnya</nextPage>
+    <pagePrefix>Halaman</pagePrefix>
+    <ofConnector>dari</ofConnector>
+    <loadingPlugins>Memuat plugin…</loadingPlugins>
   </plugins>
   <status>
     <notFoundKicker>404 · Jalur kosong</notFoundKicker>

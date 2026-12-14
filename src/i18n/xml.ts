@@ -440,6 +440,11 @@ function parseLocaleFile(lang: Lang): LocaleData {
       sdkUnsupportedHint: str(root.plugins.sdkUnsupportedHint),
       sdkOutdatedHint: str(root.plugins.sdkOutdatedHint),
       sdkDeprecatedHint: str(root.plugins.sdkDeprecatedHint),
+      prevPage: str(root.plugins.prevPage),
+      nextPage: str(root.plugins.nextPage),
+      pagePrefix: str(root.plugins.pagePrefix),
+      ofConnector: str(root.plugins.ofConnector),
+      loadingPlugins: str(root.plugins.loadingPlugins),
     },
     status: {
       notFoundKicker: str(root.status.notFoundKicker),

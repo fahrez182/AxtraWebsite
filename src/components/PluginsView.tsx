@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { formatBytes } from '@/lib/github-releases';
 import {
   DEFAULT_LATEST_AXTRA_SDK,
+  DEFAULT_PLUGINS_PER_PAGE,
   formatAxtraNetworkRequirement,
   getAxtraNetworkCompatibility,
   getPluginPath,
@@ -20,9 +21,27 @@ import { useLanguage } from './LanguageProvider';
 interface PluginsViewProps {
   catalog: PluginCatalogResponse;
   latestSdk?: AxtraNetworkSdkInfo;
+  initialCategory?: string;
+  initialSearch?: string;
 }
 
 type SortKey = 'latest' | 'popular' | 'name';
+
+function buildPageNumbers(current: number, total: number): Array<number | 'ellipsis'> {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  const pages: Array<number | 'ellipsis'> = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  if (start > 2) pages.push('ellipsis');
+  for (let p = start; p <= end; p += 1) {
+    pages.push(p);
+  }
+  if (end < total - 1) pages.push('ellipsis');
+  pages.push(total);
+  return pages;
+}
 
 function formatDate(iso: string | null, lang: string): string | null {
   if (!iso) return null;
@@ -70,32 +89,91 @@ function PluginAvatar({ plugin }: { plugin: PluginSummary }) {
 export function PluginsView({
   catalog,
   latestSdk = DEFAULT_LATEST_AXTRA_SDK,
+  initialCategory = 'all',
+  initialSearch = '',
 }: PluginsViewProps) {
   const { t, lang } = useLanguage();
   const P = t.plugins;
 
-  const [query, setQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [data, setData] = useState<PluginCatalogResponse>(catalog);
+  const [query, setQuery] = useState(initialSearch);
+  const [debouncedQuery, setDebouncedQuery] = useState(initialSearch);
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory || 'all');
+  const [page, setPage] = useState<number>(catalog.pagination.page || 1);
   const [sortBy, setSortBy] = useState<SortKey>('latest');
+  const [isLoading, setIsLoading] = useState(false);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = catalog.plugins.filter((plugin) => {
-      if (selectedCategory !== 'all' && plugin.category !== selectedCategory) {
-        return false;
-      }
-      if (!q) return true;
-      const summary = pickLocalized(plugin.summary, lang).toLowerCase();
-      return (
-        plugin.name.toLowerCase().includes(q) ||
-        plugin.id.toLowerCase().includes(q) ||
-        plugin.author.name.toLowerCase().includes(q) ||
-        summary.includes(q) ||
-        plugin.tags.some((tag) => tag.toLowerCase().includes(q))
-      );
-    });
+  const limit = catalog.pagination.limit || DEFAULT_PLUGINS_PER_PAGE;
+  const isFirstRender = useRef(true);
+  const pageTopRef = useRef<HTMLDivElement | null>(null);
 
-    return [...list].sort((a, b) => {
+  useEffect(() => {
+    setData(catalog);
+    setPage(catalog.pagination.page || 1);
+  }, [catalog]);
+
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (trimmed === debouncedQuery) return;
+    const timer = window.setTimeout(() => {
+      setPage(1);
+      setDebouncedQuery(trimmed);
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [query, debouncedQuery]);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
+    const controller = new AbortController();
+    const apiParams = new URLSearchParams();
+    apiParams.set('page', String(page));
+    apiParams.set('limit', String(limit));
+    if (selectedCategory !== 'all') apiParams.set('category', selectedCategory);
+    if (debouncedQuery) apiParams.set('search', debouncedQuery);
+
+    const urlParams = new URLSearchParams();
+    if (page > 1) urlParams.set('page', String(page));
+    if (limit !== DEFAULT_PLUGINS_PER_PAGE) urlParams.set('limit', String(limit));
+    if (selectedCategory !== 'all') urlParams.set('category', selectedCategory);
+    if (debouncedQuery) urlParams.set('search', debouncedQuery);
+    const nextUrl = `${window.location.pathname}${urlParams.toString() ? `?${urlParams.toString()}` : ''}`;
+    window.history.replaceState(null, '', nextUrl);
+
+    setIsLoading(true);
+    fetch(`/api/plugins?${apiParams.toString()}`, {
+      cache: 'no-store',
+      headers: {
+        Accept: 'application/json',
+        'Cache-Control': 'no-cache',
+      },
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? (res.json() as Promise<PluginCatalogResponse>) : null))
+      .then((nextCatalog) => {
+        if (!nextCatalog) return;
+        setData(nextCatalog);
+        if (nextCatalog.pagination.page !== page) {
+          setPage(nextCatalog.pagination.page);
+        }
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [page, limit, selectedCategory, debouncedQuery]);
+
+  const sortedPlugins = useMemo(() => {
+    return [...data.plugins].sort((a, b) => {
       if (sortBy === 'popular') {
         const dlDiff = (b.stats.totalDownloads ?? 0) - (a.stats.totalDownloads ?? 0);
         if (dlDiff !== 0) return dlDiff;
@@ -109,14 +187,49 @@ export function PluginsView({
       if (timeB !== timeA) return timeB - timeA;
       return a.name.localeCompare(b.name);
     });
-  }, [catalog.plugins, lang, query, selectedCategory, sortBy]);
+  }, [data.plugins, sortBy]);
 
-  const syncedDate = formatDate(catalog.generatedAt, lang);
-  const hasFilters = query.trim().length > 0 || selectedCategory !== 'all';
+  const syncedDate = formatDate(data.generatedAt, lang);
+  const hasFilters = debouncedQuery.length > 0 || selectedCategory !== 'all';
+  const totalAllPlugins =
+    data.categories.reduce((sum, cat) => sum + cat.count, 0) || data.total;
+  const totalPages = Math.max(1, data.pagination.totalPages);
+  const currentPage = Math.min(Math.max(1, data.pagination.page), totalPages);
+  const pageNumbers = useMemo(
+    () => buildPageNumbers(currentPage, totalPages),
+    [currentPage, totalPages]
+  );
+
+  const handleCategoryChange = (nextCategory: string) => {
+    if (nextCategory === selectedCategory) return;
+    setPage(1);
+    setSelectedCategory(nextCategory);
+  };
+
+  const handleSearchImmediate = (nextValue: string) => {
+    setQuery(nextValue);
+    setPage(1);
+    setDebouncedQuery(nextValue.trim());
+  };
+
+  const handleResetFilters = () => {
+    setQuery('');
+    setDebouncedQuery('');
+    setSelectedCategory('all');
+    setPage(1);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    if (nextPage < 1 || nextPage > totalPages || nextPage === currentPage || isLoading) {
+      return;
+    }
+    setPage(nextPage);
+    pageTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <DocShell wide>
-      <div className="plugins-page">
+      <div className="plugins-page" ref={pageTopRef}>
         <header className="plugins-head">
           <div className="plugins-head-copy">
             <div className="k">{P.kicker}</div>
@@ -127,7 +240,7 @@ export function PluginsView({
             <div className="plugins-actions">
               <a
                 className="btn-primary"
-                href={catalog.registryRepoUrl}
+                href={data.registryRepoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -154,6 +267,11 @@ export function PluginsView({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    handleSearchImmediate(query);
+                  }
+                }}
                 placeholder={P.searchPlaceholder}
                 aria-label={P.searchPlaceholder}
               />
@@ -161,7 +279,7 @@ export function PluginsView({
                 <button
                   type="button"
                   className="plugins-search-clear"
-                  onClick={() => setQuery('')}
+                  onClick={() => handleSearchImmediate('')}
                   aria-label="Clear search"
                 >
                   ×
@@ -191,19 +309,19 @@ export function PluginsView({
             </div>
           </div>
 
-          {catalog.categories.length > 0 ? (
+          {data.categories.length > 0 ? (
             <div className="plugins-cats" role="tablist" aria-label={P.allCategories}>
               <button
                 type="button"
                 role="tab"
                 aria-selected={selectedCategory === 'all'}
                 className={selectedCategory === 'all' ? 'plugin-cat on' : 'plugin-cat'}
-                onClick={() => setSelectedCategory('all')}
+                onClick={() => handleCategoryChange('all')}
               >
                 {P.allCategories}
-                <span>{catalog.plugins.length}</span>
+                <span>{totalAllPlugins}</span>
               </button>
-              {catalog.categories.map((cat) => (
+              {data.categories.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
@@ -216,7 +334,7 @@ export function PluginsView({
                         ? 'plugin-cat empty'
                         : 'plugin-cat'
                   }
-                  onClick={() => setSelectedCategory(cat.id)}
+                  onClick={() => handleCategoryChange(cat.id)}
                 >
                   {pickLocalized(cat.label, lang)}
                   <span>{cat.count}</span>
@@ -226,30 +344,31 @@ export function PluginsView({
           ) : null}
         </div>
 
-        {catalog.plugins.length === 0 ? (
+        {!hasFilters && totalAllPlugins === 0 && sortedPlugins.length === 0 ? (
           <div className="plugins-empty">
             <h2>{P.noPluginsTitle}</h2>
             <p>{P.noPluginsBody}</p>
           </div>
-        ) : filtered.length === 0 ? (
+        ) : sortedPlugins.length === 0 && !isLoading ? (
           <div className="plugins-empty">
             <p>{P.noSearchResults}</p>
             {hasFilters ? (
               <button
                 type="button"
                 className="btn-ghost plugins-reset-btn"
-                onClick={() => {
-                  setQuery('');
-                  setSelectedCategory('all');
-                }}
+                onClick={handleResetFilters}
               >
                 {P.clearFilters}
               </button>
             ) : null}
           </div>
         ) : (
-          <div className="plugins-grid">
-            {filtered.map((plugin) => {
+          <>
+            <div
+              className={isLoading ? 'plugins-grid loading' : 'plugins-grid'}
+              aria-busy={isLoading}
+            >
+              {sortedPlugins.map((plugin) => {
               const summary = pickLocalized(plugin.summary, lang);
               const categoryLabel = pickLocalized(plugin.categoryLabel, lang);
               const apk = plugin.latestRelease?.primaryApk ?? null;
@@ -347,7 +466,7 @@ export function PluginsView({
                           type="button"
                           className="plugin-tag"
                           key={tag}
-                          onClick={() => setQuery(tag)}
+                          onClick={() => handleSearchImmediate(tag)}
                         >
                           #{tag}
                         </button>
@@ -394,7 +513,67 @@ export function PluginsView({
                 </article>
               );
             })}
-          </div>
+            </div>
+
+            {totalPages > 1 ? (
+              <nav className="plugins-pagination" aria-label="Pagination">
+                <button
+                  type="button"
+                  className="plugins-page-btn"
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage <= 1 || isLoading}
+                >
+                  <Icon name="chevronLeft" size={15} />
+                  <span>{P.prevPage}</span>
+                </button>
+
+                <div className="plugins-page-numbers">
+                  {pageNumbers.map((item, idx) =>
+                    item === 'ellipsis' ? (
+                      <span
+                        key={`ellipsis-${idx}`}
+                        className="plugins-page-ellipsis"
+                        aria-hidden="true"
+                      >
+                        …
+                      </span>
+                    ) : (
+                      <button
+                        key={item}
+                        type="button"
+                        className={
+                          item === currentPage
+                            ? 'plugins-page-num on'
+                            : 'plugins-page-num'
+                        }
+                        aria-current={item === currentPage ? 'page' : undefined}
+                        onClick={() => handlePageChange(item)}
+                        disabled={isLoading}
+                      >
+                        {item}
+                      </button>
+                    )
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  className="plugins-page-btn"
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  disabled={currentPage >= totalPages || isLoading}
+                >
+                  <span>{P.nextPage}</span>
+                  <Icon name="chevronRight" size={15} />
+                </button>
+
+                <span className="plugins-page-info">
+                  {isLoading
+                    ? P.loadingPlugins
+                    : `${P.pagePrefix} ${currentPage} ${P.ofConnector} ${totalPages}`}
+                </span>
+              </nav>
+            ) : null}
+          </>
         )}
       </div>
     </DocShell>

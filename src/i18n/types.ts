@@ -343,6 +343,11 @@ export interface LocaleData {
     sdkUnsupportedHint: string;
     sdkOutdatedHint: string;
     sdkDeprecatedHint: string;
+    prevPage: string;
+    nextPage: string;
+    pagePrefix: string;
+    ofConnector: string;
+    loadingPlugins: string;
   };
   status: {
     notFoundKicker: string;

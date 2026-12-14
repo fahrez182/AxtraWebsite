@@ -84,18 +84,35 @@ export interface PluginCategory {
   count: number;
 }
 
+export interface PluginPagination {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface PluginCatalogQuery {
+  page?: number;
+  limit?: number;
+  category?: string;
+  search?: string;
+}
+
 export interface PluginCatalogResponse {
   version: number;
   locales: string[];
   defaultLocale: string;
   generatedAt: string | null;
   count: number;
+  total: number;
+  pagination: PluginPagination;
   plugins: PluginSummary[];
   categories: PluginCategory[];
   registryRepoUrl: string;
 }
 
-const DEFAULT_REGISTRY_URL = 'https://shirokamiryzen.github.io/Axtra-Plugin-BE';
+export const DEFAULT_PLUGINS_PER_PAGE = 12;
+const DEFAULT_REGISTRY_URL = 'https://plugin.axtramp.app';
 export const PLUGIN_REGISTRY_REPO_URL = 'https://github.com/ShirokamiRyzen/Axtra-Plugin-BE';
 const AXTRA_NETWORK_REPO = 'fahrez182/axtra-network';
 
@@ -122,6 +139,7 @@ function getFetchInit(): RequestInit {
   const headers: HeadersInit = {
     Accept: 'application/json',
     'User-Agent': 'AxtraWebsite-NextJS',
+    'Cache-Control': 'no-cache',
   };
   return { headers, cache: 'no-store' };
 }
@@ -252,27 +270,61 @@ export function getPluginPath(
   return lang ? `/${lang}/plugins/${ownerSlug}/${plugin.id}` : `/plugins/${ownerSlug}/${plugin.id}`;
 }
 
-export async function fetchPluginCatalog(): Promise<PluginCatalogResponse> {
+export function parsePositiveInt(value: string | number | null | undefined, fallback: number): number {
+  if (typeof value === 'number') {
+    return Number.isInteger(value) && value > 0 ? value : fallback;
+  }
+  if (typeof value === 'string') {
+    const parsed = Number.parseInt(value.trim(), 10);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+  }
+  return fallback;
+}
+
+export async function fetchPluginCatalog(
+  query: PluginCatalogQuery = {}
+): Promise<PluginCatalogResponse> {
   const base = getPluginRegistryBaseUrl();
   const init = getFetchInit();
 
+  const page = parsePositiveInt(query.page, 1);
+  const limit = Math.min(100, parsePositiveInt(query.limit, DEFAULT_PLUGINS_PER_PAGE));
+  const rawCategory = query.category?.trim() ?? '';
+  const category = rawCategory && rawCategory.toLowerCase() !== 'all' ? rawCategory : '';
+  const search = query.search?.trim() ?? '';
+
+  const emptyCatalog: PluginCatalogResponse = {
+    version: 1,
+    locales: ['en', 'id'],
+    defaultLocale: 'en',
+    generatedAt: null,
+    count: 0,
+    total: 0,
+    pagination: {
+      page: 1,
+      limit,
+      total: 0,
+      totalPages: 1,
+    },
+    plugins: [],
+    categories: [],
+    registryRepoUrl: PLUGIN_REGISTRY_REPO_URL,
+  };
+
+  const params = new URLSearchParams();
+  params.set('page', String(page));
+  params.set('limit', String(limit));
+  if (category) params.set('category', category);
+  if (search) params.set('search', search);
+
   try {
     const [pluginsRes, categoriesRes] = await Promise.all([
-      fetch(`${base}/v1/plugins.json`, init),
+      fetch(`${base}/v1/plugins.json?${params.toString()}`, init),
       fetch(`${base}/v1/categories.json`, init),
     ]);
 
     if (!pluginsRes.ok) {
-      return {
-        version: 1,
-        locales: ['en', 'id'],
-        defaultLocale: 'en',
-        generatedAt: null,
-        count: 0,
-        plugins: [],
-        categories: [],
-        registryRepoUrl: PLUGIN_REGISTRY_REPO_URL,
-      };
+      return emptyCatalog;
     }
 
     const catalog = (await pluginsRes.json()) as {
@@ -281,6 +333,8 @@ export async function fetchPluginCatalog(): Promise<PluginCatalogResponse> {
       defaultLocale?: string;
       generatedAt?: string;
       count?: number;
+      total?: number;
+      pagination?: Partial<PluginPagination>;
       plugins?: PluginSummary[];
     };
 
@@ -289,6 +343,24 @@ export async function fetchPluginCatalog(): Promise<PluginCatalogResponse> {
       : null;
 
     const plugins = Array.isArray(catalog.plugins) ? catalog.plugins : [];
+    const total =
+      typeof catalog.total === 'number'
+        ? catalog.total
+        : typeof catalog.pagination?.total === 'number'
+          ? catalog.pagination.total
+          : (catalog.count ?? plugins.length);
+    const respLimit =
+      typeof catalog.pagination?.limit === 'number' && catalog.pagination.limit > 0
+        ? catalog.pagination.limit
+        : limit;
+    const totalPages =
+      typeof catalog.pagination?.totalPages === 'number' && catalog.pagination.totalPages > 0
+        ? catalog.pagination.totalPages
+        : Math.max(1, Math.ceil(total / respLimit));
+    const respPage =
+      typeof catalog.pagination?.page === 'number' && catalog.pagination.page > 0
+        ? catalog.pagination.page
+        : Math.min(page, totalPages);
 
     return {
       version: catalog.version ?? 1,
@@ -296,21 +368,19 @@ export async function fetchPluginCatalog(): Promise<PluginCatalogResponse> {
       defaultLocale: catalog.defaultLocale ?? 'en',
       generatedAt: catalog.generatedAt ?? null,
       count: catalog.count ?? plugins.length,
+      total,
+      pagination: {
+        page: respPage,
+        limit: respLimit,
+        total,
+        totalPages,
+      },
       plugins,
       categories: Array.isArray(categoriesData?.categories) ? categoriesData.categories : [],
       registryRepoUrl: PLUGIN_REGISTRY_REPO_URL,
     };
   } catch {
-    return {
-      version: 1,
-      locales: ['en', 'id'],
-      defaultLocale: 'en',
-      generatedAt: null,
-      count: 0,
-      plugins: [],
-      categories: [],
-      registryRepoUrl: PLUGIN_REGISTRY_REPO_URL,
-    };
+    return emptyCatalog;
   }
 }
 

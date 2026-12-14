@@ -6,12 +6,27 @@ import { PluginsView } from '@/components/PluginsView';
 import { LANGS, type Lang } from '@/i18n/types';
 import { getLocaleBundle } from '@/i18n/xml';
 import { buildPageMetadata } from '@/lib/metadata';
-import { fetchLatestAxtraNetworkSdk, fetchPluginCatalog } from '@/lib/plugin-registry';
+import {
+  DEFAULT_PLUGINS_PER_PAGE,
+  fetchLatestAxtraNetworkSdk,
+  fetchPluginCatalog,
+  parsePositiveInt,
+} from '@/lib/plugin-registry';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const fetchCache = 'force-no-store';
 
-export function generateStaticParams() {
-  return LANGS.map((lang) => ({ lang }));
+type SearchParams = {
+  page?: string | string[];
+  limit?: string | string[];
+  category?: string | string[];
+  search?: string | string[];
+  q?: string | string[];
+};
+
+function firstParam(val: string | string[] | undefined): string | undefined {
+  return Array.isArray(val) ? val[0] : val;
 }
 
 export async function generateMetadata({
@@ -26,22 +41,35 @@ export async function generateMetadata({
 
 export default async function LangPluginsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ lang: string }>;
+  searchParams: Promise<SearchParams>;
 }) {
   const { lang } = await params;
   if (!LANGS.includes(lang as Lang)) {
     notFound();
   }
 
+  const sp = await searchParams;
+  const page = parsePositiveInt(firstParam(sp.page), 1);
+  const limit = parsePositiveInt(firstParam(sp.limit), DEFAULT_PLUGINS_PER_PAGE);
+  const category = firstParam(sp.category)?.trim() || 'all';
+  const search = (firstParam(sp.search) ?? firstParam(sp.q))?.trim() || '';
+
   const bundle = getLocaleBundle();
   const [catalog, latestSdk] = await Promise.all([
-    fetchPluginCatalog(),
+    fetchPluginCatalog({ page, limit, category, search }),
     fetchLatestAxtraNetworkSdk(),
   ]);
   return (
     <LanguageProvider bundle={bundle} initialLang={lang as Lang} page="plugins">
-      <PluginsView catalog={catalog} latestSdk={latestSdk} />
+      <PluginsView
+        catalog={catalog}
+        latestSdk={latestSdk}
+        initialCategory={category}
+        initialSearch={search}
+      />
     </LanguageProvider>
   );
 }

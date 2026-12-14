@@ -788,6 +788,11 @@
     <sdkUnsupportedHint>Requires a newer axtra-network SDK than the current release.</sdkUnsupportedHint>
     <sdkOutdatedHint>Targets an older axtra-network SDK. Still works, without newer SDK features.</sdkOutdatedHint>
     <sdkDeprecatedHint>Targets an older axtra-network SDK below 0.1.0.</sdkDeprecatedHint>
+    <prevPage>Previous</prevPage>
+    <nextPage>Next</nextPage>
+    <pagePrefix>Page</pagePrefix>
+    <ofConnector>of</ofConnector>
+    <loadingPlugins>Loading plugins…</loadingPlugins>
   </plugins>
   <status>
     <notFoundKicker>404 · Missing path</notFoundKicker>

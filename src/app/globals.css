@@ -2387,6 +2387,81 @@ canvas.stage { width: 100%; height: 256px; margin-top: 12px; }
   margin-top: 14px;
 }
 
+.plugins-grid.loading {
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+
+.plugins-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.plugins-page-btn,
+.plugins-page-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: var(--glass);
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+.plugins-page-num {
+  min-width: 34px;
+  padding: 0 8px;
+}
+.plugins-page-btn:hover:not(:disabled),
+.plugins-page-num:hover:not(:disabled) {
+  border-color: var(--hair-strong);
+  color: var(--text);
+}
+.plugins-page-num.on {
+  border-color: color-mix(in srgb, var(--acc) 60%, transparent);
+  background: color-mix(in srgb, var(--acc) 16%, transparent);
+  color: var(--acc);
+  font-weight: 600;
+}
+.plugins-page-btn:disabled,
+.plugins-page-num:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.plugins-page-numbers {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.plugins-page-ellipsis {
+  padding: 0 4px;
+  color: var(--sub);
+  font-size: 13px;
+  user-select: none;
+}
+.plugins-page-info {
+  width: 100%;
+  text-align: center;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--sub);
+}
+
 /* Plugin Detail Page (2-column store layout) */
 .plugin-detail-head {
   display: flex;

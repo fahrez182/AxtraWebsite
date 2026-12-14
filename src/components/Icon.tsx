@@ -68,6 +68,8 @@ const ICONS: Record<string, string[]> = {
   ],
   download: ['M12 4v11', 'M7.5 11.5L12 16l4.5-4.5', 'M5 19.5h14'],
   chevronDown: ['M6 9l6 6 6-6'],
+  chevronLeft: ['M15 18l-6-6 6-6'],
+  chevronRight: ['M9 18l6-6-6-6'],
   arrowUpRight: ['M7 17L17 7', 'M9 7h8v8'],
   arrowLeft: ['M19 12H5', 'M11 6l-6 6 6 6'],
   refresh: [
