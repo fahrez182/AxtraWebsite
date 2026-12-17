@@ -113,7 +113,6 @@ export interface PluginCatalogResponse {
 
 export const DEFAULT_PLUGINS_PER_PAGE = 12;
 const DEFAULT_REGISTRY_URL = 'https://plugin.axtramp.app';
-export const PLUGIN_REGISTRY_REPO_URL = 'https://github.com/ShirokamiRyzen/Axtra-Plugin-BE';
 const AXTRA_NETWORK_REPO = 'fahrez182/axtra-network';
 
 export interface AxtraNetworkSdkInfo {
@@ -308,7 +307,7 @@ export async function fetchPluginCatalog(
     },
     plugins: [],
     categories: [],
-    registryRepoUrl: PLUGIN_REGISTRY_REPO_URL,
+    registryRepoUrl: base,
   };
 
   const params = new URLSearchParams();
@@ -377,7 +376,7 @@ export async function fetchPluginCatalog(
       },
       plugins,
       categories: Array.isArray(categoriesData?.categories) ? categoriesData.categories : [],
-      registryRepoUrl: PLUGIN_REGISTRY_REPO_URL,
+      registryRepoUrl: base,
     };
   } catch {
     return emptyCatalog;
