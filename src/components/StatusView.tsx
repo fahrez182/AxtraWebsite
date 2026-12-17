@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { LANGS, type Lang } from '@/i18n/types';
 import { Icon } from './Icon';
+import { LangDropdown } from './LangToggle';
 import { Rising } from './Rising';
 import { FooterShell, type FooterColumn } from './SiteChrome';
 import { SkyCanvas } from './SkyCanvas';
@@ -202,24 +203,7 @@ export function StatusView({
               ) : null}
 
               {onLangChange ? (
-                <div className="lang" role="group" aria-label={langLabel}>
-                  <span
-                    className="lang-pill"
-                    aria-hidden="true"
-                    style={{ transform: `translateX(${activeIdx * 100}%)` }}
-                  />
-                  {LANGS.map((l) => (
-                    <button
-                      key={l}
-                      type="button"
-                      onClick={() => onLangChange(l)}
-                      aria-pressed={l === lang}
-                      lang={l}
-                    >
-                      {l.toUpperCase()}
-                    </button>
-                  ))}
-                </div>
+                <LangDropdown lang={lang} label={langLabel} onChange={onLangChange} />
               ) : null}
             </div>
           </nav>

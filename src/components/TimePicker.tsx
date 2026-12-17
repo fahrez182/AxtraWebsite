@@ -35,31 +35,28 @@ export function TimePicker() {
   }, [time, lang]);
 
   return (
-    <>
-      <div className="times" ref={groupRef} role="group" aria-label={t.common.timesLabel}>
-        <span
-          className={pill.ready ? 'times-pill ready' : 'times-pill'}
-          aria-hidden="true"
-          style={{
-            transform: `translateX(${pill.left}px)`,
-            width: pill.width,
+    <div className="times" ref={groupRef} role="group" aria-label={t.common.timesLabel}>
+      <span
+        className={pill.ready ? 'times-pill ready' : 'times-pill'}
+        aria-hidden="true"
+        style={{
+          transform: `translateX(${pill.left}px)`,
+          width: pill.width,
+        }}
+      />
+      {TIME_KEYS.map((key, idx) => (
+        <button
+          key={key}
+          ref={(el) => {
+            btnRefs.current[idx] = el;
           }}
-        />
-        {TIME_KEYS.map((key, idx) => (
-          <button
-            key={key}
-            ref={(el) => {
-              btnRefs.current[idx] = el;
-            }}
-            type="button"
-            aria-pressed={time === key}
-            onClick={() => setTime(key)}
-          >
-            {t.common.times[key]}
-          </button>
-        ))}
-      </div>
-      <small className="hint">{t.common.timesHint}</small>
-    </>
+          type="button"
+          aria-pressed={time === key}
+          onClick={() => setTime(key)}
+        >
+          {t.common.times[key]}
+        </button>
+      ))}
+    </div>
   );
 }

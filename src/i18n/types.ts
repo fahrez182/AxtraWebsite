@@ -1,7 +1,7 @@
 export const LANGS = ['id', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 
-export const SECTION_IDS = ['path', 'proof', 'dsp', 'more', 'lab'] as const;
+export const SECTION_IDS = ['path', 'proof', 'dsp', 'more'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
 export type TimeKey = 'pagi' | 'siang' | 'sore' | 'malam';
@@ -21,14 +21,6 @@ export interface PillarItem {
   fig: string;
   p: string;
   proof: string;
-}
-
-export interface RoadItem {
-  state: '' | 'done' | 'now';
-  icon: string;
-  name: string;
-  body: string;
-  when: string;
 }
 
 export interface PathDemoState {
@@ -82,7 +74,6 @@ export interface LocaleData {
     body: string;
     timesLabel: string;
     times: Record<TimeKey, string>;
-    timesHint: string;
     gist: string;
     chapNav: string;
     nav: { id: SectionId; label: string }[];
@@ -109,7 +100,7 @@ export interface LocaleData {
     playStore: string;
     viewReleases: string;
     allReleases: string;
-    followReleases: string;
+    readMore: string;
     prereleaseBadge: string;
     latestBadge: string;
     publishedPrefix: string;
@@ -172,12 +163,6 @@ export interface LocaleData {
     lyrics: { h: string; items: string[] };
     library: { h: string; items: string[] };
     sky: { h: string; items: string[] };
-  };
-  lab: {
-    k: string;
-    h: string;
-    p: string;
-    road: RoadItem[];
   };
   demo: {
     path: PathDemoState[];

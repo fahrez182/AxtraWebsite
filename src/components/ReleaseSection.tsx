@@ -4,7 +4,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { renderInline } from '@/components/Inline';
 import { useLanguage } from '@/components/LanguageProvider';
-import { formatBytes, type GitHubReleaseInfo, type ReleaseEntry } from '@/lib/github-releases';
+import {
+  formatBytes,
+  SHOW_GITHUB_RELEASES,
+  type GitHubReleaseInfo,
+  type ReleaseEntry,
+} from '@/lib/github-releases';
 
 function formatDate(iso: string | null, lang: 'id' | 'en'): string | null {
   if (!iso) return null;
@@ -108,7 +113,7 @@ export function HeroReleaseBar({
   release,
   playstoreUrl,
 }: {
-  release: GitHubReleaseInfo;
+  release?: GitHubReleaseInfo | null;
   playstoreUrl?: string | null;
 }) {
   const { t, lang } = useLanguage();
@@ -134,7 +139,7 @@ export function HeroReleaseBar({
     };
   }, [open]);
 
-  if (!release.hasRelease) {
+  if (!SHOW_GITHUB_RELEASES || !release?.hasRelease) {
     return (
       <div className="hero-actions">
         {playstoreUrl && (
@@ -155,7 +160,7 @@ export function HeroReleaseBar({
           </a>
         )}
         <a className="btn-ghost" href="#path">
-          <span>{R.followReleases}</span>
+          <span>{R.readMore}</span>
           <Icon name="chevronDown" size={15} />
         </a>
       </div>
@@ -258,13 +263,16 @@ export function ReleaseSection({
   release,
   playstoreUrl,
 }: {
-  release: GitHubReleaseInfo;
+  release?: GitHubReleaseInfo | null;
   playstoreUrl?: string | null;
 }) {
   const { t, lang } = useLanguage();
   const R = t.release;
-  const published = formatDate(release.publishedAt, lang);
   const [showOlder, setShowOlder] = useState(false);
+
+  if (!SHOW_GITHUB_RELEASES || !release) return null;
+
+  const published = formatDate(release.publishedAt, lang);
 
   const latestHref = release.primaryApk?.downloadUrl ?? release.htmlUrl ?? release.releasesPageUrl;
 

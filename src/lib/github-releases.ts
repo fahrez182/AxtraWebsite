@@ -58,6 +58,8 @@ interface RawGitHubRelease {
 
 const DEFAULT_REPO = 'fahrez182/AxMusicPlayer';
 
+export const SHOW_GITHUB_RELEASES = false;
+
 export function getPlayStoreReleaseLink(): string | null {
   const raw = process.env.PLAYSTORE_RELEASE_LINK?.trim();
   if (!raw) return null;

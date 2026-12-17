@@ -3,7 +3,11 @@ import React from 'react';
 import { HomeView } from '@/components/HomeView';
 import { LanguageProvider } from '@/components/LanguageProvider';
 import { getLocaleBundle } from '@/i18n/xml';
-import { fetchLatestRelease, getPlayStoreReleaseLink } from '@/lib/github-releases';
+import {
+  fetchLatestRelease,
+  getPlayStoreReleaseLink,
+  SHOW_GITHUB_RELEASES,
+} from '@/lib/github-releases';
 import { buildPageMetadata } from '@/lib/metadata';
 
 export const revalidate = 60;
@@ -15,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const [bundle, release] = await Promise.all([
     Promise.resolve(getLocaleBundle()),
-    fetchLatestRelease(),
+    SHOW_GITHUB_RELEASES ? fetchLatestRelease() : Promise.resolve(null),
   ]);
   const playstoreUrl = getPlayStoreReleaseLink();
 

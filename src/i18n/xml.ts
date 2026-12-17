@@ -8,7 +8,6 @@ import {
   type LocaleBundle,
   type LocaleData,
   type PillarItem,
-  type RoadItem,
   type SectionId,
   type SpecCase,
   type SpecItem,
@@ -94,14 +93,6 @@ function parseLocaleFile(lang: Lang): LocaleData {
     proof: str(p.proof),
   }));
 
-  const road: RoadItem[] = asArray<Record<string, unknown>>(root.lab.road.item).map((item) => ({
-    state: (str(item['@_state']) as RoadItem['state']) || '',
-    icon: str(item['@_icon']),
-    name: str(item.name),
-    body: str(item.body),
-    when: str(item.when),
-  }));
-
   const pathStates = asArray<Record<string, unknown>>(root.demo.path.state).map((s) => ({
     accent: str(s.accent),
     rest: str(s.rest),
@@ -167,7 +158,6 @@ function parseLocaleFile(lang: Lang): LocaleData {
       body: str(root.common.body),
       timesLabel: str(root.common.timesLabel),
       times,
-      timesHint: str(root.common.timesHint),
       gist: str(root.common.gist),
       chapNav: str(root.common.chapNav),
       nav,
@@ -194,7 +184,7 @@ function parseLocaleFile(lang: Lang): LocaleData {
       playStore: str(root.release.playStore),
       viewReleases: str(root.release.viewReleases),
       allReleases: str(root.release.allReleases),
-      followReleases: str(root.release.followReleases),
+      readMore: str(root.release.readMore),
       prereleaseBadge: str(root.release.prereleaseBadge),
       latestBadge: str(root.release.latestBadge),
       publishedPrefix: str(root.release.publishedPrefix),
@@ -257,12 +247,6 @@ function parseLocaleFile(lang: Lang): LocaleData {
       lyrics: { h: str(root.more.lyrics.h), items: parseItems(root.more.lyrics.items) },
       library: { h: str(root.more.library.h), items: parseItems(root.more.library.items) },
       sky: { h: str(root.more.sky.h), items: parseItems(root.more.sky.items) },
-    },
-    lab: {
-      k: str(root.lab.k),
-      h: str(root.lab.h),
-      p: str(root.lab.p),
-      road,
     },
     demo: {
       path: pathStates,

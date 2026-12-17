@@ -2,7 +2,7 @@
 <locale lang="en">
   <meta>
     <title>Axtra MP — local music player for Android</title>
-    <desc>An offline music player for Android. Plays straight from your folders to your headphones or DAC, with no ads or accounts.</desc>
+    <desc>Offline music player for Android. Direct audio path, lossless check, no ads or accounts.</desc>
     <og>Offline music player for Android, no ads or accounts.</og>
     <privacyTitle>Privacy policy — Axtra MP</privacyTitle>
     <privacyDesc>What Axtra MP stores on your phone and what it sends out.</privacyDesc>
@@ -24,7 +24,7 @@
     <soon>Coming soon · Android</soon>
     <heroLine1>Play your local music</heroLine1>
     <heroLine2>as it is.</heroLine2>
-    <body>Offline music player for Android. Straight to your headphones or DAC — no ads, no accounts.</body>
+    <body>Offline music player for Android. No ads, no accounts.</body>
     <timesLabel>Sky</timesLabel>
     <times>
       <item key="pagi">Morning</item>
@@ -32,7 +32,6 @@
       <item key="sore">Evening</item>
       <item key="malam">Night</item>
     </times>
-    <timesHint>Matches your local time, same as the app.</timesHint>
     <gist>Overview</gist>
     <chapNav>Sections</chapNav>
     <nav>
@@ -40,7 +39,6 @@
       <item id="proof">Check</item>
       <item id="dsp">DSP</item>
       <item id="more">More</item>
-      <item id="lab">Lab</item>
     </nav>
     <privacy>Privacy policy</privacy>
     <terms>Terms of service</terms>
@@ -66,7 +64,7 @@
     <playStore>Google Play</playStore>
     <viewReleases>View on GitHub</viewReleases>
     <allReleases>All releases</allReleases>
-    <followReleases>Explore features</followReleases>
+    <readMore>Read more</readMore>
     <prereleaseBadge>Pre-release</prereleaseBadge>
     <latestBadge>Latest</latestBadge>
     <publishedPrefix>Published</publishedPrefix>
@@ -89,14 +87,14 @@
       <k>Path</k>
       <h>Direct · Bit-perfect</h>
       <fig>24-bit · native rate</fig>
-      <p>Skip Android's mixer via DIRECT or straight to a USB DAC.</p>
-      <proof>checked from live output</proof>
+      <p>Bypasses Android's mixer via DIRECT or USB DAC.</p>
+      <proof>verified live</proof>
     </pillar>
     <pillar id="proof">
       <k>Check</k>
       <h>Lossless check</h>
       <fig>48 slices · ~1 s</fig>
-      <p>Checks real spectrum and bit depth, not file tags.</p>
+      <p>Reads real spectrum and bit depth, not tags.</p>
       <proof>not from metadata</proof>
     </pillar>
     <pillar id="dsp">
@@ -104,17 +102,17 @@
       <h>EQ &amp; Crossfeed</h>
       <fig>song › device › global</fig>
       <p>Layered EQ, bs2b crossfeed, and optional loudness.</p>
-      <proof>turn any of them off</proof>
+      <proof>all optional</proof>
     </pillar>
   </pillars>
 
   <path>
     <k>01 · Audio path</k>
     <h>See where your audio goes.</h>
-    <p>Active output path shown right under the seek bar.</p>
+    <p>Shown right under the seek bar.</p>
     <lead>
       <h>On the phone</h>
-      <p>Audio chip read from kernel drivers, no root.</p>
+      <p>Read from kernel drivers, no root.</p>
       <measured>measured</measured>
       <read>read</read>
       <now>Active</now>
@@ -134,11 +132,11 @@
     <specs>
       <spec icon="usb" tag="Bit-perfect" kind="acc">
         <name>USB DAC</name>
-        <body>Direct via usbfs, skipping Android's mixer at native sample rate.</body>
+        <body>Direct via usbfs at native sample rate, no mixer.</body>
       </spec>
       <spec icon="phone" tag="DIRECT" kind="">
         <name>Direct</name>
-        <body>24-bit DIRECT AudioTrack, verified continuously.</body>
+        <body>24-bit DIRECT AudioTrack.</body>
       </spec>
       <spec icon="speaker" tag="≥110 dB" kind="">
         <name>Direct by Axtra</name>
@@ -146,7 +144,7 @@
       </spec>
       <spec icon="tv" tag="Cast" kind="">
         <name>Cast to TV</name>
-        <body>Over Chromecast with DSP bypassed automatically.</body>
+        <body>Chromecast with DSP bypassed.</body>
       </spec>
     </specs>
   </path>
@@ -154,7 +152,7 @@
   <proof>
     <k>02 · File check</k>
     <h>Verify real lossless files.</h>
-    <p>Scans 48 slices per track for real spectrum and bit depth.</p>
+    <p>Scans 48 slices per track for spectrum and bit depth.</p>
     <steps>
       <item>Slices</item>
       <item>Spectrum</item>
@@ -165,30 +163,30 @@
     <specs>
       <spec icon="check" tag="Hi-Res" kind="plate">
         <name>Real lossless</name>
-        <body>Full spectrum up to Nyquist with no cut-off.</body>
+        <body>Full spectrum to Nyquist, no cut-off.</body>
       </spec>
       <spec icon="info" tag="~320 kbps" kind="">
         <name>From lossy</name>
-        <body>Flat cut-off at 16–20 kHz with estimated bitrate.</body>
+        <body>Cut-off at 16–20 kHz with bitrate estimate.</body>
       </spec>
       <spec icon="info" tag="44.1k" kind="">
         <name>Upsampled</name>
-        <body>Drops at the source Nyquist limit and labeled accordingly.</body>
+        <body>Drops at source Nyquist, labeled as-is.</body>
       </spec>
       <spec icon="clock" tag="16 ≠ 24" kind="">
         <name>Runs in background</name>
-        <body>Automatic (~1 s/track). Padded 24-bit shows as 16-bit.</body>
+        <body>Auto (~1 s/track). Padded 24-bit shows as 16-bit.</body>
       </spec>
     </specs>
   </proof>
 
   <dsp>
     <k>03 · DSP</k>
-    <h>Tweak the sound if you want.</h>
-    <p>Toggle any effect freely. Turn all off for bit-perfect USB DAC output.</p>
+    <h>Optional DSP.</h>
+    <p>Turn all off for bit-perfect USB DAC output.</p>
     <lead>
       <h>Soundstage</h>
-      <p>Live stereo position per frequency band.</p>
+      <p>Stereo position per frequency band.</p>
       <center>Center</center>
       <crossfeed>Crossfeed</crossfeed>
       <levels>
@@ -202,7 +200,7 @@
     <specs>
       <spec icon="tune" tag="3 layers" kind="">
         <name>Layered EQ</name>
-        <body>Priority: song › device › global. Flat curves are bypassed.</body>
+        <body>Song › device › global. Flat curves bypassed.</body>
       </spec>
       <spec icon="headset" tag="Bauer" kind="">
         <name>Crossfeed (bs2b)</name>
@@ -210,18 +208,18 @@
       </spec>
       <spec icon="speaker" tag="ISO 226" kind="">
         <name>Loudness</name>
-        <body>ISO 226:2003 contour to keep balance at low volume.</body>
+        <body>ISO 226:2003 balance at low volume.</body>
       </spec>
       <spec icon="usbPlug" tag="automatic" kind="">
         <name>Per-device</name>
-        <body>Saved per DAC, jack, or speaker — switches automatically.</body>
+        <body>Saved per DAC, jack, or speaker. Auto-switches.</body>
       </spec>
     </specs>
   </dsp>
 
   <more>
-    <k>Also inside</k>
-    <h>A few other things.</h>
+    <k>More</k>
+    <h>More inside.</h>
     <p>Tap or hover a card.</p>
     <lyrics>
       <h>Synced lyrics</h>
@@ -248,29 +246,6 @@
       </items>
     </sky>
   </more>
-
-  <lab>
-    <k>Lab</k>
-    <h>Work in progress.</h>
-    <p>Experimental features and what's next.</p>
-    <road>
-      <item state="done" icon="headset">
-        <name>Hear-through</name>
-        <body>Ambient sound through your IEMs (~17 ms) without taking them off.</body>
-        <when>In Lab</when>
-      </item>
-      <item state="now" icon="speaker">
-        <name>Duck when you talk</name>
-        <body>Lowers volume when you speak. Runs on-device.</body>
-        <when>Building</when>
-      </item>
-      <item state="" icon="globe">
-        <name>Google Drive</name>
-        <body>Stream from Google Drive alongside local folders.</body>
-        <when>Later</when>
-      </item>
-    </road>
-  </lab>
 
   <demo>
     <path>

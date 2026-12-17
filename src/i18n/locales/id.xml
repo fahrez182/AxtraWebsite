@@ -2,7 +2,7 @@
 <locale lang="id">
   <meta>
     <title>Axtra MP — pemutar musik lokal untuk Android</title>
-    <desc>Pemutar musik offline untuk Android. Langsung dari file di HP ke headset atau DAC, tanpa iklan dan tanpa akun.</desc>
+    <desc>Pemutar musik offline untuk Android. Jalur audio langsung, cek lossless, tanpa iklan dan akun.</desc>
     <og>Pemutar musik lokal untuk Android, tanpa iklan dan tanpa akun.</og>
     <privacyTitle>Kebijakan privasi — Axtra MP</privacyTitle>
     <privacyDesc>Apa yang disimpan Axtra MP di HP dan apa yang dikirim keluar.</privacyDesc>
@@ -24,7 +24,7 @@
     <soon>Segera · Android</soon>
     <heroLine1>Dengerin musik lokal</heroLine1>
     <heroLine2>apa adanya.</heroLine2>
-    <body>Pemutar musik offline untuk Android. Langsung ke headset atau DAC — tanpa iklan, tanpa akun.</body>
+    <body>Pemutar musik offline untuk Android. Tanpa iklan, tanpa akun.</body>
     <timesLabel>Langit</timesLabel>
     <times>
       <item key="pagi">Pagi</item>
@@ -32,7 +32,6 @@
       <item key="sore">Sore</item>
       <item key="malam">Malam</item>
     </times>
-    <timesHint>Ikut jam di tempatmu, sama kayak di app.</timesHint>
     <gist>Ringkasan</gist>
     <chapNav>Bagian</chapNav>
     <nav>
@@ -40,7 +39,6 @@
       <item id="proof">Cek File</item>
       <item id="dsp">DSP</item>
       <item id="more">Lainnya</item>
-      <item id="lab">Lab</item>
     </nav>
     <privacy>Kebijakan privasi</privacy>
     <terms>Persyaratan layanan</terms>
@@ -66,7 +64,7 @@
     <playStore>Google Play</playStore>
     <viewReleases>Lihat di GitHub</viewReleases>
     <allReleases>Semua rilis</allReleases>
-    <followReleases>Jelajahi fitur</followReleases>
+    <readMore>Selengkapnya</readMore>
     <prereleaseBadge>Pra-rilis</prereleaseBadge>
     <latestBadge>Terbaru</latestBadge>
     <publishedPrefix>Rilis</publishedPrefix>
@@ -89,14 +87,14 @@
       <k>Jalur</k>
       <h>Direct · Bit-perfect</h>
       <fig>24-bit · rate asli</fig>
-      <p>Lewati mixer Android lewat DIRECT atau langsung ke USB DAC.</p>
-      <proof>dicek dari output aktif</proof>
+      <p>Lewati mixer Android lewat DIRECT atau USB DAC.</p>
+      <proof>cek output aktif</proof>
     </pillar>
     <pillar id="proof">
       <k>Cek File</k>
       <h>Cek file lossless</h>
       <fig>48 titik · ~1 dtk</fig>
-      <p>Cek spektrum dan bit asli, bukan cuma label file.</p>
+      <p>Cek spektrum &amp; bit asli, bukan label file.</p>
       <proof>bukan dari metadata</proof>
     </pillar>
     <pillar id="dsp">
@@ -104,17 +102,17 @@
       <h>EQ &amp; Crossfeed</h>
       <fig>lagu › device › global</fig>
       <p>EQ berlapis, crossfeed bs2b, dan loudness opsional.</p>
-      <proof>bisa dimatiin semua</proof>
+      <proof>semua opsional</proof>
     </pillar>
   </pillars>
 
   <path>
     <k>01 · Jalur audio</k>
     <h>Jalur suaranya kelihatan.</h>
-    <p>Jalur output aktif tampil langsung di bawah seek bar.</p>
+    <p>Tampil langsung di bawah seek bar.</p>
     <lead>
       <h>Jalur di HP</h>
-      <p>Chip audio dibaca dari driver kernel, tanpa root.</p>
+      <p>Dibaca dari driver kernel, tanpa root.</p>
       <measured>terukur</measured>
       <read>terbaca</read>
       <now>Aktif</now>
@@ -134,19 +132,19 @@
     <specs>
       <spec icon="usb" tag="Bit-perfect" kind="acc">
         <name>USB DAC</name>
-        <body>Langsung via usbfs tanpa mixer Android, sample rate ikut file.</body>
+        <body>Langsung via usbfs, tanpa mixer, rate asli.</body>
       </spec>
       <spec icon="phone" tag="DIRECT" kind="">
         <name>Direct</name>
-        <body>AudioTrack DIRECT 24-bit, diverifikasi berkala.</body>
+        <body>AudioTrack DIRECT 24-bit.</body>
       </spec>
       <spec icon="speaker" tag="≥110 dB" kind="">
         <name>Direct by Axtra</name>
-        <body>Resampling mandiri (Kaiser sinc) untuk HP tanpa jalur DIRECT.</body>
+        <body>Resampler Kaiser sinc untuk HP tanpa DIRECT.</body>
       </spec>
       <spec icon="tv" tag="Cast" kind="">
         <name>Cast ke TV</name>
-        <body>Lewat Chromecast dengan DSP mati otomatis.</body>
+        <body>Chromecast, DSP mati otomatis.</body>
       </spec>
     </specs>
   </path>
@@ -154,7 +152,7 @@
   <proof>
     <k>02 · Cek file</k>
     <h>Cek keaslian lossless.</h>
-    <p>Scan 48 titik lagu untuk membaca spektrum dan bit asli.</p>
+    <p>Scan 48 titik lagu untuk cek spektrum &amp; bit asli.</p>
     <steps>
       <item>Potongan</item>
       <item>Spektrum</item>
@@ -165,15 +163,15 @@
     <specs>
       <spec icon="check" tag="Hi-Res" kind="plate">
         <name>Lossless asli</name>
-        <body>Spektrum penuh sampai batas Nyquist, tanpa terpotong.</body>
+        <body>Spektrum penuh sampai Nyquist.</body>
       </spec>
       <spec icon="info" tag="~320 kbps" kind="">
         <name>Dari lossy</name>
-        <body>Terpotong di 16–20 kHz, lengkap dengan estimasi bitrate.</body>
+        <body>Terpotong di 16–20 kHz + estimasi bitrate.</body>
       </spec>
       <spec icon="info" tag="44,1k" kind="">
         <name>Upsampled</name>
-        <body>Terpotong di batas rate asal dan dilabeli sesuai aslinya.</body>
+        <body>Terpotong di rate asal, dilabeli aslinya.</body>
       </spec>
       <spec icon="clock" tag="16 ≠ 24" kind="">
         <name>Cek di background</name>
@@ -185,10 +183,10 @@
   <dsp>
     <k>03 · DSP</k>
     <h>Atur suara seperlunya.</h>
-    <p>Bebas nyalakan atau matikan. Matikan semua agar USB DAC tetap bit-perfect.</p>
+    <p>Matikan semua untuk output USB DAC bit-perfect.</p>
     <lead>
       <h>Soundstage</h>
-      <p>Posisi stereo tiap frekuensi secara live.</p>
+      <p>Posisi stereo tiap frekuensi.</p>
       <center>Tengah</center>
       <crossfeed>Crossfeed</crossfeed>
       <levels>
@@ -202,7 +200,7 @@
     <specs>
       <spec icon="tune" tag="3 lapis" kind="">
         <name>EQ berlapis</name>
-        <body>Prioritas lagu › device › global. Kurva rata dilewati otomatis.</body>
+        <body>Lagu › device › global. Kurva rata dilewati.</body>
       </spec>
       <spec icon="headset" tag="Bauer" kind="">
         <name>Crossfeed (bs2b)</name>
@@ -210,18 +208,18 @@
       </spec>
       <spec icon="speaker" tag="ISO 226" kind="">
         <name>Loudness</name>
-        <body>Kurva ISO 226:2003 agar detail tetap utuh di volume pelan.</body>
+        <body>Kurva ISO 226:2003 untuk volume pelan.</body>
       </spec>
       <spec icon="usbPlug" tag="otomatis" kind="">
         <name>Per perangkat</name>
-        <body>Profil tersimpan per DAC, jack, atau speaker — berganti otomatis.</body>
+        <body>Tersimpan per DAC, jack, atau speaker. Ganti otomatis.</body>
       </spec>
     </specs>
   </dsp>
 
   <more>
     <k>Lainnya</k>
-    <h>Hal kecil lain di app.</h>
+    <h>Fitur lainnya.</h>
     <p>Sentuh atau hover kartunya.</p>
     <lyrics>
       <h>Lirik sinkron</h>
@@ -248,29 +246,6 @@
       </items>
     </sky>
   </more>
-
-  <lab>
-    <k>Lab</k>
-    <h>Lagi dikerjain.</h>
-    <p>Fitur eksperimental dan rencana berikutnya.</p>
-    <road>
-      <item state="done" icon="headset">
-        <name>Hear-through</name>
-        <body>Dengar suara sekitar lewat IEM (~17 ms) tanpa lepas earphone.</body>
-        <when>Ada di Lab</when>
-      </item>
-      <item state="now" icon="speaker">
-        <name>Kecilkan pas ngomong</name>
-        <body>Volume mengecil otomatis saat kamu bicara. Diproses lokal.</body>
-        <when>Lagi dibikin</when>
-      </item>
-      <item state="" icon="globe">
-        <name>Google Drive</name>
-        <body>Putar musik dari Google Drive bersama koleksi lokal.</body>
-        <when>Nanti</when>
-      </item>
-    </road>
-  </lab>
 
   <demo>
     <path>

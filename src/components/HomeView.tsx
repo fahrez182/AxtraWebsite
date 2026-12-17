@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import type { GitHubReleaseInfo } from '@/lib/github-releases';
+import { SHOW_GITHUB_RELEASES, type GitHubReleaseInfo } from '@/lib/github-releases';
 import { ChapterNav } from './ChapterNav';
 import { Icon } from './Icon';
 import { useLanguage } from './LanguageProvider';
@@ -18,13 +18,13 @@ import { SpecDemo } from './demos/SpecDemo';
 import { StageDemo } from './demos/StageDemo';
 
 interface HomeViewProps {
-  release: GitHubReleaseInfo;
+  release?: GitHubReleaseInfo | null;
   playstoreUrl?: string | null;
 }
 
 export function HomeView({ release, playstoreUrl }: HomeViewProps) {
   const { t } = useLanguage();
-  const { path: P, proof: Q, dsp: D, more: M, lab } = t;
+  const { path: P, proof: Q, dsp: D, more: M } = t;
 
   return (
     <>
@@ -37,9 +37,11 @@ export function HomeView({ release, playstoreUrl }: HomeViewProps) {
             <div className="copy">
               <Rising
                 text={
-                  release.hasRelease && release.tagName
+                  SHOW_GITHUB_RELEASES && release?.hasRelease && release.tagName
                     ? `${release.tagName} · Android`
-                    : t.common.soon
+                    : playstoreUrl
+                      ? 'Android'
+                      : t.common.soon
                 }
               />
               <h1>
@@ -158,27 +160,9 @@ export function HomeView({ release, playstoreUrl }: HomeViewProps) {
           <MoreDemos />
         </section>
 
-        <section className="chap lab" id="lab" data-reveal="">
-          <header className="chap-head">
-            <div>
-              <div className="k">{lab.k}</div>
-              <h2>{lab.h}</h2>
-            </div>
-            <p>{lab.p}</p>
-          </header>
-          <ol className="road">
-            {lab.road.map((item) => (
-              <li key={item.name} className={item.state || undefined}>
-                <Icon name={item.icon} size={22} />
-                <b>{item.name}</b>
-                <span>{item.body}</span>
-                <em>{item.when}</em>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <ReleaseSection release={release} playstoreUrl={playstoreUrl} />
+        {SHOW_GITHUB_RELEASES && release && (
+          <ReleaseSection release={release} playstoreUrl={playstoreUrl} />
+        )}
       </main>
 
       <SiteFooter />
