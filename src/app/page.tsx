@@ -3,7 +3,7 @@ import React from 'react';
 import { HomeView } from '@/components/HomeView';
 import { LanguageProvider } from '@/components/LanguageProvider';
 import { getLocaleBundle } from '@/i18n/xml';
-import { fetchLatestRelease } from '@/lib/github-releases';
+import { fetchLatestRelease, getPlayStoreReleaseLink } from '@/lib/github-releases';
 import { buildPageMetadata } from '@/lib/metadata';
 
 export const revalidate = 60;
@@ -17,10 +17,11 @@ export default async function HomePage() {
     Promise.resolve(getLocaleBundle()),
     fetchLatestRelease(),
   ]);
+  const playstoreUrl = getPlayStoreReleaseLink();
 
   return (
     <LanguageProvider bundle={bundle} initialLang="id">
-      <HomeView release={release} />
+      <HomeView release={release} playstoreUrl={playstoreUrl} />
     </LanguageProvider>
   );
 }

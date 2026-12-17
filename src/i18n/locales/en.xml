@@ -63,6 +63,7 @@
     <kicker>Releases</kicker>
     <heading>Latest release on GitHub.</heading>
     <downloadApk>Download APK</downloadApk>
+    <playStore>Google Play</playStore>
     <viewReleases>View on GitHub</viewReleases>
     <allReleases>All releases</allReleases>
     <followReleases>Explore features</followReleases>

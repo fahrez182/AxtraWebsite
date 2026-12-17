@@ -104,7 +104,13 @@ function OlderReleaseRow({ entry, lang }: { entry: ReleaseEntry; lang: 'id' | 'e
   );
 }
 
-export function HeroReleaseBar({ release }: { release: GitHubReleaseInfo }) {
+export function HeroReleaseBar({
+  release,
+  playstoreUrl,
+}: {
+  release: GitHubReleaseInfo;
+  playstoreUrl?: string | null;
+}) {
   const { t, lang } = useLanguage();
   const R = t.release;
   const [open, setOpen] = useState(false);
@@ -131,6 +137,17 @@ export function HeroReleaseBar({ release }: { release: GitHubReleaseInfo }) {
   if (!release.hasRelease) {
     return (
       <div className="hero-actions">
+        {playstoreUrl && (
+          <a
+            className="btn-primary"
+            href={playstoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="playStore" size={16} />
+            <span>{R.playStore}</span>
+          </a>
+        )}
         <a className="btn-ghost" href="#path">
           <span>{R.followReleases}</span>
           <Icon name="chevronDown" size={15} />
@@ -155,6 +172,18 @@ export function HeroReleaseBar({ release }: { release: GitHubReleaseInfo }) {
         </span>
         {release.primaryApk && <small>{formatBytes(release.primaryApk.size)}</small>}
       </a>
+
+      {playstoreUrl && (
+        <a
+          className="btn-ghost"
+          href={playstoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="playStore" size={16} />
+          <span>{R.playStore}</span>
+        </a>
+      )}
 
       <div className="ver-menu-wrap">
         <button
@@ -213,7 +242,13 @@ export function HeroReleaseBar({ release }: { release: GitHubReleaseInfo }) {
   );
 }
 
-export function ReleaseSection({ release }: { release: GitHubReleaseInfo }) {
+export function ReleaseSection({
+  release,
+  playstoreUrl,
+}: {
+  release: GitHubReleaseInfo;
+  playstoreUrl?: string | null;
+}) {
   const { t, lang } = useLanguage();
   const R = t.release;
   const published = formatDate(release.publishedAt, lang);
@@ -244,6 +279,17 @@ export function ReleaseSection({ release }: { release: GitHubReleaseInfo }) {
                   : R.viewOnGithub}
               </span>
               {release.primaryApk && <small>{formatBytes(release.primaryApk.size)}</small>}
+            </a>
+          )}
+          {playstoreUrl && (
+            <a
+              className={release.hasRelease ? 'btn-ghost compact' : 'btn-primary compact'}
+              href={playstoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="playStore" size={15} />
+              <span>{R.playStore}</span>
             </a>
           )}
           <span className="release-status-pill">

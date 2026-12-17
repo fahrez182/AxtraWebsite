@@ -19,9 +19,10 @@ import { StageDemo } from './demos/StageDemo';
 
 interface HomeViewProps {
   release: GitHubReleaseInfo;
+  playstoreUrl?: string | null;
 }
 
-export function HomeView({ release }: HomeViewProps) {
+export function HomeView({ release, playstoreUrl }: HomeViewProps) {
   const { t } = useLanguage();
   const { path: P, proof: Q, dsp: D, more: M, lab } = t;
 
@@ -47,7 +48,7 @@ export function HomeView({ release }: HomeViewProps) {
                 {t.common.heroLine2}
               </h1>
               <p>{t.common.body}</p>
-              <HeroReleaseBar release={release} />
+              <HeroReleaseBar release={release} playstoreUrl={playstoreUrl} />
               <TimePicker />
             </div>
             <PhoneMockup />
@@ -177,7 +178,7 @@ export function HomeView({ release }: HomeViewProps) {
           </ol>
         </section>
 
-        <ReleaseSection release={release} />
+        <ReleaseSection release={release} playstoreUrl={playstoreUrl} />
       </main>
 
       <SiteFooter />

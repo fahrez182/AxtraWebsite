@@ -106,6 +106,7 @@ export interface LocaleData {
     kicker: string;
     heading: string;
     downloadApk: string;
+    playStore: string;
     viewReleases: string;
     allReleases: string;
     followReleases: string;

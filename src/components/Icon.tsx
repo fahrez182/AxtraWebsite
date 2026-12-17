@@ -91,6 +91,11 @@ const ICONS: Record<string, string[]> = {
   puzzle: [
     'M8 4h5v2.5a2 2 0 1 0 3 1.73V13h2.5a2 2 0 1 1 0 4H16v3H8v-2.5a2 2 0 1 1-3-1.73V11H2.5a2 2 0 1 1 0-4H8V4z',
   ],
+  playStore: [
+    'M5 4.2a1.2 1.2 0 0 1 1.8-.95l13.2 7.8a1.1 1.1 0 0 1 0 1.9l-13.2 7.8A1.2 1.2 0 0 1 5 19.8V4.2z',
+    'M5.5 4.5l10.2 10.2',
+    'M5.5 19.5l10.2-10.2',
+  ],
 };
 
 export function VerifiedBadge({ label, size = 15 }: { label: string; size?: number }) {

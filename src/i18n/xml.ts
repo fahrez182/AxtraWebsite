@@ -191,6 +191,7 @@ function parseLocaleFile(lang: Lang): LocaleData {
       kicker: str(root.release.kicker),
       heading: str(root.release.heading),
       downloadApk: str(root.release.downloadApk),
+      playStore: str(root.release.playStore),
       viewReleases: str(root.release.viewReleases),
       allReleases: str(root.release.allReleases),
       followReleases: str(root.release.followReleases),

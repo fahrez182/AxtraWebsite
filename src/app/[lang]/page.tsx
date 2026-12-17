@@ -5,7 +5,7 @@ import { HomeView } from '@/components/HomeView';
 import { LanguageProvider } from '@/components/LanguageProvider';
 import { LANGS, type Lang } from '@/i18n/types';
 import { getLocaleBundle } from '@/i18n/xml';
-import { fetchLatestRelease } from '@/lib/github-releases';
+import { fetchLatestRelease, getPlayStoreReleaseLink } from '@/lib/github-releases';
 import { buildPageMetadata } from '@/lib/metadata';
 
 export const revalidate = 60;
@@ -38,10 +38,11 @@ export default async function LangHomePage({
     Promise.resolve(getLocaleBundle()),
     fetchLatestRelease(),
   ]);
+  const playstoreUrl = getPlayStoreReleaseLink();
 
   return (
     <LanguageProvider bundle={bundle} initialLang={lang as Lang}>
-      <HomeView release={release} />
+      <HomeView release={release} playstoreUrl={playstoreUrl} />
     </LanguageProvider>
   );
 }
