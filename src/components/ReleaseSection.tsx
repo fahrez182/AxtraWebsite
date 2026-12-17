@@ -139,13 +139,19 @@ export function HeroReleaseBar({
       <div className="hero-actions">
         {playstoreUrl && (
           <a
-            className="btn-primary"
+            className="playstore-badge-link"
             href={playstoreUrl}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={R.playStore}
           >
-            <Icon name="playStore" size={16} />
-            <span>{R.playStore}</span>
+            <img
+              src="/get-it-on-google-play-badge-en.svg"
+              alt={R.playStore}
+              className="playstore-badge"
+              width={128}
+              height={38}
+            />
           </a>
         )}
         <a className="btn-ghost" href="#path">
@@ -175,13 +181,19 @@ export function HeroReleaseBar({
 
       {playstoreUrl && (
         <a
-          className="btn-ghost"
+          className="playstore-badge-link"
           href={playstoreUrl}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={R.playStore}
         >
-          <Icon name="playStore" size={16} />
-          <span>{R.playStore}</span>
+          <img
+            src="/get-it-on-google-play-badge-en.svg"
+            alt={R.playStore}
+            className="playstore-badge"
+            width={128}
+            height={38}
+          />
         </a>
       )}
 
@@ -283,13 +295,19 @@ export function ReleaseSection({
           )}
           {playstoreUrl && (
             <a
-              className={release.hasRelease ? 'btn-ghost compact' : 'btn-primary compact'}
+              className="playstore-badge-link compact"
               href={playstoreUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={R.playStore}
             >
-              <Icon name="playStore" size={15} />
-              <span>{R.playStore}</span>
+              <img
+                src="/get-it-on-google-play-badge-en.svg"
+                alt={R.playStore}
+                className="playstore-badge"
+                width={115}
+                height={34}
+              />
             </a>
           )}
           <span className="release-status-pill">

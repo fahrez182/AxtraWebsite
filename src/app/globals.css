@@ -266,6 +266,23 @@ h1 {
   font-size: 13px;
 }
 
+.playstore-badge-link {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  transition: transform .2s var(--ease-fluid), opacity .2s ease;
+}
+.playstore-badge-link:hover { opacity: .92; transform: translateY(-1px); }
+.playstore-badge-link:active { opacity: .84; transform: translateY(0) scale(0.98); }
+.playstore-badge {
+  display: block;
+  height: 38px;
+  width: auto;
+}
+.playstore-badge-link.compact .playstore-badge {
+  height: 34px;
+}
+
 .chev { transition: transform .3s var(--ease-spring); }
 .chev.rot { transform: rotate(180deg); }
 
