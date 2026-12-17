@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { DocShell } from './DocShell';
 import { Icon } from './Icon';
 import { useLanguage } from './LanguageProvider';
+import { LoadingBars } from './LoadingBars';
 
 type Status =
   | { kind: 'idle' }
@@ -156,7 +157,14 @@ export function ContactView() {
             />
             {status.kind === 'error' && <p className="contact-error">{status.message}</p>}
             <button className="btn-primary" type="submit" disabled={status.kind === 'sending'}>
-              {status.kind === 'sending' ? C.sending : C.send}
+              {status.kind === 'sending' ? (
+                <>
+                  <LoadingBars size="sm" />
+                  <span>{C.sending}</span>
+                </>
+              ) : (
+                C.send
+              )}
             </button>
           </form>
         )}

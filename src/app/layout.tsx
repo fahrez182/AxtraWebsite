@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import React from 'react';
 import { OceanBackdrop } from '@/components/OceanBackdrop';
+import { PageLoader } from '@/components/PageLoader';
 import { SeasonalEffect } from '@/components/SeasonalEffect';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { buildPageMetadata, getMetadataBase } from '@/lib/metadata';
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <ThemeProvider>
+          <PageLoader />
           <OceanBackdrop />
           <SeasonalEffect />
           <div className="site-content">{children}</div>

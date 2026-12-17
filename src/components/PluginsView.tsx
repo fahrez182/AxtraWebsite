@@ -17,6 +17,7 @@ import {
 import { DocShell } from './DocShell';
 import { Icon, VerifiedBadge } from './Icon';
 import { useLanguage } from './LanguageProvider';
+import { LoadingBars } from './LoadingBars';
 
 interface PluginsViewProps {
   catalog: PluginCatalogResponse;
@@ -349,7 +350,12 @@ export function PluginsView({
             <h2>{P.noPluginsTitle}</h2>
             <p>{P.noPluginsBody}</p>
           </div>
-        ) : sortedPlugins.length === 0 && !isLoading ? (
+        ) : sortedPlugins.length === 0 && isLoading ? (
+          <div className="plugins-loading-state" role="status" aria-live="polite">
+            <LoadingBars />
+            <span>{P.loadingPlugins}</span>
+          </div>
+        ) : sortedPlugins.length === 0 ? (
           <div className="plugins-empty">
             <p>{P.noSearchResults}</p>
             {hasFilters ? (
@@ -364,6 +370,12 @@ export function PluginsView({
           </div>
         ) : (
           <>
+            {isLoading && (
+              <div className="plugins-loading-banner" role="status" aria-live="polite">
+                <LoadingBars size="sm" />
+                <span>{P.loadingPlugins}</span>
+              </div>
+            )}
             <div
               className={isLoading ? 'plugins-grid loading' : 'plugins-grid'}
               aria-busy={isLoading}
@@ -567,9 +579,14 @@ export function PluginsView({
                 </button>
 
                 <span className="plugins-page-info">
-                  {isLoading
-                    ? P.loadingPlugins
-                    : `${P.pagePrefix} ${currentPage} ${P.ofConnector} ${totalPages}`}
+                  {isLoading ? (
+                    <span className="plugins-page-loading">
+                      <LoadingBars size="sm" />
+                      <span>{P.loadingPlugins}</span>
+                    </span>
+                  ) : (
+                    `${P.pagePrefix} ${currentPage} ${P.ofConnector} ${totalPages}`
+                  )}
                 </span>
               </nav>
             ) : null}
