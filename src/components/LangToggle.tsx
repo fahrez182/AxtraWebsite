@@ -78,7 +78,7 @@ export function LangDropdown({ lang, label, onChange }: LangDropdownProps) {
 
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: Event) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
@@ -86,10 +86,21 @@ export function LangDropdown({ lang, label, onChange }: LangDropdownProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };
-    document.addEventListener('mousedown', onDown);
+    const usePointer = typeof window.PointerEvent !== 'undefined';
+    if (usePointer) {
+      document.addEventListener('pointerdown', onDown);
+    } else {
+      document.addEventListener('touchstart', onDown, { passive: true });
+      document.addEventListener('mousedown', onDown);
+    }
     document.addEventListener('keydown', onKey);
     return () => {
-      document.removeEventListener('mousedown', onDown);
+      if (usePointer) {
+        document.removeEventListener('pointerdown', onDown);
+      } else {
+        document.removeEventListener('touchstart', onDown);
+        document.removeEventListener('mousedown', onDown);
+      }
       document.removeEventListener('keydown', onKey);
     };
   }, [open]);

@@ -28,7 +28,7 @@ export function ContactView() {
 
   useEffect(() => {
     if (!topicOpen) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: Event) => {
       if (selectWrapRef.current && !selectWrapRef.current.contains(e.target as Node)) {
         setTopicOpen(false);
       }
@@ -36,10 +36,21 @@ export function ContactView() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setTopicOpen(false);
     };
-    document.addEventListener('mousedown', onDown);
+    const usePointer = typeof window.PointerEvent !== 'undefined';
+    if (usePointer) {
+      document.addEventListener('pointerdown', onDown);
+    } else {
+      document.addEventListener('touchstart', onDown, { passive: true });
+      document.addEventListener('mousedown', onDown);
+    }
     document.addEventListener('keydown', onKey);
     return () => {
-      document.removeEventListener('mousedown', onDown);
+      if (usePointer) {
+        document.removeEventListener('pointerdown', onDown);
+      } else {
+        document.removeEventListener('touchstart', onDown);
+        document.removeEventListener('mousedown', onDown);
+      }
       document.removeEventListener('keydown', onKey);
     };
   }, [topicOpen]);

@@ -67,16 +67,24 @@ export function PathDemo() {
       raf = requestAnimationFrame(loop);
     };
 
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (visible) raf = requestAnimationFrame(loop);
-    });
-    io.observe(el);
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            cancelAnimationFrame(raf);
+            if (visible) raf = requestAnimationFrame(loop);
+          })
+        : null;
+    if (io) {
+      io.observe(el);
+    } else {
+      visible = true;
+      raf = requestAnimationFrame(loop);
+    }
 
     return () => {
       cancelAnimationFrame(raf);
-      io.disconnect();
+      io?.disconnect();
     };
   }, [states.length]);
 

@@ -61,8 +61,18 @@ export function SeasonalEffect() {
       setSeason(mq.matches ? null : resolveSeason());
     };
     sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', sync);
+    } else if (typeof mq.addListener === 'function') {
+      mq.addListener(sync);
+    }
+    return () => {
+      if (typeof mq.removeEventListener === 'function') {
+        mq.removeEventListener('change', sync);
+      } else if (typeof mq.removeListener === 'function') {
+        mq.removeListener(sync);
+      }
+    };
   }, []);
 
   useEffect(() => {

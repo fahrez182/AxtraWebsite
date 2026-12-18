@@ -17,7 +17,7 @@ export function ChapterNav() {
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('.chap[id]'));
-    if (!sections.length) return;
+    if (!sections.length || typeof IntersectionObserver === 'undefined') return;
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -35,7 +35,9 @@ export function ChapterNav() {
   }, []);
 
   useLayoutEffect(() => {
+    let active = true;
     const update = () => {
+      if (!active) return;
       if (!activeId) {
         setPill((p) => (p.visible ? { ...p, visible: false } : p));
         return;
@@ -45,9 +47,17 @@ export function ChapterNav() {
       setPill({ left: el.offsetLeft, width: el.offsetWidth, visible: true });
     };
     update();
-    const ro = new ResizeObserver(update);
-    if (navRef.current) ro.observe(navRef.current);
-    return () => ro.disconnect();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    if (ro && navRef.current) ro.observe(navRef.current);
+    window.addEventListener('resize', update);
+    if (document.fonts) {
+      document.fonts.ready.then(update).catch(() => {});
+    }
+    return () => {
+      active = false;
+      ro?.disconnect();
+      window.removeEventListener('resize', update);
+    };
   }, [activeId, lang]);
 
   return (

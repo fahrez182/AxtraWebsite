@@ -48,9 +48,13 @@ export function PhoneMockup() {
       }
     };
     paintCover();
-    const ro = new ResizeObserver(paintCover);
-    ro.observe(c);
-    return () => ro.disconnect();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(paintCover) : null;
+    ro?.observe(c);
+    window.addEventListener('resize', paintCover);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', paintCover);
+    };
   }, []);
 
   // Letter-by-letter sung poem animation (re-syncs cleanly when language switches)
@@ -133,17 +137,20 @@ export function PhoneMockup() {
       raf = requestAnimationFrame(loop);
     };
 
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (visible) raf = requestAnimationFrame(loop);
-    });
-    io.observe(el);
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            cancelAnimationFrame(raf);
+            if (visible) raf = requestAnimationFrame(loop);
+          })
+        : null;
+    io?.observe(el);
     raf = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(raf);
-      io.disconnect();
+      io?.disconnect();
       timeouts.forEach((id) => window.clearTimeout(id));
     };
   }, [lang, song.lines]);

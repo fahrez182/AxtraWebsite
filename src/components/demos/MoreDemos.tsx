@@ -41,6 +41,7 @@ function LyricsCard() {
   const M = t.more.lyrics;
   const cardRef = useRef<HTMLElement>(null);
   const linesRef = useRef<HTMLDivElement>(null);
+  const mouseHoverRef = useRef(false);
   const [activeHover, setActiveHover] = useState(false);
 
   useEffect(() => {
@@ -130,13 +131,19 @@ function LyricsCard() {
       data-demo="lyrics"
       data-motion="hover"
       onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') setActiveHover(true);
+        if (e.pointerType === 'mouse') {
+          mouseHoverRef.current = true;
+          setActiveHover(true);
+        }
       }}
       onPointerLeave={(e) => {
-        if (e.pointerType === 'mouse') setActiveHover(false);
+        if (e.pointerType === 'mouse') {
+          mouseHoverRef.current = false;
+          setActiveHover(false);
+        }
       }}
-      onPointerUp={(e) => {
-        if (e.pointerType !== 'mouse') setActiveHover((v) => !v);
+      onClick={() => {
+        if (!mouseHoverRef.current) setActiveHover((v) => !v);
       }}
     >
       <div className="lines" ref={linesRef} />
@@ -160,6 +167,7 @@ function LyricsCard() {
 function QueueCard() {
   const { t } = useLanguage();
   const M = t.more.library;
+  const mouseHoverRef = useRef(false);
   const [activeHover, setActiveHover] = useState(false);
   const [shownCount, setShownCount] = useState(4);
 
@@ -191,13 +199,19 @@ function QueueCard() {
       data-demo="mix"
       data-motion="hover"
       onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') setActiveHover(true);
+        if (e.pointerType === 'mouse') {
+          mouseHoverRef.current = true;
+          setActiveHover(true);
+        }
       }}
       onPointerLeave={(e) => {
-        if (e.pointerType === 'mouse') setActiveHover(false);
+        if (e.pointerType === 'mouse') {
+          mouseHoverRef.current = false;
+          setActiveHover(false);
+        }
       }}
-      onPointerUp={(e) => {
-        if (e.pointerType !== 'mouse') setActiveHover((v) => !v);
+      onClick={() => {
+        if (!mouseHoverRef.current) setActiveHover((v) => !v);
       }}
     >
       <div className="queue">
@@ -241,6 +255,7 @@ function WeatherCard() {
   const { time } = useTheme();
   const M = t.more.sky;
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mouseHoverRef = useRef(false);
   const [activeHover, setActiveHover] = useState(false);
   const [moodIdx, setMoodIdx] = useState(0);
   const timeRef = useRef(time);
@@ -421,13 +436,19 @@ function WeatherCard() {
       data-demo="weather"
       data-motion="hover"
       onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') setActiveHover(true);
+        if (e.pointerType === 'mouse') {
+          mouseHoverRef.current = true;
+          setActiveHover(true);
+        }
       }}
       onPointerLeave={(e) => {
-        if (e.pointerType === 'mouse') setActiveHover(false);
+        if (e.pointerType === 'mouse') {
+          mouseHoverRef.current = false;
+          setActiveHover(false);
+        }
       }}
-      onPointerUp={(e) => {
-        if (e.pointerType !== 'mouse') setActiveHover((v) => !v);
+      onClick={() => {
+        if (!mouseHoverRef.current) setActiveHover((v) => !v);
       }}
     >
       <canvas ref={canvasRef} aria-hidden="true" />

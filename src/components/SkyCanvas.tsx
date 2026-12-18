@@ -80,6 +80,7 @@ const TRANSITION_MS = 720;
 
 export function SkyCanvas({ variant, id }: SkyCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const kickRef = useRef<(() => void) | null>(null);
   const { time } = useTheme();
   const transitionRef = useRef<{
     from: TimeKey;
@@ -95,6 +96,7 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
         to: time,
         start: performance.now(),
       };
+      kickRef.current?.();
     }
   }, [time]);
 
@@ -108,7 +110,8 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
       stratus: new Path2D(CLOUD_D.stratus[0]),
     };
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduced = mq.matches;
     const t0 = performance.now();
     let visible = true;
     let raf = 0;
@@ -506,12 +509,35 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
       }
     };
 
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    const kick = () => {
       cancelAnimationFrame(raf);
-      if (visible) raf = requestAnimationFrame(loop);
-    });
-    io.observe(canvas);
+      if (reduced || !visible) {
+        render(performance.now());
+      } else {
+        raf = requestAnimationFrame(loop);
+      }
+    };
+    kickRef.current = kick;
+
+    const onMotionChange = () => {
+      reduced = mq.matches;
+      kick();
+    };
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onMotionChange);
+    } else if (typeof mq.addListener === 'function') {
+      mq.addListener(onMotionChange);
+    }
+
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            cancelAnimationFrame(raf);
+            if (visible) raf = requestAnimationFrame(loop);
+          })
+        : null;
+    io?.observe(canvas);
 
     let lastW = window.innerWidth;
     const onResize = () => {
@@ -521,14 +547,20 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
     };
     window.addEventListener('resize', onResize);
     if (document.fonts) {
-      document.fonts.ready.then(() => render(performance.now()));
+      document.fonts.ready.then(() => render(performance.now())).catch(() => {});
     }
 
     raf = requestAnimationFrame(loop);
     return () => {
+      kickRef.current = null;
       cancelAnimationFrame(raf);
-      io.disconnect();
+      io?.disconnect();
       window.removeEventListener('resize', onResize);
+      if (typeof mq.removeEventListener === 'function') {
+        mq.removeEventListener('change', onMotionChange);
+      } else if (typeof mq.removeListener === 'function') {
+        mq.removeListener(onMotionChange);
+      }
     };
   }, [variant]);
 

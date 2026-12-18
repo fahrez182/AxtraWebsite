@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { TimeKey } from '@/i18n/types';
 import { PALETTE, isTimeKey, timeForHour } from '@/lib/palette';
 
@@ -23,11 +23,13 @@ function applyPaletteToDocument(time: TimeKey) {
   s.setProperty('--skytext', p.sky);
   s.setProperty('--glass', p.glass);
   s.setProperty('--hair', p.hair);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', p.top);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', p.top);
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [time, setTimeState] = useState<TimeKey>('malam');
+  const timeRef = useRef<TimeKey>('malam');
 
   useEffect(() => {
     const fromDom = document.documentElement.dataset.time;
@@ -38,6 +40,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         ? fromDom
         : timeForHour(new Date().getHours());
 
+    timeRef.current = resolved;
     setTimeState(resolved);
     applyPaletteToDocument(resolved);
 
@@ -48,11 +51,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setTime = useCallback((next: TimeKey) => {
-    setTimeState((prev) => {
-      if (prev === next) return prev;
-      applyPaletteToDocument(next);
-      return next;
-    });
+    if (timeRef.current === next) return;
+    timeRef.current = next;
+    applyPaletteToDocument(next);
+    setTimeState(next);
   }, []);
 
   return <ThemeContext.Provider value={{ time, setTime }}>{children}</ThemeContext.Provider>;

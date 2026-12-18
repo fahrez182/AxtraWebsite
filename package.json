@@ -20,5 +20,10 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "typescript": "^5.8.3"
-  }
+  },
+  "browserslist": [
+    "defaults",
+    "ios_saf >= 14",
+    "safari >= 14"
+  ]
 }

@@ -162,6 +162,7 @@ const TRANSITION_MS = 720;
 
 export function OceanBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const kickRef = useRef<(() => void) | null>(null);
   const { time } = useTheme();
   const transitionRef = useRef<{ from: TimeKey; to: TimeKey; start: number }>({
     from: time,
@@ -177,6 +178,7 @@ export function OceanBackdrop() {
         to: time,
         start: performance.now(),
       };
+      kickRef.current?.();
     }
   }, [time]);
 
@@ -775,29 +777,43 @@ export function OceanBackdrop() {
       }
     };
 
-    const onMotionChange = () => {
-      reduced = mq.matches;
+    const kick = () => {
       cancelAnimationFrame(raf);
       lastNow = performance.now();
-      if (reduced) render(lastNow);
-      else if (!paused) raf = requestAnimationFrame(loop);
+      if (reduced || paused) render(lastNow);
+      else raf = requestAnimationFrame(loop);
+    };
+    kickRef.current = kick;
+
+    const onMotionChange = () => {
+      reduced = mq.matches;
+      kick();
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', onVisibility);
-    mq.addEventListener('change', onMotionChange);
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onMotionChange);
+    } else if (typeof mq.addListener === 'function') {
+      mq.addListener(onMotionChange);
+    }
 
     if (!paused) {
       raf = requestAnimationFrame(loop);
     }
 
     return () => {
+      kickRef.current = null;
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
-      mq.removeEventListener('change', onMotionChange);
+      if (typeof mq.removeEventListener === 'function') {
+        mq.removeEventListener('change', onMotionChange);
+      } else if (typeof mq.removeListener === 'function') {
+        mq.removeListener(onMotionChange);
+      }
     };
   }, []);
 

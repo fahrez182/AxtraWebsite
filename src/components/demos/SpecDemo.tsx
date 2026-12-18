@@ -290,19 +290,28 @@ export function SpecDemo() {
       raf = requestAnimationFrame(loop);
     };
 
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (visible) {
-        stateRef.current.caseStart = performance.now();
-        raf = requestAnimationFrame(loop);
-      }
-    });
-    io.observe(card);
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            cancelAnimationFrame(raf);
+            if (visible) {
+              stateRef.current.caseStart = performance.now();
+              raf = requestAnimationFrame(loop);
+            }
+          })
+        : null;
+    if (io) {
+      io.observe(card);
+    } else {
+      visible = true;
+      stateRef.current.caseStart = performance.now();
+      raf = requestAnimationFrame(loop);
+    }
 
     return () => {
       cancelAnimationFrame(raf);
-      io.disconnect();
+      io?.disconnect();
     };
   }, []);
 

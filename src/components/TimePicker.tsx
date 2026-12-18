@@ -17,7 +17,9 @@ export function TimePicker() {
   });
 
   useLayoutEffect(() => {
+    let active = true;
     const update = () => {
+      if (!active) return;
       const idx = TIME_KEYS.indexOf(time);
       const btn = btnRefs.current[idx];
       const group = groupRef.current;
@@ -29,9 +31,19 @@ export function TimePicker() {
       });
     };
     update();
-    const ro = new ResizeObserver(update);
-    if (groupRef.current) ro.observe(groupRef.current);
-    return () => ro.disconnect();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    if (ro && groupRef.current) ro.observe(groupRef.current);
+    window.addEventListener('resize', update);
+    window.addEventListener('orientationchange', update);
+    if (document.fonts) {
+      document.fonts.ready.then(update).catch(() => {});
+    }
+    return () => {
+      active = false;
+      ro?.disconnect();
+      window.removeEventListener('resize', update);
+      window.removeEventListener('orientationchange', update);
+    };
   }, [time, lang]);
 
   return (
