@@ -28,13 +28,13 @@ const CLOUD_D: Record<CloudKind, [string, number, number]> = {
 
 const CLOUDS: Record<TimeKey, CloudSpec[]> = {
   pagi: [
-    ['cumulus', 0.2, 130, 4, 0.45, 0xf0ffffff, 0xffe7d9c9],
-    ['small', 0.45, 80, 6, 0.05, 0xd0ffffff, 0xffeadbc9],
+    ['cumulus', 0.2, 130, 4, 0.45, 0xf0ffffff, 0xfff3d8c0],
+    ['small', 0.45, 80, 6, 0.05, 0xd0ffffff, 0xfff5dec8],
   ],
   siang: [
-    ['cumulus', 0.18, 150, 3, 0.3, 0xffffffff, 0xffd9e6f4],
-    ['small', 0.5, 105, 4.5, 0.55, 0xeeffffff, 0xffdce8f5],
-    ['small', 0.68, 75, 5.5, 0.15, 0xccffffff, 0xffe3edf8],
+    ['cumulus', 0.18, 150, 3, 0.3, 0xffffffff, 0xffc6ddf2],
+    ['small', 0.5, 105, 4.5, 0.55, 0xeeffffff, 0xffcde2f5],
+    ['small', 0.68, 75, 5.5, 0.15, 0xccffffff, 0xffd4e6f7],
   ],
   sore: [
     ['stratus', 0.55, 180, 5, 0.0, 0xaaff9e72, null],
@@ -368,6 +368,7 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
 
       const topCol = lerpHex(pFrom.top, pTo.top, mix);
       const midCol = lerpHex(pFrom.mid, pTo.mid, mix);
+      const hazeCol = lerpHex(pFrom.haze, pTo.haze, mix);
       const lowCol = lerpHex(pFrom.low, pTo.low, mix);
       const baseCol = lerpHex(pFrom.base, pTo.base, mix);
       const accCol = lerpHex(pFrom.acc, pTo.acc, mix);
@@ -376,7 +377,8 @@ export function SkyCanvas({ variant, id }: SkyCanvasProps) {
       x.clearRect(0, 0, W, H);
       const g = x.createLinearGradient(0, 0, 0, hor);
       g.addColorStop(0, topCol);
-      g.addColorStop(0.55, midCol);
+      g.addColorStop(0.42, midCol);
+      g.addColorStop(0.76, hazeCol);
       g.addColorStop(1, lowCol);
       x.fillStyle = g;
       x.fillRect(0, 0, W, hor);

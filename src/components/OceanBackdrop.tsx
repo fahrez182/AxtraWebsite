@@ -23,33 +23,33 @@ interface OceanPalette {
 
 const OCEAN_PALETTE: Record<TimeKey, OceanPalette> = {
   pagi: {
-    topBg: '#F6F8FC',
-    midBg: '#EDF3FA',
-    deepBg: '#E1ECF7',
-    shimmer: '#F2A449',
-    ray: '#5C9AE0',
-    caustic: '#7BB0E8',
-    seabedBack: '#C5D8EC',
-    seabedFront: '#AFC8E2',
-    kelp: '#3D8C8A',
-    coralPrimary: '#D4805A',
-    coralSecondary: '#4D80B0',
+    topBg: '#DDE8F5',
+    midBg: '#C9DCF0',
+    deepBg: '#B3CDE8',
+    shimmer: '#F59A3B',
+    ray: '#4A8BD9',
+    caustic: '#68A3E3',
+    seabedBack: '#9DBBDC',
+    seabedFront: '#82A7CE',
+    kelp: '#2E7E80',
+    coralPrimary: '#D47650',
+    coralSecondary: '#4678A8',
     bubble: '#2E63C8',
     isLight: true,
   },
   siang: {
-    topBg: '#F7FAFD',
-    midBg: '#ECF4FC',
-    deepBg: '#DFECF8',
-    shimmer: '#3B91D8',
-    ray: '#2F86D0',
-    caustic: '#5BA5DF',
-    seabedBack: '#C2D9EE',
-    seabedFront: '#A9C8E4',
-    kelp: '#2E8B96',
-    coralPrimary: '#4B8CC4',
-    coralSecondary: '#CE7C6E',
-    bubble: '#2F86D0',
+    topBg: '#C6E2F7',
+    midBg: '#AFD5F2',
+    deepBg: '#94C3E8',
+    shimmer: '#FFFDF4',
+    ray: '#2B81CE',
+    caustic: '#2E83CC',
+    seabedBack: '#7EB0DA',
+    seabedFront: '#649ACA',
+    kelp: '#237A86',
+    coralPrimary: '#3A7CB5',
+    coralSecondary: '#C97062',
+    bubble: '#1B70C2',
     isLight: true,
   },
   sore: {
@@ -446,6 +446,7 @@ export function OceanBackdrop() {
       const pFrom = PALETTE[tr.from];
       const pTo = PALETTE[tr.to];
       const accCol = lerpHex(pFrom.acc, pTo.acc, mix);
+      const lowCol = lerpHex(pFrom.low, pTo.low, mix);
 
       // Depth-shifted background gradient
       const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
@@ -474,12 +475,23 @@ export function OceanBackdrop() {
       ctx.rect(0, waterTop, W, Math.max(0, H - waterTop));
       ctx.clip();
 
+      // Seamless sky-reflection band at the horizon so the sky melts naturally into the ocean
+      if (horizonY !== null && horizonY > -220 && horizonY < H + 40) {
+        const reflH = Math.min(180, H * 0.24);
+        const reflAlpha = lightFactor > 0.5 ? 0.34 : 0.12;
+        const reflGrad = ctx.createLinearGradient(0, horizonY, 0, horizonY + reflH);
+        reflGrad.addColorStop(0, hexAlpha(lowCol, reflAlpha));
+        reflGrad.addColorStop(1, hexAlpha(lowCol, 0));
+        ctx.fillStyle = reflGrad;
+        ctx.fillRect(0, horizonY, W, reflH);
+      }
+
       // ------------------------------------------------------------------
       // 0. SEAMLESS DOWNWARD HORIZON BLOOM (replaces clipped glow in hero)
       // ------------------------------------------------------------------
       if (horizonY !== null && horizonY > -260 && horizonY < H + 60) {
         const bloomH = Math.min(260, H * 0.36);
-        const bloomAlpha = lightFactor > 0.5 ? 0.16 : 0.28;
+        const bloomAlpha = lightFactor > 0.5 ? 0.24 : 0.28;
         const glow = ctx.createRadialGradient(W / 2, horizonY, 0, W / 2, horizonY, W * 0.55);
         glow.addColorStop(0, hexAlpha(accCol, bloomAlpha));
         glow.addColorStop(0.45, hexAlpha(accCol, bloomAlpha * 0.35));
@@ -518,14 +530,14 @@ export function OceanBackdrop() {
             startY + spanH * 0.32,
             Math.max(170, W * 0.2)
           );
-          const haloStrength = (lightFactor > 0.5 ? 0.1 : 0.14) * surfaceAlpha;
+          const haloStrength = (lightFactor > 0.5 ? 0.15 : 0.14) * surfaceAlpha;
           halo.addColorStop(0, hexAlpha(shimmerCol, haloStrength));
           halo.addColorStop(1, hexAlpha(shimmerCol, 0));
           ctx.fillStyle = halo;
           ctx.fillRect(0, Math.max(waterTop, startY), W, spanH + 80);
 
           // Horizontal shimmering moonlight/sunlight streaks
-          const streakMul = (lightFactor > 0.5 ? 0.52 : 0.9) * surfaceAlpha;
+          const streakMul = (lightFactor > 0.5 ? 0.76 : 0.9) * surfaceAlpha;
           ctx.lineCap = 'round';
           for (const st of streaks) {
             const y = startY + st.yFrac * spanH;
